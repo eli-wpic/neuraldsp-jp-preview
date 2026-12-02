@@ -874,3 +874,181 @@ for k, asset in (('rich_text_phjttt', 'gigcase-hq-open-full.webp'), ('rich_text_
         st = d['sections'][k]['settings']; st['image_asset'] = asset; st.pop('mobile_image_url', None)
 save('product.gig-case', head, d)
 print('round 29 ok')
+
+# ---- round 30: product-name proofread (all templates/sections): "Quad Cortex mini" lowercase mini; official Plugin names ----
+NAME_FIX = [
+    (r'Archetype\s*[:：]?\s*(Fortin Nameless Suite X)', r'\1'), (r'Archetype\s*[:：]?\s*(Soldano SLO-100 X)', r'\1'),
+    (r'Archetype\s*[:：]?\s*(Parallax X)', r'\1'), (r'Archetype\s*[：]\s*', 'Archetype: '),
+    (r'Archetype (Plini|Gojira|Cory Wong|John Mayer|Misha Mansoor|Tim Henson|Rabea|Petrucci|Nolly) X', r'Archetype: \1 X'),
+    (r'Quad Cortex Mini(?![A-Za-z])', 'Quad Cortex mini'), (r'QUAD CORTEX MINI', 'Quad Cortex mini'), (r'(<th>)QUAD CORTEX(</th>)', r'\1Quad Cortex\2'),
+]
+n30 = 0
+for f in list((THEME / 'templates').glob('*.json')) + list((THEME / 'sections').glob('*.liquid')) + list((THEME / 'sections').glob('*.json')) + list((THEME / 'snippets').glob('*.liquid')):
+    t = f.read_text(); o = t
+    for a, b in NAME_FIX: t = re.sub(a, b, t)
+    if t != o: f.write_text(t); n30 += 1
+print('round 30 ok', n30, 'files')
+
+# ---- round 31: homepage 3D scroll keeps turning one way (last chapter used to swing back = "reversed" animation) ----
+p = THEME / 'assets/nd-3d.js'
+t = p.read_text()
+for a, b in (("{ pos: [4.5, 3.9, 6.1], tgt: [0, 0.2, 0], ox: 0.19 },", "{ pos: [-5.0, 3.9, 6.1], tgt: [0, 0.2, 0], ox: 0.19 }, // last step continues the same turn (front-left again) instead of swinging back"),
+             ("{ pos: [5.1, 3.9, 6.3], tgt: [0, 0.42, 0], ox: 0.2 },", "{ pos: [-5.1, 3.9, 6.3], tgt: [0, 0.42, 0], ox: 0.2 },"),
+             ("{ pos: [4.4, 4.2, 5.6], tgt: [0, 0.45, 0], ox: 0.19 },", "{ pos: [-4.6, 4.2, 5.6], tgt: [0, 0.45, 0], ox: 0.19 },")):
+    t = t.replace(a, b)
+p.write_text(t)
+print('round 31 ok')
+
+# ---- round 32: plugin picker on hardware pages — one field per chosen plugin, no duplicates, thumbnail A/B switch ----
+p = THEME / 'config/settings_schema.json'
+sch = json.loads(p.read_text())
+if not any(g.get('name') == 'Plugin picker' for g in sch):
+    sch.append({'name': 'Plugin picker', 'settings': [
+        {'type': 'paragraph', 'content': 'How customers add plugins on the Quad Cortex / Quad Cortex mini pages. Switch these to compare layouts (A/B).'},
+        {'type': 'select', 'id': 'plug_picker_style', 'label': 'Layout', 'default': 'fields', 'options': [
+            {'value': 'fields', 'label': 'One field per plugin (＋ プラグインを追加)'}, {'value': 'dropdown', 'label': 'One dropdown with checkboxes'}]},
+        {'type': 'select', 'id': 'plug_picker_thumb', 'label': 'Plugin images in the list', 'default': 'plugin', 'options': [
+            {'value': 'plugin', 'label': 'Plugin only (hide the repeated hardware)'}, {'value': 'both', 'label': 'Full image (hardware + plugin)'}, {'value': 'none', 'label': 'No images'}]},
+    ]})
+    p.write_text(json.dumps(sch, ensure_ascii=False, indent=2))
+p = THEME / 'sections/main-product.liquid'
+t = p.read_text()
+old = '<details class="plug-drop" data-plug-drop>\n          <summary class="plug-drop__btn"><span data-plug-summary>{{ s.plug_pick }}</span><i aria-hidden="true"></i></summary>'
+if old in t:
+    t = t.replace(old, '{%- assign pick_style = settings.plug_picker_style | default: \'fields\' -%}\n'
+        '        <div class="plug-fields" data-plug-fields data-remove-label="削除" hidden></div>\n'
+        '        <details class="plug-drop plug-drop--{{ pick_style }} plug-thumb--{{ settings.plug_picker_thumb | default: \'plugin\' }}" data-plug-drop data-style="{{ pick_style }}" data-add-label="＋ プラグインを追加" data-picked-label="選択済み">\n'
+        '          <summary class="plug-drop__btn"><span data-plug-summary>{{ s.plug_pick }}</span><i aria-hidden="true"></i></summary>')
+    t = t.replace('<span class="plug__price yen">+{{ addon_price | money_without_trailing_zeros }}</span>\n            </label>',
+                  '<span class="plug__price yen">+{{ addon_price | money_without_trailing_zeros }}</span>\n              <span class="plug__picked" aria-hidden="true">選択済み</span>\n            </label>')
+    p.write_text(t)
+p = THEME / 'assets/nd-product.js'
+t = p.read_text()
+if 'data-plug-fields' not in t:
+    t = t.replace("  /* accessories */", '''  /* "fields" layout: each chosen plugin gets its own row (with ×), the dropdown below adds the next one.
+     A plugin that is already chosen shows 「選択済み」 in the list and can't be picked twice. */
+  const drop = $('[data-plug-drop]', root), fields = $('[data-plug-fields]', root);
+  const fieldsMode = drop?.dataset.style === 'fields' && fields;
+  if (fieldsMode) {
+    plugs.forEach((cb) => cb.closest('.plug').addEventListener('click', (e) => { if (cb.checked) { e.preventDefault(); } }, true));
+    plugs.forEach((cb) => cb.addEventListener('change', () => { if (cb.checked) drop.open = false; }));
+    fields.addEventListener('click', (e) => {
+      const x = e.target.closest('[data-unpick]'); if (!x) return;
+      const cb = plugs.find((o) => o.value === x.dataset.unpick); if (cb) { cb.checked = false; cb.dispatchEvent(new Event('change')); }
+    });
+  }
+  const drawFields = () => {
+    if (!fieldsMode) return;
+    const p = state.plugs;
+    fields.hidden = !p.length;
+    fields.innerHTML = p.map((cb, i) => {
+      const img = cb.closest('.plug').querySelector('img');
+      return `<div class="plug-field"><span class="plug-field__n">${i + 1}</span>${img ? `<img src="${img.currentSrc || img.src}" alt="" width="60" height="38">` : ''}<span class="plug-field__name">${cb.dataset.short}</span><span class="plug-field__price yen">+${money(+cb.dataset.price)}</span><button type="button" class="plug-field__x" data-unpick="${cb.value}" aria-label="${fields.dataset.removeLabel} ${cb.dataset.short}">×</button></div>`;
+    }).join('');
+    plugs.forEach((cb) => cb.closest('.plug').classList.toggle('is-picked', cb.checked));
+    const sum = $('[data-plug-summary]', root);
+    if (sum) { sum.dataset.pick ??= sum.textContent; sum.textContent = p.length ? drop.dataset.addLabel : sum.dataset.pick; }
+    drop.hidden = !multi && p.length > 0; // one plugin per order without add-ons: no second field
+  };
+
+  /* accessories */''', 1)
+    pass  # render() hook edited in place (see nd-product.js)
+    p.write_text(t)
+css = '''
+/* plugin picker: one field per chosen plugin + thumbnail switch (Theme settings → Plugin picker) */
+.plug-fields { display: grid; gap: 8px; margin-bottom: 10px; }
+.plug-field { display: grid; grid-template-columns: 22px auto 1fr auto 32px; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(var(--ink-rgb), .04); }
+.plug-field__n { font-size: var(--fs-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.plug-field img { width: 60px; height: 38px; object-fit: contain; border-radius: 4px; }
+.plug-field__name { font-size: var(--fs-s); font-weight: 600; color: var(--text-hi); min-width: 0; }
+.plug-field__price { font-size: var(--fs-s); color: var(--text-2); }
+.plug-field__x { width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: var(--text-2); font-size: 20px; line-height: 1; cursor: pointer; }
+.plug-field__x:hover { color: var(--text-hi); background: rgba(var(--ink-rgb), .08); }
+.plug-field__x:active { transform: scale(.94); }
+.plug__picked { display: none; }
+.plug-drop--fields .plug.is-picked { cursor: default; opacity: .5; }
+.plug-drop--fields .plug.is-picked .plug__picked { display: block; grid-column: 3 / 5; grid-row: 1; justify-self: end; font-size: var(--fs-xs); color: var(--text-2); }
+.plug-drop--fields .plug.is-picked :is(.plug__price, input) { visibility: hidden; }
+.plug-drop--fields .plug-drop__btn { color: var(--text); }
+.plug-thumb--plugin .plug img { width: 40px !important; height: 40px !important; object-fit: cover !important; object-position: 100% 50% !important; }
+.plug-fields:has(~ .plug-thumb--plugin) .plug-field img { width: 40px; height: 40px; object-fit: cover; object-position: 100% 50%; }
+.plug-drop.plug-thumb--plugin .plug { grid-template-columns: 40px 1fr auto 20px !important; }
+.plug-thumb--none .plug img, .plug-fields:has(~ .plug-thumb--none) .plug-field img { display: none; }
+.plug-drop.plug-thumb--none .plug { grid-template-columns: 1fr auto 20px !important; }
+.plug-drop.plug-thumb--none .plug :is(.plug__name) { grid-column: 1; } .plug-drop.plug-thumb--none .plug .plug__price { grid-column: 2; } .plug-drop.plug-thumb--none .plug input { grid-column: 3; }
+.plug-fields:has(~ .plug-thumb--none) .plug-field { grid-template-columns: 22px 1fr auto 32px; }
+@media (max-width: 600px) { .plug-field { grid-template-columns: 18px auto 1fr auto 32px; gap: 10px; padding-left: 12px; } }
+'''
+p = THEME / 'assets/nd-product.css'
+t = p.read_text()
+if 'plug-field {' not in t: p.write_text(t + css)
+print('round 32 ok')
+
+# ---- round 33: Plugin page = bundle-only, compatibility tags, simple title; category switch for A/B (style vs Archetype / Non-Archetype / Bass) ----
+p = THEME / 'sections/nd-plugin-discovery.liquid'
+t = p.read_text()
+if 'plug-tags' not in t:
+    t = t.replace('<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>', '{%- if s.heading != blank -%}<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}')
+    t = t.replace('<p class="compat">{{ s.compat_label }}：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex {{ s.not_supported }}）</span></p>',
+        '<ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: \'対応\' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>\n'
+        '            <p class="compat-note">Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>')
+    # category mode (A/B): genre tabs or Archetype / Non-Archetype / Bass; ?cat=type|genre overrides for testing
+    t = t.replace('''        "tones": [''', '''        "mode": {{ s.category_mode | default: 'genre' | json }},
+        "types": [
+          { "id": "all", "label": {{ s.tone_all | json }} },
+          { "id": "archetype", "label": {{ s.type_archetype | default: 'Archetype' | json }} },
+          { "id": "nonarchetype", "label": {{ s.type_other | default: 'Non-Archetype' | json }} },
+          { "id": "bass", "label": {{ s.tone_bass | json }} }
+        ],
+        "tones": [''', 1)
+    t = t.replace('<article class="plugin-row reveal" data-tones="{{ b.tones | replace: \',\', \' \' }}"',
+        '{%- liquid\n          assign ptype = \'nonarchetype\'\n          assign pname = b.name | default: bp.title\n          if pname contains \'Archetype\'\n            assign ptype = \'archetype\'\n          elsif b.tones contains \'bass\'\n            assign ptype = \'bass\'\n          endif\n        -%}\n        <article class="plugin-row reveal" data-tones="{{ b.tones | replace: \',\', \' \' }}" data-types="{{ ptype }}"')
+    t = t.replace('<a class="mini-card" href="{{ p.url }}" data-tones="{{ p_tones }}">',
+        '{%- if p.title contains \'Archetype\' -%}{%- assign mtype = \'archetype\' -%}{%- elsif p_tones contains \'bass\' or p.title contains \'Parallax\' or p.title contains \'Darkglass\' -%}{%- assign mtype = \'bass\' -%}{%- else -%}{%- assign mtype = \'nonarchetype\' -%}{%- endif -%}\n              <a class="mini-card" href="{{ p.url }}" data-tones="{{ p_tones }}" data-types="{{ mtype }}">')
+    t = t.replace('    { "type": "text", "id": "rail_label", "label": "Filter label", "default": "サウンドの傾向で探す" },',
+        '    { "type": "select", "id": "category_mode", "label": "Plugin categories (A/B)", "default": "genre", "options": [{ "value": "genre", "label": "Music style (Progressive / ACG / …)" }, { "value": "type", "label": "Archetype / Non-Archetype / Bass" }], "info": "Each plugin keeps its own style line either way. Add ?cat=type or ?cat=genre to the page URL to preview the other one." },\n'
+        '    { "type": "text", "id": "rail_label", "label": "Filter label", "default": "サウンドの傾向で探す" },\n'
+        '    { "type": "text", "id": "rail_label_type", "label": "Filter label (Archetype mode)", "default": "タイプで探す" },\n'
+        '    { "type": "text", "id": "type_archetype", "label": "Type: Archetype", "default": "Archetype" },\n'
+        '    { "type": "text", "id": "type_other", "label": "Type: Non-Archetype", "default": "Archetype 以外" },')
+    t = t.replace('<p class="tone__label">{{ s.rail_label }}</p>', '<p class="tone__label" data-label-genre="{{ s.rail_label | escape }}" data-label-type="{{ s.rail_label_type | default: \'タイプで探す\' | escape }}">{{ s.rail_label }}</p>')
+    t = t.replace('    { "type": "text", "id": "not_supported", "label": "Not supported", "default": "非対応" },',
+        '    { "type": "text", "id": "not_supported", "label": "Not supported", "default": "非対応" },\n'
+        '    { "type": "text", "id": "compat_word", "label": "Compatible tag word", "default": "対応" },\n'
+        '    { "type": "text", "id": "bundle_only_label", "label": "Bundle-only tag", "default": "セット販売のみ" },\n'
+        '    { "type": "text", "id": "bundle_only_note", "label": "Bundle-only note", "default": "プラグイン単品ではご購入いただけません" },')
+    t = t.replace('"label": "Plugin page button", "default": "詳しく見る"', '"label": "Plugin page button", "default": "セットを見る"')
+    p.write_text(t)
+p = THEME / 'assets/plugin-discovery.js'
+t = p.read_text()
+if 'cfg.mode' not in t:
+    t = t.replace("  const rows = [...root.querySelectorAll('.plugin-row')];", """  // A/B: categories by music style (default) or Archetype / Non-Archetype / Bass; ?cat=type|genre overrides the theme setting
+  const qcat = new URLSearchParams(location.search).get('cat');
+  const byType = (qcat || cfg.mode) === 'type';
+  if (byType) cfg.tones = cfg.types;
+  const key = byType ? 'types' : 'tones';
+  const lbl = root.querySelector('.tone__label'); if (lbl && byType) lbl.textContent = lbl.dataset.labelType;
+  const rows = [...root.querySelectorAll('.plugin-row')];""", 1)
+    t = t.replace("const test = (el) => id === 'all' || (el.dataset.tones || '').split(/[\\s,]+/).includes(id);", "const test = (el) => id === 'all' || (el.dataset[key] || '').split(/[\\s,]+/).includes(id);")
+    p.write_text(t)
+for tpl in ('page.quadcortex-plugin-bundle', 'page.quadcortex-mini-plugin-bundle'):
+    head, d = load(tpl)
+    m = d['sections'].get('main', {}).get('settings', {})
+    hw = 'Quad Cortex mini' if 'mini' in tpl else 'Quad Cortex'
+    m['title_override'] = 'Plugin'
+    m['subtitle'] = f'プラグインは {hw} とのセット販売のみです。プラグイン単品ではご購入いただけません。'
+    for sec in d['sections'].values():
+        if sec.get('type') == 'nd-plugin-discovery':
+            sec['settings']['eyebrow'] = ''; sec['settings']['heading'] = ''
+    save(tpl, head, d)
+css = '''
+/* plugin rows: compatibility + bundle-only tags (solid, white on dark / black on light — never coloured, never outlined pills) */
+.plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
+.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 5px; background: var(--text-hi); color: var(--bg); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags svg { width: 12px; height: 12px; flex: none; }
+.plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }
+'''
+p = THEME / 'assets/nd-home.css'
+t = p.read_text()
+if '.plug-tags' not in t: p.write_text(t + css)
+print('round 33 ok')

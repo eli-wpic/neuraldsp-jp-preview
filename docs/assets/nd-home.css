@@ -246,3 +246,9 @@
 .tone-pill button { flex: none; padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font: 600 var(--fs-xs)/1 var(--font); cursor: pointer; white-space: nowrap; transition: background-color .2s, color .2s; }
 .tone-pill button:hover { color: var(--text); }
 .tone-pill button.is-on { background: var(--paper); color: var(--on-paper); }
+
+/* plugin rows: compatibility + bundle-only tags (solid, white on dark / black on light — never coloured, never outlined pills) */
+.plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
+.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 5px; background: var(--text-hi); color: var(--bg); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags svg { width: 12px; height: 12px; flex: none; }
+.plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }

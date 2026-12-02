@@ -66,20 +66,27 @@
 </div>
   <main id="MainContent" role="main" tabindex="-1">
     <div id="shopify-section-main" class="shopify-section"><section class="nd-page-head">
-  <div class="container"><p class="crumbs"><a href="/neuraldsp-jp-preview/">ホーム</a> / プラグインセット</p>
-    <h1>プラグインセット</h1><p class="nd-page-head__sub">プラグインは Quad Cortex または Quad Cortex mini とのセットでのみご購入いただけます。お好きなプラグインを選び、本体と一緒にお求めください。</p></div>
+  <div class="container"><p class="crumbs"><a href="/neuraldsp-jp-preview/">ホーム</a> / Plugin</p>
+    <h1>Plugin</h1><p class="nd-page-head__sub">プラグインは Quad Cortex mini とのセット販売のみです。プラグイン単品ではご購入いただけません。</p></div>
 </section>
 </div><div id="shopify-section-plugins" class="shopify-section"><section class="section plugins" id="plugins" data-plugins aria-labelledby="PluginsTitle-plugins">
   <div class="container">
-    <header class="section-head reveal"><p class="eyebrow">Sound Discovery</p><h2 id="PluginsTitle-plugins">あなたの音を、見つけよう。</h2><div class="nd-prose"><p>プラグインは、PC / Mac でギターやベースの音を作るソフトウェアです。対応プラグインは Quad Cortex / Quad Cortex mini にも読み込めます（Nano Cortex は非対応）。</p></div></header>
+    <header class="section-head reveal"><div class="nd-prose"><p>プラグインは、PC / Mac でギターやベースの音を作るソフトウェアです。対応プラグインは Quad Cortex / Quad Cortex mini にも読み込めます（Nano Cortex は非対応）。</p></div></header>
 
     <div class="tone reveal">
-      <p class="tone__label">サウンドの傾向で探す</p>
+      <p class="tone__label" data-label-genre="サウンドの傾向で探す" data-label-type="タイプで探す">サウンドの傾向で探す</p>
       <div class="tone__tabs" role="tablist" aria-label="サウンドの傾向で探す" data-tone-filter></div>
       <p class="tone__count" aria-live="polite" data-tone-count></p>
     </div>
     <script type="application/json" data-tones>
       {
+        "mode": "genre",
+        "types": [
+          { "id": "all", "label": "すべて" },
+          { "id": "archetype", "label": "Archetype" },
+          { "id": "nonarchetype", "label": "Archetype 以外" },
+          { "id": "bass", "label": "ベース" }
+        ],
         "tones": [
           { "id": "all", "label": "すべて" },
           { "id": "progressive", "label": "プログレッシブ" },
@@ -91,7 +98,7 @@
         "countAll": "{n}種類のプラグイン",
         "countSome": "{total}種類中 {n}種類が該当"
       }
-    </script><div class="plugin-list"><article class="plugin-row reveal" data-tones="progressive versatile" >
+    </script><div class="plugin-list"><article class="plugin-row reveal" data-tones="progressive versatile" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="iiU1MQy-sUU">
     <img src="https://i.ytimg.com/vi/iiU1MQy-sUU/hqdefault.jpg" width="480" height="360" alt="Archetype: Plini X" loading="lazy">
@@ -99,9 +106,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Plini X</h3><p>それを生み出したアーティストと共に、優雅に作り上げられた、真に多用途なプラグイン。</p><p class="genres">PROGRESSIVE / FUSION / AMBIENT</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Plini X</h3><p>それを生み出したアーティストと共に、優雅に作り上げられた、真に多用途なプラグイン。</p><p class="genres">PROGRESSIVE / FUSION / AMBIENT</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_0">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-pli">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_0">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-pli">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_0"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/plinix-product-card.png" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -117,7 +125,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="acg" >
+        </article><article class="plugin-row reveal" data-tones="acg" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="MhnkGMBn1tw">
     <img src="https://i.ytimg.com/vi/MhnkGMBn1tw/hqdefault.jpg" width="480" height="360" alt="Archetype: Gojira X" loading="lazy">
@@ -125,9 +133,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Gojira X</h3><p>メタル界で最も破壊力のあるギタリストの一人、Gojira のジョー・デュプランティエによる、誰もが求めるトーンがすべて詰め込まれています。</p><p class="genres">METAL / HIGH GAIN / EXPERIMENTAL</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Gojira X</h3><p>メタル界で最も破壊力のあるギタリストの一人、Gojira のジョー・デュプランティエによる、誰もが求めるトーンがすべて詰め込まれています。</p><p class="genres">METAL / HIGH GAIN / EXPERIMENTAL</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_1">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-goj">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_1">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-goj">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_1"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/a-gojira-x-product-card_cfb2c9e8-e68e-493b-b7ff-4ab47441172f.png" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -143,7 +152,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="versatile oldschool" >
+        </article><article class="plugin-row reveal" data-tones="versatile oldschool" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="Zy9uFDh9I6o">
     <img src="https://i.ytimg.com/vi/Zy9uFDh9I6o/hqdefault.jpg" width="480" height="360" alt="Archetype: Cory Wong X" loading="lazy">
@@ -151,9 +160,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Cory Wong X</h3><p>完璧なクリーン・トーンやエッジ・オブ・ブレイクアップ・トーンを求めるプレイヤーのために、幅広いサウンドオプションを備えた非常に多用途なプラグイン。</p><p class="genres">FUNK / CLEAN / EDGE OF BREAKUP</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Cory Wong X</h3><p>完璧なクリーン・トーンやエッジ・オブ・ブレイクアップ・トーンを求めるプレイヤーのために、幅広いサウンドオプションを備えた非常に多用途なプラグイン。</p><p class="genres">FUNK / CLEAN / EDGE OF BREAKUP</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_2">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-cor">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_2">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-cor">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_2"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/cwx-product-card.png" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -169,7 +179,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="oldschool versatile" >
+        </article><article class="plugin-row reveal" data-tones="oldschool versatile" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="qXxagV9Smcw">
     <img src="https://i.ytimg.com/vi/qXxagV9Smcw/hqdefault.jpg" width="480" height="360" alt="Archetype: John Mayer X" loading="lazy">
@@ -177,9 +187,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: John Mayer X</h3><p>JohnMayerを象徴するクリーントーンから、豊かな倍音を備えたオーバードライブまで幅広く対応。</p><p class="genres">BLUES / POP / CLEAN</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: John Mayer X</h3><p>JohnMayerを象徴するクリーントーンから、豊かな倍音を備えたオーバードライブまで幅広く対応。</p><p class="genres">BLUES / POP / CLEAN</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_3">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-joh">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_3">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-joh">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_3"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/archetype-john-mayer-x-product-card_3cfebe92-ef46-421f-a63d-ad279b159d9e.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -195,7 +206,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="progressive acg" >
+        </article><article class="plugin-row reveal" data-tones="progressive acg" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="ZyMbzakf2G8">
     <img src="https://i.ytimg.com/vi/ZyMbzakf2G8/hqdefault.jpg" width="480" height="360" alt="Archetype: Misha Mansoor X" loading="lazy">
@@ -203,9 +214,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Misha Mansoor X</h3><p>ハイゲインなモダンメタルトーンからクリアでアーティキュレートなサウンド、GlitchやLaserなどの実験的なエフェクトまで幅広く対応。</p><p class="genres">DJENT / PROGRESSIVE</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Misha Mansoor X</h3><p>ハイゲインなモダンメタルトーンからクリアでアーティキュレートなサウンド、GlitchやLaserなどの実験的なエフェクトまで幅広く対応。</p><p class="genres">DJENT / PROGRESSIVE</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_4">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-mis">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_4">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-mis">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_4"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/archetype-misha-mansoor-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -221,7 +233,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="progressive acg" >
+        </article><article class="plugin-row reveal" data-tones="progressive acg" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="Mz1uL3K75pY">
     <img src="https://i.ytimg.com/vi/Mz1uL3K75pY/hqdefault.jpg" width="480" height="360" alt="Archetype: Tim Henson X" loading="lazy">
@@ -229,9 +241,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Tim Henson X</h3><p>きらびやかなクリーンから温かみのあるクランチ、ヘヴィなリズムやリードまで幅広く対応し、象徴的なMultivoicerによる重層的なハーモニー表現も可能。</p><p class="genres">MATH ROCK / CLEAN / FINGERSTYLE</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Tim Henson X</h3><p>きらびやかなクリーンから温かみのあるクランチ、ヘヴィなリズムやリードまで幅広く対応し、象徴的なMultivoicerによる重層的なハーモニー表現も可能。</p><p class="genres">MATH ROCK / CLEAN / FINGERSTYLE</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_5">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-tim">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_5">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-tim">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_5"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/archetype-tim-henson-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -247,7 +260,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="acg versatile" >
+        </article><article class="plugin-row reveal" data-tones="acg versatile" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="ZS5Swq-FPy8">
     <img src="https://i.ytimg.com/vi/ZS5Swq-FPy8/hqdefault.jpg" width="480" height="360" alt="Archetype: Rabea X" loading="lazy">
@@ -255,9 +268,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Rabea X</h3><p>きらびやかなクリーンからクランチ、力強いモダンハイゲインまで幅広く対応し、革新的なOverlordモノシンセによってギターの表現力をさらに拡張。</p><p class="genres">MODERN METAL / AMBIENT</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Rabea X</h3><p>きらびやかなクリーンからクランチ、力強いモダンハイゲインまで幅広く対応し、革新的なOverlordモノシンセによってギターの表現力をさらに拡張。</p><p class="genres">MODERN METAL / AMBIENT</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_6">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-rab">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_6">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-rab">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_6"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/archetype-rabea-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -273,7 +287,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="progressive versatile" >
+        </article><article class="plugin-row reveal" data-tones="progressive versatile" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="XD5mratZFWE">
     <img src="https://i.ytimg.com/vi/XD5mratZFWE/hqdefault.jpg" width="480" height="360" alt="Archetype: Petrucci X" loading="lazy">
@@ -281,9 +295,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Petrucci X</h3><p>豊かで明瞭なクリーンから、重厚で力強いリードトーンまで幅広く対応し、4種類のアンプと多彩なエフェクトで自在なサウンドメイクが可能。</p><p class="genres">PROGRESSIVE METAL / LEAD</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Petrucci X</h3><p>豊かで明瞭なクリーンから、重厚で力強いリードトーンまで幅広く対応し、4種類のアンプと多彩なエフェクトで自在なサウンドメイクが可能。</p><p class="genres">PROGRESSIVE METAL / LEAD</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_7">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-pet">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_7">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-pet">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_7"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/archetype-petrucci-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -299,7 +314,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="progressive" >
+        </article><article class="plugin-row reveal" data-tones="progressive" data-types="archetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="bpod5JnymrA">
     <img src="https://i.ytimg.com/vi/bpod5JnymrA/hqdefault.jpg" width="480" height="360" alt="Archetype: Nolly X" loading="lazy">
@@ -307,9 +322,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Archetype: Nolly X</h3><p>QuadCortex®の高精度モデリングによって、プロレベルのギタートーンと緻密な音作りを実現します。</p><p class="genres">PROGRESSIVE / PRODUCTION</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Archetype: Nolly X</h3><p>QuadCortex®の高精度モデリングによって、プロレベルのギタートーンと緻密な音作りを実現します。</p><p class="genres">PROGRESSIVE / PRODUCTION</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_8">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-nol">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_8">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-nol">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_8"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/nolly-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -325,7 +341,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="oldschool" >
+        </article><article class="plugin-row reveal" data-tones="oldschool" data-types="nonarchetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="hNEJM997cYM">
     <img src="https://i.ytimg.com/vi/hNEJM997cYM/hqdefault.jpg" width="480" height="360" alt="Soldano SLO-100 X" loading="lazy">
@@ -333,9 +349,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Soldano SLO-100 X</h3><p>クラシックでありながら現代的なハイゲイントーンを備え、アメリカン・ハイゲインの源流を求めるプレイヤーに最適です。</p><p class="genres">ROCK / CLASSIC HIGH GAIN</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Soldano SLO-100 X</h3><p>クラシックでありながら現代的なハイゲイントーンを備え、アメリカン・ハイゲインの源流を求めるプレイヤーに最適です。</p><p class="genres">ROCK / CLASSIC HIGH GAIN</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_9">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-slo">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_9">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-slo">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_9"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/soldano-slo-100-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -351,7 +368,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="acg" >
+        </article><article class="plugin-row reveal" data-tones="acg" data-types="nonarchetype" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="rE7e61rS9pE">
     <img src="https://i.ytimg.com/vi/rE7e61rS9pE/hqdefault.jpg" width="480" height="360" alt="Fortin Nameless Suite X" loading="lazy">
@@ -359,9 +376,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Fortin Nameless Suite X</h3><p>圧倒的な歪みと凶悪なゲインに特化し、メタルからハードロックまで重厚なディストーションを求めるプレイヤーに最適です。</p><p class="genres">METAL / HIGH GAIN</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Fortin Nameless Suite X</h3><p>圧倒的な歪みと凶悪なゲインに特化し、メタルからハードロックまで重厚なディストーションを求めるプレイヤーに最適です。</p><p class="genres">METAL / HIGH GAIN</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_10">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-for">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_10">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-for">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_10"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/nameless-x-product-card_3.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">
@@ -377,7 +395,7 @@
 </div>
 
           </template>
-        </article><article class="plugin-row reveal" data-tones="bass" >
+        </article><article class="plugin-row reveal" data-tones="bass" data-types="bass" >
           <div class="plugin-media">
             <div class="plugin-media__frame"><div class="nd-yt" data-yt="VHpBHTmskDo">
     <img src="https://i.ytimg.com/vi/VHpBHTmskDo/hqdefault.jpg" width="480" height="360" alt="Parallax X" loading="lazy">
@@ -385,9 +403,10 @@
   </div></div>
           </div>
           <div class="plugin-copy">
-            <h3>Parallax X</h3><p>パラレルプロセッシングにより明瞭さと重厚感を両立し、タイトで存在感のある低域を求めるベーシストに最適です。</p><p class="genres">BASS</p><p class="compat">対応ハードウェア：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex 非対応）</span></p>
+            <h3>Parallax X</h3><p>パラレルプロセッシングにより明瞭さと重厚感を両立し、タイトで存在感のある低域を求めるベーシストに最適です。</p><p class="genres">BASS</p><ul class="plug-tags" aria-label="対応ハードウェア"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini 対応</li><li class="is-bundle">セット販売のみ</li></ul>
+            <p class="compat-note">Nano Cortex 非対応・プラグイン単品ではご購入いただけません</p>
             <div class="plugin-actions">
-              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_11">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-par">詳しく見る</a></div></div>
+              <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-plugin_11">14日間無料体験</button><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/quadcortex-mini-plugin-bundle-par">セットを見る</a></div></div>
           <template id="TrialTpl-plugin_11"><div class="trial-card">
   <div class="trial-card__art"><img src="https://cdn.shopify.com/s/files/1/0503/9089/2702/files/parallax-x-product-card.png?width=800" alt="" loading="lazy" width="900" height="560"></div>
   <div class="trial-card__body">

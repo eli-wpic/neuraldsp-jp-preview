@@ -210,7 +210,9 @@
           <h2 class="buy__h" id="PickerLabel-{{ section.id }}">{{ s.bundle_heading }}</h2>
           <p class="buy__sub">{%- if multi -%}{{ s.multi_sub }}{%- else -%}{{ s.bundle_sub }}{%- endif -%}</p>
         </div>
-        <details class="plug-drop" data-plug-drop>
+        {%- assign pick_style = settings.plug_picker_style | default: 'fields' -%}
+        <div class="plug-fields" data-plug-fields data-remove-label="削除" hidden></div>
+        <details class="plug-drop plug-drop--{{ pick_style }} plug-thumb--{{ settings.plug_picker_thumb | default: 'plugin' }}" data-plug-drop data-style="{{ pick_style }}" data-add-label="＋ プラグインを追加" data-picked-label="選択済み">
           <summary class="plug-drop__btn"><span data-plug-summary>{{ s.plug_pick }}</span><i aria-hidden="true"></i></summary>
         <div class="plugs is-open" role="group" aria-labelledby="PickerLabel-{{ section.id }}" data-plugs data-multi="{{ multi }}">
           {%- for b in s.bundles -%}
@@ -230,6 +232,7 @@
               {%- if b.featured_media -%}{{ b.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
               <span class="plug__name">{{ short }}</span>
               <span class="plug__price yen">+{{ addon_price | money_without_trailing_zeros }}</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label>
           {%- endfor -%}
         </div>

@@ -92,8 +92,8 @@
         <div>
           <h2 class="buy__h" id="PickerLabel-main">プラグインを追加（任意）</h2>
           <p class="buy__sub">本体のみも選べます。プラグインは複数選択できます。</p>
-        </div>
-        <details class="plug-drop" data-plug-drop>
+        </div><div class="plug-fields" data-plug-fields data-remove-label="削除" hidden></div>
+        <details class="plug-drop plug-drop--fields plug-thumb--plugin" data-plug-drop data-style="fields" data-add-label="＋ プラグインを追加" data-picked-label="選択済み">
           <summary class="plug-drop__btn"><span data-plug-summary>プラグインを選ぶ</span><i aria-hidden="true"></i></summary>
         <div class="plugs is-open" role="group" aria-labelledby="PickerLabel-main" data-plugs data-multi="true"><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-joh" data-plug
@@ -101,72 +101,84 @@
                 data-bundle-variant="48547767025882" data-bundle-price="30900000" data-addon-variant="48547767025883"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Archetype-John-Mayer-X-Product-Card.jpg?v=1788768470&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: John Mayer X</span>
               <span class="plug__price yen">+¥30,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-mis" data-plug
                 data-short="Archetype: Misha Mansoor X" data-price="2300000"
                 data-bundle-variant="48560822649050" data-bundle-price="30200000" data-addon-variant="48560822649051"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Misha-Mansoor-X-Product-Card_1.jpg?v=1788773478&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Misha Mansoor X</span>
               <span class="plug__price yen">+¥23,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-tim" data-plug
                 data-short="Archetype: Tim Henson X" data-price="2100000"
                 data-bundle-variant="48562631278810" data-bundle-price="30000000" data-addon-variant="48562631278811"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/55c591b501d0ddb14b480b77856d547f.jpg?v=1788838438&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Tim Henson X</span>
               <span class="plug__price yen">+¥21,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-rab" data-plug
                 data-short="Archetype: Rabea X" data-price="2500000"
                 data-bundle-variant="48562511610074" data-bundle-price="30400000" data-addon-variant="48562511610075"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/9af3667a0933776db0244a4b452d72bc.jpg?v=1788830585&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Rabea X</span>
               <span class="plug__price yen">+¥25,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-pet" data-plug
                 data-short="Archetype: Petrucci X" data-price="2700000"
                 data-bundle-variant="48563634700506" data-bundle-price="30600000" data-addon-variant="48563634700507"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/f656a5e79934a383da0fd0f4da9b8861.jpg?v=1788852132&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Petrucci X</span>
               <span class="plug__price yen">+¥27,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-goj" data-plug
                 data-short="Archetype: Gojira X" data-price="2300000"
                 data-bundle-variant="47043238035674" data-bundle-price="30200000" data-addon-variant="47043238035675"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Archetype-Gojira-X-Product-Card.jpg?v=1771216438&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Gojira X</span>
               <span class="plug__price yen">+¥23,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-for" data-plug
                 data-short="Fortin Nameless Suite X" data-price="1800000"
                 data-bundle-variant="47045836407002" data-bundle-price="29700000" data-addon-variant="47045836407003"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Fortin-Nameless-Suite-X-Product-Card.jpg?v=1771216356&width=240" alt="" loading="lazy"><span class="plug__name">Fortin Nameless Suite X</span>
               <span class="plug__price yen">+¥18,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-nol" data-plug
                 data-short="Archetype: Nolly X" data-price="2400000"
                 data-bundle-variant="47045837914330" data-bundle-price="30300000" data-addon-variant="47045837914331"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Archetype-Nolly-X-Product-Card.jpg?v=1771216135&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Nolly X</span>
               <span class="plug__price yen">+¥24,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-par" data-plug
                 data-short="Parallax X" data-price="1800000"
                 data-bundle-variant="47045838504154" data-bundle-price="29700000" data-addon-variant="47045838504155"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Parallax-X-Product-Card.jpg?v=1771216094&width=240" alt="" loading="lazy"><span class="plug__name">Parallax X</span>
               <span class="plug__price yen">+¥18,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-pli" data-plug
                 data-short="Archetype: Plini X" data-price="2100000"
                 data-bundle-variant="47045838536922" data-bundle-price="30000000" data-addon-variant="47045838536923"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Archetype-Plini-X-Product-Card.jpg?v=1771216010&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Plini X</span>
               <span class="plug__price yen">+¥21,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-slo" data-plug
                 data-short="Soldano SLO-100 X" data-price="1800000"
                 data-bundle-variant="47045838569690" data-bundle-price="29700000" data-addon-variant="47045838569691"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Soldano-SLO-100-X-Product-Card.jpg?v=1771215906&width=240" alt="" loading="lazy"><span class="plug__name">Soldano SLO-100 X</span>
               <span class="plug__price yen">+¥18,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label><label class="plug">
               <input type="checkbox" value="quadcortex-plugin-bundle-cor" data-plug
                 data-short="Archetype: Cory Wong X" data-price="2100000"
                 data-bundle-variant="47045835260122" data-bundle-price="30000000" data-addon-variant="47045835260123"
                 ><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-Quad-Cortex-Archetype-Cory-Wong-X-Product-Card.jpg?v=1771216396&width=240" alt="" loading="lazy"><span class="plug__name">Archetype: Cory Wong X</span>
               <span class="plug__price yen">+¥21,000</span>
+              <span class="plug__picked" aria-hidden="true">選択済み</span>
             </label></div>
         </details>
         <p class="picker-note"><span data-plug-count>プラグイン未選択（本体のみ）</span><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle#plugins">サウンドを聴いて選ぶ →</a></p><hr>

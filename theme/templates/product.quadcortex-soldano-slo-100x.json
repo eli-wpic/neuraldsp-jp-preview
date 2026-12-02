@@ -9,7 +9,7 @@
       "settings": {
         "show_buy": true,
         "video_url": "https://videos.ctfassets.net/8puu65w27ud0/1acXPXabixWIzzVtrqekO5/1337a6febceeb38ae7d4d6f494f87bf3/soldano-slo-x-hero-video-landing.mp4",
-        "title": "Quad Cortex + Archetype: Soldano SLO-100 X",
+        "title": "Quad Cortex + Soldano SLO-100 X",
         "subtitle": "アメリカン・ハイゲイン・トーンの源流となった伝説的アンプ",
         "film_url": "https://www.youtube.com/watch?v=hNEJM997cYM",
         "film_label": "▶ フル動画を見る"
@@ -95,7 +95,7 @@
     "custom_liquid_trial_modal": {
       "type": "nd-trial",
       "settings": {
-        "title": "Archetype: Soldano SLO-100 Xを\nダウンロードする",
+        "title": "Soldano SLO-100 Xを\nダウンロードする",
         "image_url": "https://cdn.shopify.com/s/files/1/0503/9089/2702/files/soldano-slo-100-x-product-card.png",
         "subline": "14日間無料体験",
         "description": "メールアドレスを入力して無料体験を始めましょう！",

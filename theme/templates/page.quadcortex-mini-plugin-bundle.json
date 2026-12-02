@@ -11,8 +11,8 @@
         "view_labels": "全体,タッチスクリーン,フットスイッチ,入力と出力,正面",
         "view_titles": "",
         "view_captions": "",
-        "title_override": "プラグインセット",
-        "subtitle": "プラグインは Quad Cortex または Quad Cortex mini とのセットでのみご購入いただけます。お好きなプラグインを選び、本体と一緒にお求めください。"
+        "title_override": "Plugin",
+        "subtitle": "プラグインは Quad Cortex mini とのセット販売のみです。プラグイン単品ではご購入いただけません。"
       }
     },
     "single_image_ltrqdb": {
@@ -169,8 +169,8 @@
       "type": "nd-plugin-discovery",
       "settings": {
         "anchor": "plugins",
-        "eyebrow": "Sound Discovery",
-        "heading": "あなたの音を、見つけよう。",
+        "eyebrow": "",
+        "heading": "",
         "body": "<p>プラグインは、PC / Mac でギターやベースの音を作るソフトウェアです。対応プラグインは Quad Cortex / Quad Cortex mini にも読み込めます（Nano Cortex は非対応）。</p>",
         "trial_note": "",
         "browse_label": "さらに多くのプラグインをお探しの方へ",

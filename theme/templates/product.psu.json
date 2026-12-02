@@ -38,7 +38,7 @@
       "type": "nd-hero",
       "settings": {
         "title": "電源アダプター（PSU）",
-        "subtitle": "Quad Cortex用電源アダプターです。Nano Cortex・Quad Cortex Miniでもご使用いただけます。",
+        "subtitle": "Quad Cortex用電源アダプターです。Nano Cortex・Quad Cortex miniでもご使用いただけます。",
         "asset_image": "psu-hero.webp",
         "show_buy": true,
         "buy_label": "購入する",

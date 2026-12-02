@@ -16,6 +16,12 @@ document.querySelectorAll('[data-plugins]').forEach((root) => {
   const cfg = readJSON(root.querySelector('[data-tones]'));
   const bar = root.querySelector('[data-tone-filter]');
   if (!cfg || !bar) return;
+  // A/B: categories by music style (default) or Archetype / Non-Archetype / Bass; ?cat=type|genre overrides the theme setting
+  const qcat = new URLSearchParams(location.search).get('cat');
+  const byType = (qcat || cfg.mode) === 'type';
+  if (byType) cfg.tones = cfg.types;
+  const key = byType ? 'types' : 'tones';
+  const lbl = root.querySelector('.tone__label'); if (lbl && byType) lbl.textContent = lbl.dataset.labelType;
   const rows = [...root.querySelectorAll('.plugin-row')];
   const minis = [...root.querySelectorAll('.mini-card')];
   const count = root.querySelector('[data-tone-count]');
@@ -33,7 +39,7 @@ document.querySelectorAll('[data-plugins]').forEach((root) => {
 
   const apply = (id) => {
     root.querySelectorAll('.nd-yt iframe, .nd-yt video').forEach((f) => { f.parentElement.classList.remove('is-playing'); f.remove(); });
-    const test = (el) => id === 'all' || (el.dataset.tones || '').split(/[\s,]+/).includes(id);
+    const test = (el) => id === 'all' || (el.dataset[key] || '').split(/[\s,]+/).includes(id);
     let n = 0, nMini = 0;
     const was = new Set(rows.filter((r) => !r.hidden));
     rows.forEach((r) => { const m = test(r); n += m; r.hidden = !m; r.classList.add('is-in'); });

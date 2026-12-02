@@ -126,7 +126,9 @@ function init(root) {
   const multi = plugBox?.dataset.multi === 'true';
   const plugCount = $('[data-plug-count]', root);
   let warnTimer;
+  const fieldsStyle = $('[data-plug-drop]', root)?.dataset.style === 'fields' && $('[data-plug-fields]', root);
   plugs.forEach((cb) => cb.addEventListener('change', () => {
+    if (fieldsStyle && !cb.checked && !cb._unpick) { cb.checked = true; return; } // fields layout: a chosen plugin is removed with its ×, never unticked twice in the list
     if (!multi && cb.checked && plugs.some((o) => o !== cb && o.checked)) {
       plugs.forEach((o) => { if (o !== cb) o.checked = false; });
       plugCount.textContent = S.oneOnly;
@@ -153,6 +155,31 @@ function init(root) {
     state.plugs = plugs.filter((o) => o.checked);
     if (plugs.slice(3).some((o) => o.checked)) openPlugs(true);
   }
+
+  /* "fields" layout: each chosen plugin gets its own row (with ×), the dropdown below adds the next one.
+     A plugin that is already chosen shows 「選択済み」 in the list and can't be picked twice. */
+  const drop = $('[data-plug-drop]', root), fields = $('[data-plug-fields]', root);
+  const fieldsMode = drop?.dataset.style === 'fields' && fields;
+  if (fieldsMode) {
+    plugs.forEach((cb) => cb.addEventListener('change', () => { if (cb.checked) drop.open = false; }));
+    fields.addEventListener('click', (e) => {
+      const x = e.target.closest('[data-unpick]'); if (!x) return;
+      const cb = plugs.find((o) => o.value === x.dataset.unpick); if (cb) { cb._unpick = true; cb.checked = false; cb.dispatchEvent(new Event('change')); cb._unpick = false; }
+    });
+  }
+  const drawFields = () => {
+    if (!fieldsMode) return;
+    const p = state.plugs;
+    fields.hidden = !p.length;
+    fields.innerHTML = p.map((cb, i) => {
+      const img = cb.closest('.plug').querySelector('img');
+      return `<div class="plug-field"><span class="plug-field__n">${i + 1}</span>${img ? `<img src="${img.currentSrc || img.src}" alt="" width="60" height="38">` : ''}<span class="plug-field__name">${cb.dataset.short}</span><span class="plug-field__price yen">+${money(+cb.dataset.price)}</span><button type="button" class="plug-field__x" data-unpick="${cb.value}" aria-label="${fields.dataset.removeLabel} ${cb.dataset.short}">×</button></div>`;
+    }).join('');
+    plugs.forEach((cb) => cb.closest('.plug').classList.toggle('is-picked', cb.checked));
+    const sum = $('[data-plug-summary]', root);
+    if (sum) { sum.dataset.pick ??= sum.textContent; sum.textContent = p.length ? drop.dataset.addLabel : sum.dataset.pick; }
+    drop.hidden = !multi && p.length > 0; // one plugin per order without add-ons: no second field
+  };
 
   /* accessories */
   $$('[data-acc] input', root).forEach((cb) => cb.addEventListener('change', () => { cb.checked ? state.acc.add(cb) : state.acc.delete(cb); render(); }));
@@ -209,7 +236,8 @@ function init(root) {
     $('[data-sticky-title]', root).textContent = names.length ? `${data.title} + ${names.join(' + ')}` : data.title;
     $('[data-sticky-meta]', root).textContent = state.acc.size ? `${[...state.acc].map((cb) => cb.dataset.accName).join('・')} ${S.selected}` : S.noAccessories;
     if (plugCount && !plugCount.classList.contains('is-warn')) plugCount.textContent = names.length ? S.plugCount.replace('{n}', names.length) : S.plugNone;
-    const sum = $('[data-plug-summary]', root);
+    const sum = fieldsMode ? null : $('[data-plug-summary]', root);
+    drawFields();
     if (sum) { sum.dataset.pick ??= sum.textContent; sum.textContent = names.length ? plugLabel(names) : sum.dataset.pick; sum.closest('summary').classList.toggle('has-pick', names.length > 0); }
     $('[data-variant-input]', root).value = !p.length || multi ? state.variant.id : p[0].dataset.bundleVariant;
     const avail = state.variant.available && state.variant.price > 0 && p.every((cb) => !cb.disabled);

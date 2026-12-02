@@ -179,5 +179,50 @@
         "default": ""
       }
     ]
+  },
+  {
+    "name": "Plugin picker",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "How customers add plugins on the Quad Cortex / Quad Cortex mini pages. Switch these to compare layouts (A/B)."
+      },
+      {
+        "type": "select",
+        "id": "plug_picker_style",
+        "label": "Layout",
+        "default": "fields",
+        "options": [
+          {
+            "value": "fields",
+            "label": "One field per plugin (＋ プラグインを追加)"
+          },
+          {
+            "value": "dropdown",
+            "label": "One dropdown with checkboxes"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "plug_picker_thumb",
+        "label": "Plugin images in the list",
+        "default": "plugin",
+        "options": [
+          {
+            "value": "plugin",
+            "label": "Plugin only (hide the repeated hardware)"
+          },
+          {
+            "value": "both",
+            "label": "Full image (hardware + plugin)"
+          },
+          {
+            "value": "none",
+            "label": "No images"
+          }
+        ]
+      }
+    ]
   }
 ]
