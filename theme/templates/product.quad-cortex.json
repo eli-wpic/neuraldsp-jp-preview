@@ -672,8 +672,18 @@
     },
     "custom_liquid_ewjyyk": {
       "type": "nd-specs",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "manual": {
+          "type": "card",
+          "settings": {
+            "label": "マニュアル",
+            "url": "/pages/quad-cortex-manual"
+          }
+        }
+      },
+      "block_order": [
+        "manual"
+      ],
       "settings": {
         "band": "light"
       }

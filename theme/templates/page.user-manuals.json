@@ -1,0 +1,56 @@
+/*
+ * User manuals index: create a page with handle user-manuals and assign this template.
+ */
+{
+  "sections": {
+    "hub": {
+      "type": "nd-manual-hub",
+      "settings": {
+        "eyebrow": "サポート",
+        "heading": "ユーザー・マニュアル",
+        "intro": "<p>各製品の使い方を日本語でご覧いただけます。</p>",
+        "button_label": "マニュアルを読む"
+      },
+      "blocks": {
+        "m0": {
+          "type": "manual",
+          "settings": {
+            "title": "Quad Cortex",
+            "version": "CorOS 4.1.1 対応",
+            "image_asset": "qc-photo-1.webp",
+            "scale": 100,
+            "url": "/pages/quad-cortex-manual"
+          }
+        },
+        "m1": {
+          "type": "manual",
+          "settings": {
+            "title": "Quad Cortex mini",
+            "version": "CorOS 4.1.1 対応",
+            "image_asset": "mini-photo-2.webp",
+            "scale": 79,
+            "url": "/pages/quad-cortex-mini-manual"
+          }
+        },
+        "m2": {
+          "type": "manual",
+          "settings": {
+            "title": "Nano Cortex",
+            "version": "NanOS 2.3.0 対応",
+            "image_asset": "nano-photo-1.webp",
+            "scale": 50,
+            "url": "/pages/nano-cortex-manual"
+          }
+        }
+      },
+      "block_order": [
+        "m0",
+        "m1",
+        "m2"
+      ]
+    }
+  },
+  "order": [
+    "hub"
+  ]
+}

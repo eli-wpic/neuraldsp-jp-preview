@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-scheme="dark" data-ctone="dark">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="canonical" href="/neuraldsp-jp-preview/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>Nano Cortex ユーザー・マニュアル &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement,live=false;if(live)h.dataset.scheme='campaign';try{var s=live?sessionStorage.getItem('nd-scheme-c'):localStorage.getItem('nd-scheme');if(s==='light'||s==='dark'||(s==='campaign'&&live))h.dataset.scheme=s}catch(e){}h.dataset.campaign=live?'live':''})()</script><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <script>
+    window.ndTheme = {
+      routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
+      strings: { addError: "カートに追加できませんでした。時間をおいて再度お試しください。" }
+    };
+  </script>
+  
+</head>
+<body class="template-object-object"><div class="nd-colorbar" role="group" aria-label="サイトの色">
+      <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
+      <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button></div>
+    <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
+  <div id="shopify-section-header" class="shopify-section"><header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"><span class="logo__region">JAPAN</span></a>
+
+    <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+            </div><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 2"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"><strong>電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+            </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
+
+    <div class="header-icons">
+      <a class="icon-btn hide-sm" href="/neuraldsp-jp-preview/search" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><a class="icon-btn hide-sm header-login" href="https://neuraldsp.jp/account"><span class="header-login__label">ログイン</span></a><a class="icon-btn header-cart" href="/neuraldsp-jp-preview/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="header-cart__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="MobileNav" data-menu-toggle><span class="menu-toggle__open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-toggle__close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
+          <p class="mobile-nav__label">ハードウェア</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
+        </div><div class="mobile-nav__section">
+          <p class="mobile-nav__label">アクセサリー</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
+        </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
+
+
+</div>
+  <main id="MainContent" role="main" tabindex="-1">
+    <div id="shopify-section-manual" class="shopify-section"><section class="man" data-manual>
+  <header class="man-hero container"><p class="eyebrow">ユーザー・マニュアル</p><h1 class="man-hero__title">Nano Cortex ユーザー・マニュアル</h1><p class="man-hero__ver">NanOS 2.3.0 対応</p><div class="man-hero__actions"><a class="btn btn--primary" href="/neuraldsp-jp-preview/products/nano-cortex">製品ページ</a><a class="btn btn--ext" href="https://neuraldsp.com/manual/nano-cortex" target="_blank" rel="noopener">英語版マニュアル（公式）</a></div>
+  </header>
+  <div class="man-layout container">
+    <nav class="man-toc" aria-label="目次">
+      <details class="man-toc__box" open data-toc-box>
+        <summary class="man-toc__head">目次</summary><ol class="man-toc__list"><li><a href="#ch-01" data-toc="ch-01"><span>01</span>Nano Cortexへようこそ</a><ol><li><a href="#nano-cortex-s1">主な機能</a></li><li><a href="#nano-cortex-s2">Cortex Cloud</a></li><li><a href="#nano-cortex-s3">お問い合わせ</a></li></ol></li><li><a href="#ch-02" data-toc="ch-02"><span>02</span>概要</a><ol><li><a href="#nano-cortex-s4">Nano Cortexの外形寸法</a></li></ol></li><li><a href="#ch-03" data-toc="ch-03"><span>03</span>クイック・スタート・ガイド</a><ol><li><a href="#nano-cortex-s5">Nano Cortexの電源を入れる</a></li><li><a href="#nano-cortex-s6">Nano Cortexの電源を切る</a></li><li><a href="#nano-cortex-s7">機器を接続する</a></li><li><a href="#nano-cortex-s8">基本操作</a></li><li><a href="#nano-cortex-s9">Neural Captureクイック・ガイド</a></li><li><a href="#nano-cortex-s10">Cortex Cloudアプリとのペアリング</a></li><li><a href="#nano-cortex-s11">パラメーター・ロック</a></li><li><a href="#nano-cortex-s12">入出力のクリッピング表示</a></li></ol></li><li><a href="#ch-04" data-toc="ch-04"><span>04</span>パフォーマンス・モード</a><ol><li><a href="#nano-cortex-s13">パフォーマンス・モードを開く</a></li><li><a href="#nano-cortex-s14">信号のパス</a></li><li><a href="#nano-cortex-s15">パフォーマンス・モードの操作</a></li><li><a href="#nano-cortex-s16">キャプチャー・ライブラリー</a></li><li><a href="#nano-cortex-s17">IRローダー</a></li><li><a href="#nano-cortex-s18">エフェクト</a></li><li><a href="#nano-cortex-s19">プリセットの切り替えと保存</a></li><li><a href="#nano-cortex-s20">キャプチャー・ボリュームと入力ノイズ・ゲート</a></li><li><a href="#nano-cortex-s21">テンポ</a></li><li><a href="#nano-cortex-s22">チューナー</a></li></ol></li><li><a href="#ch-05" data-toc="ch-05"><span>05</span>キャプチャー・モード</a><ol><li><a href="#nano-cortex-s23">Neural Captureとは</a></li><li><a href="#nano-cortex-s24">キャプチャー・モードを開く</a></li><li><a href="#nano-cortex-s25">接続図</a></li><li><a href="#nano-cortex-s26">Neural Captureのキャリブレーション設定</a></li><li><a href="#nano-cortex-s27">キャプチャーの処理</a></li><li><a href="#nano-cortex-s28">Neural Captureの試聴と保存</a></li><li><a href="#nano-cortex-s29">Neural Capture Version 2プレーヤー</a></li></ol></li><li><a href="#ch-06" data-toc="ch-06"><span>06</span>Cortex Cloudアプリ</a><ol><li><a href="#nano-cortex-s30">Cortex Cloudの機能</a></li><li><a href="#nano-cortex-s31">Bluetoothペアリング</a></li><li><a href="#nano-cortex-s32">Devices画面</a></li><li><a href="#nano-cortex-s33">コンテンツをダウンロードする</a></li><li><a href="#nano-cortex-s34">プリセット・ライブラリー</a></li><li><a href="#nano-cortex-s35">Neural Captureライブラリー</a></li><li><a href="#nano-cortex-s36">IRローダー・ライブラリー</a></li><li><a href="#nano-cortex-s37">エフェクト・ライブラリー</a></li><li><a href="#nano-cortex-s38">アプリから新しいNeural Captureを作成する</a></li><li><a href="#nano-cortex-s39">テンポとメトロノーム（アプリ）</a></li><li><a href="#nano-cortex-s40">チューナー（アプリ）</a></li><li><a href="#nano-cortex-s41">USB MIDI出力</a></li><li><a href="#nano-cortex-s42">MIDIメッセージの受信</a></li><li><a href="#nano-cortex-s43">受信MIDI CC一覧</a></li><li><a href="#nano-cortex-s44">クラウド・バックアップ</a></li><li><a href="#nano-cortex-s45">エクスプレッション・ペダルの設定</a></li><li><a href="#nano-cortex-s46">ファームウェアのアップデート</a></li><li><a href="#nano-cortex-s47">本体設定</a></li></ol></li><li><a href="#ch-07" data-toc="ch-07"><span>07</span>コンピューターとの接続</a><ol><li><a href="#nano-cortex-s48">USBオーディオの設定</a></li><li><a href="#nano-cortex-s49">USBチャンネル</a></li><li><a href="#nano-cortex-s50">ホスト側のモニター</a></li></ol></li><li><a href="#ch-08" data-toc="ch-08"><span>08</span>補足情報</a><ol><li><a href="#nano-cortex-s51">バーチャル・デバイス一覧</a></li><li><a href="#nano-cortex-s52">ファクトリー・リセット</a></li><li><a href="#nano-cortex-s53">ハードウェア仕様</a></li><li><a href="#nano-cortex-s54">規制に関する情報</a></li></ol></li></ol></details>
+    </nav>
+    <article class="man-body"><section class="man-chapter" id="ch-01" data-ch><h2 class="man-ch"><span class="man-ch__n">01</span>Nano Cortexへようこそ</h2>
+<p>Neural DSP® Nano Cortex® ユーザー・マニュアル［NanOS 2.3.0］</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-17c45ebce4.webp" width="1020" height="730" alt="NC ModelBack 001" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<h3 id="nano-cortex-s1">主な機能</h3>
+<p>Nano Cortexには、Neural DSPハードウェアを代表する機能のひとつ、Neural Capture（ニューラル・キャプチャー）が搭載されています。この独自技術は、実物のアンプ、スピーカー・キャビネット、オーバードライブ・ペダルの音響特性を、きわめて高い精度で学習し、再現します。<br />
+<br />
+シグナル・チェーンにNeural Capture、IRローダー、エフェクトを追加してプリセットを作成できます。Cortex Cloudアプリでは、より詳細なプリセット編集や追加機能を利用できます。</p>
+<p>• Neural Capture</p>
+<p>• 64個のプリセット・スロット</p>
+<p>• 5つのバンクに整理された25個のキャプチャー・スロット</p>
+<p>• 5個のIRスロット</p>
+<p>• 単独でも組み合わせても使用できる5個のエフェクト・スロット</p>
+<p>• MIDI対応とBluetooth接続</p>
+<p>• Cortex Cloudアプリから数千種類のNeural Captureにアクセス</p>
+<h3 id="nano-cortex-s2">Cortex Cloud</h3>
+<p>Cortex Cloudアプリで、ユーザーやNeural Captureを探すことができます。</p>
+<p>• Cortex Cloud（App Store）</p>
+<p>• Cortex Cloud（Google Play）</p>
+<h3 id="nano-cortex-s3">お問い合わせ</h3>
+<p>Neural DSP Technologiesは、登録ユーザーの皆様に、電子メールによる専門的なテクニカル・サポートを無料で提供しています。お問い合わせの前に、ナレッジベースを検索し、ご質問への回答がすでに公開されていないかご確認ください。</p>
+<p>解決方法が見つからない場合は、support@neuraldsp.comまでお問い合わせください。</p>
+</section><section class="man-chapter" id="ch-02" data-ch><h2 class="man-ch"><span class="man-ch__n">02</span>概要</h2>
+<p>Nano Cortexの重量は620 g（1.36 lbs）、外形寸法は14.4 × 10.3 × 6.2 cm（5.6 × 4.0 × 2.4インチ）です。</p>
+<h3 id="nano-cortex-s4">Nano Cortexの外形寸法</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7273cd0a04.webp" width="896" height="636" alt="NC TOP 3b" loading="lazy" decoding="async" style="--dw:382px"></figure>
+<p>上面図</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-027f7c112c.webp" width="896" height="374" alt="NC BACK 4a" loading="lazy" decoding="async" style="--dw:382px"></figure>
+<p>背面図</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-bf6b1c0a63.webp" width="896" height="374" alt="NC SIDE 3b" loading="lazy" decoding="async" style="--dw:382px"></figure>
+<p>側面図</p>
+</section><section class="man-chapter" id="ch-03" data-ch><h2 class="man-ch"><span class="man-ch__n">03</span>クイック・スタート・ガイド</h2>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-49af794c4e.webp" width="1200" height="315" alt="NC QSG 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<h3 id="nano-cortex-s5">Nano Cortexの電源を入れる</h3>
+<p>Nano Cortexを電源に接続します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ce5808dba4.webp" width="396" height="28" alt="Booting Sequence 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>数秒後にBANK、CAPTURE、FX、IRのLEDが点灯し、起動中であることを示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-eb166c362d.webp" width="1200" height="362" alt="Booting Up New" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>起動が完了すると、パフォーマンス・モードになります。</p>
+<h4 id="h.lgnwwucrifl2">電源について</h4>
+<p>Nano Cortexは、次の2種類の電源で動作します。</p>
+<p><strong>• 外部電源：</strong>センター・マイナス、DC 9～12 V、600 mA以上、標準2.1/5.5 mm DCプラグの電源を使用します。Quad Cortex用電源も使用できます。</p>
+<p><strong>• USB-C：</strong>USB-C経由の5 V／1.5 A給電にも対応します。付属のUSB-Cケーブルで、コンピューターまたは仕様に適合したUSB-C電源に接続してください。</p>
+<aside class="man-note"><p><strong>仕様に適合したUSB-C電源</strong></p>
+<p>性能と安全性を確保するため、5 V／1.5 Aの仕様に適合したUSB-C電源を使用してください。</p>
+<p>USB-Aポートではデータを送受信できますが、本機を完全に動作させるための電力は供給できません。USB-Aポートや仕様に適合しないUSBハブを使用すると、正常に動作しない場合があります。安定した動作と信頼性を維持するため、USB-C電源が必要な仕様を満たしていることを確認してください。</p></aside>
+<h3 id="nano-cortex-s6">Nano Cortexの電源を切る</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-fba1bd822c.webp" width="1200" height="362" alt="NC OFF2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano Cortexを電源から外すと、電源が切れます。</p>
+<h3 id="nano-cortex-s7">機器を接続する</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-49cbfe81dd.webp" width="1200" height="385" alt="GEAR WIREFRAME 1 V4" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>楽器をINPUTに接続します。</p>
+<p>スタジオ・モニター、PA、FRFRキャビネットをOUTPUT 1L／2Rに接続します。ヘッドホンはHP OUTPUTに接続できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b402784eab.webp" width="1200" height="344" alt="GEAR WIREFRAME 2 V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペダルボードに組み込む場合は、INPUTとOUTPUTS 1L/2Rを使用し、オーディオ・チェーン内の必要な位置に接続してください。</p>
+<h3 id="nano-cortex-s8">基本操作</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-37101a88e2.webp" width="1048" height="276" alt="CAPTURE GLOBAL CONTROLs B2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>GAIN、BASS、MID、TREBLEノブを時計回りまたは反時計回りに回すと、キャプチャーの各パラメーターを調整できます。</p>
+<p>LEVELノブで、マスター・ボリューム（OUTPUT 1L／2R）を調整します。</p>
+<p>背面のHP OUTノブで、ヘッドホン出力のボリュームを調整します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e0f332cc57.webp" width="778" height="86" alt="Bank Cycle V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BANKを押すと、キャプチャーのバンクが順番に切り替わります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4faff161b4.webp" width="788" height="210" alt="CAPTURE SLOTS V8" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを時計回りまたは反時計回りに回すと、キャプチャー・スロットを選択できます。</p>
+<p>ライブラリー内のNeural Captureを、どのスロットにも割り当てずに使用している場合は、すべてのスロットLEDが点灯します。</p>
+<p>LEDが点灯しない最後の位置を選択すると、Neural Captureがバイパスされます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-c19f3ad325.webp" width="778" height="162" alt="Preset AB V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを押すと、プリセットIA／IBが切り替わります。割り当てるプリセットはCortex Cloudアプリで変更できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-70f16edf75.webp" width="778" height="162" alt="Preset IIBA" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを押すと、プリセットIIA／IIBが切り替わります。割り当てるプリセットはCortex Cloudアプリで変更できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-eb93ddd95e.webp" width="778" height="90" alt="FX Cycle V4" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>FXを押すと、エフェクト・スロットが順番に切り替わります。FXを長押しすると、選択中のエフェクトのバイパス／有効を切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-dd0232d110.webp" width="904" height="190" alt="FX AMOUNT V4" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>AMOUNTノブを時計回りまたは反時計回りに回すと、選択中のエフェクトのかかり具合を調整できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3823bc9d8a.webp" width="790" height="212" alt="IR SLOTS V8" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを時計回りまたは反時計回りに回すと、IRスロットを選択できます。</p>
+<p>ライブラリー内のIRを、どのスロットにも割り当てずに使用している場合は、すべてのスロットLEDが点灯します。</p>
+<p>LEDが点灯しない最後の位置を選択すると、IRローダーがバイパスされます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1f70437c41.webp" width="776" height="164" alt="Tunner Access 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを2秒間長押しすると、チューナーが開きます。フットスイッチIIを押すと終了します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-92dc8ddece.webp" width="778" height="96" alt="Action Buttons V6b" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXIT、CAPTURE、SAVEボタンは、Neural Captureの作成、プリセットの保存、Bluetoothペアリングに使用します。</p>
+<h3 id="nano-cortex-s9">Neural Captureクイック・ガイド</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-651c1e64b5.webp" width="1200" height="514" alt="Frame 1179" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Neural Captureは、アンプ、スピーカー・キャビネット、オーバードライブ・ペダルの音響特性を、きわめて高い精度とリアリティーで学習し、再現する機能です。</p>
+<p>キャプチャーを作成するには、オーバードライブ・ペダル、マイクで収音するキャビネット、またはリアクティブ・ロード・ボックスを接続したアンプをNano Cortexに接続します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-90beec8772.webp" width="778" height="96" alt="Capture Mode V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTUREを押すと、キャプチャー・モードになります。CAPTUREのLEDリングは点灯したままになります。</p>
+<h4 id="h.lcyih24hlkf7">01 リファレンス用の楽器</h4>
+<p>楽器をINPUTに接続します。</p>
+<h4 id="h.b77nmedp3loj">02 モニター機器</h4>
+<p>ヘッドホンをHP OUTPUTに、またはモニター・スピーカーをOUTPUT 1Lに接続します。</p>
+<h4 id="h.noswjkamj96j">03 対象機器</h4>
+<p>Nano CortexのOUTPUT 2R（CAPTURE OUT）を、対象機器の入力に接続します。</p>
+<h4 id="h.ohjoebbd823e">04 Nano Cortexへのリターン</h4>
+<p>対象機器の出力を、Nano CortexのCAPTURE INPUTに接続します。</p>
+<h4 id="h.kr9uxx3uo7rj">05 キャプチャー入力のゲイン</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-edcec31061.webp" width="778" height="206" alt="CAPTURE GAIN V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>GAINノブで、CAPTURE INPUTのレベルを設定します。</p>
+<h4 id="h.tfmsnyggxeq1">06 キャプチャーを開始する</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-54ca66dfa4.webp" width="778" height="96" alt="CAPTURE START V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTUREを3秒間長押しすると、キャプチャーが始まります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-38cc2ab289.webp" width="778" height="108" alt="CAPTURE Progress V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>処理が始まると、CAPTUREのLEDリングが徐々に点灯します。</p>
+<h4 id="h.2ziqm8lqvqq6">07 試聴と保存</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-6b472bc3c4.webp" width="1200" height="300" alt="Capture AB Controls 003" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを押すと、Neural Captureと対象機器を切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1a6bc957ac.webp" width="778" height="96" alt="Preset Saving V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>SAVEを押して、新しく作成したキャプチャーの保存操作を開始します。BANKとキャプチャー・スロットを選択し、SAVEを3秒間長押しして保存します。</p>
+<h3 id="nano-cortex-s10">Cortex Cloudアプリとのペアリング</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-64f30d4612.webp" width="1200" height="545" alt="BT 0035" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>Cortex Cloudアプリでは、より詳細なプリセット編集や追加機能を利用できます。</p>
+<h4 id="h.gnk1mx6j5qzn">Bluetoothペアリング</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-caf742f6c2.webp" width="1200" height="139" alt="BT Pairing 5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Cortex Cloudアプリを開き、DevicesメニューでAdd Newをタップします。近くにあるNano Cortexの検索が始まります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7de261ad58.webp" width="1200" height="299" alt="BT pairing short NEW" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITとCAPTUREを同時に1秒間長押しすると、ペアリング・モードになります。</p>
+<p>GAINのLEDリングが時計回りに点灯し、フットスイッチIのLEDがゆっくり点滅して、ペアリング・モードであることを示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3b0b86b69f.webp" width="1200" height="292" alt="BT Pairing Succesful 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペアリングが完了すると、アプリに現在のNano Cortexの設定が表示されます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペアリング・モードでEXITを押すと、パフォーマンス・モードに戻ります。</p>
+<h3 id="nano-cortex-s11">パラメーター・ロック</h3>
+<p>演奏中の意図しないパラメーター変更を防ぐため、ノブとフットスイッチの回転操作を一時的に無効にできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ae08170fbb.webp" width="792" height="110" alt="EXIT 3sec v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITを3秒間長押しすると、パラメーター・ロックの有効／無効が切り替わります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-25dc6dc2b6.webp" width="792" height="110" alt="LOCK LEDs v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>パラメーター・ロックが有効なときは、EXITのLEDリングがその状態を示します。</p>
+<h3 id="nano-cortex-s12">入出力のクリッピング表示</h3>
+<p>入力または出力でクリッピングが発生すると、GAINとLEVELノブのLEDリングがその状態を示します。</p>
+<h4 id="h.3osn9tv90c5p">パフォーマンス・モード</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-6f56da2c8b.webp" width="1186" height="156" alt="Clipping IN" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>INPUTでクリッピングを検出すると、GAINノブのLEDリングが3回点滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-83f2331d62.webp" width="1186" height="154" alt="Clipping OUT" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>OUTPUTS 1L/2Rでクリッピングを検出すると、LEVELノブのLEDリングが3回点滅します。</p>
+<h4 id="h.e2e6mynvp1i7">キャプチャー・モード</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f56e1e8e98.webp" width="1186" height="154" alt="Locked Foots" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTURE INPUTでクリッピングを検出すると、GAINノブのLEDリングが赤く点灯します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-83f2331d62.webp" width="1186" height="154" alt="Clipping OUT" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>OUTPUTS 1L/2Rでクリッピングを検出すると、LEVELノブのLEDリングが3回点滅します。</p>
+</section><section class="man-chapter" id="ch-04" data-ch><h2 class="man-ch"><span class="man-ch__n">04</span>パフォーマンス・モード</h2>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-a5830a78c4.webp" width="1200" height="703" alt="Performance Mode V4" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<h3 id="nano-cortex-s13">パフォーマンス・モードを開く</h3>
+<p>パフォーマンス・モードでは、楽器を演奏しながら信号を処理できます。Nano Cortexは起動後、自動的にこのモードになります。</p>
+<h3 id="nano-cortex-s14">信号のパス</h3>
+<p>Nano Cortexは、複数のスロットで構成された固定のオーディオ・チェーンで信号を処理します。各スロットは単独でも、組み合わせても使用できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4ff1ca7dfc.webp" width="1200" height="128" alt="NanOS 200 Signal Path 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>• 前段エフェクト・スロット：</strong>2個</p>
+<p><strong>• Neural Captureスロット：</strong>1個</p>
+<p><strong>• IRローダー・スロット：</strong>1個</p>
+<p><strong>• 後段エフェクト・スロット：</strong>3個</p>
+<h3 id="nano-cortex-s15">パフォーマンス・モードの操作</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7ec5f8835a.webp" width="1048" height="276" alt="Global Controls Plus FX 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>• GAIN：</strong>現在のNeural Captureのゲインを調整します。</p>
+<p><strong>• BASS：</strong>現在のNeural Captureの低域を調整します。</p>
+<p><strong>• MID：</strong>現在のNeural Captureの中域を調整します。</p>
+<p><strong>• TREBLE：</strong>現在のNeural Captureの高域を調整します。</p>
+<p><strong>• AMOUNT：</strong>ダイレクト音に加える、現在のエフェクトのかかり具合を調整します。</p>
+<p><strong>• LEVEL：</strong>マスター・ボリューム（OUTPUTS 1L／2R）を調整します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-9b74364029.webp" width="784" height="66" alt="HP knobs 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>• HP OUT：</strong>ヘッドホン出力のボリュームを調整します。</p>
+<h4 id="h.5il15kq5hjz0">ノブの動作モード</h4>
+<p>ノブを時計回りまたは反時計回りに回すと、設定値を変更できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-8787acf871.webp" width="778" height="180" alt="Knob Modes V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>各ノブの周囲にあるLEDリングは、ノブの物理的な位置にかかわらず、現在の設定値を表示します。</p>
+<p>初期設定では、ノブを回すとすぐにパラメーターが変化します。Cortex CloudアプリでCatching Knobs Instantlyを無効にすると、ラッチ・モードになります。この場合、ノブの位置がLEDリングの示す設定値と一致してから、調整が始まります。</p>
+<h3 id="nano-cortex-s16">キャプチャー・ライブラリー</h3>
+<p>Nano Cortexには、5つのバンクに整理された25個のファクトリーNeural Captureがあります。各バンクには最大5個を割り当てられます。</p>
+<h4 id="h.ej9onufpk6ka">バンクとスロットの選択</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-bd13fc205d.webp" width="698" height="90" alt="BANK Cycle Expanded V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BANKを押すと、キャプチャー・バンクが順番に切り替わります。選択中のバンクに対応するLEDが点灯します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4faff161b4.webp" width="788" height="210" alt="CAPTURE SLOTS V8" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを時計回りまたは反時計回りに回すと、キャプチャー・スロットを選択できます。対応するLEDが点灯します。</p>
+<p>ライブラリー内のNeural Captureを、どのスロットにも割り当てずに使用している場合は、すべてのスロットLEDが点灯します。</p>
+<p>LEDが点灯しない最後の位置を選択すると、Neural Captureがバイパスされます。</p>
+<h4 id="h.bkmqhkt6e8he">Cortex Cloudライブラリー</h4>
+<p>25個のファクトリーNeural Captureに加え、最大256個のユーザーNeural Captureを保存できます。Cortex Cloudアプリで管理します。</p>
+<h3 id="nano-cortex-s17">IRローダー</h3>
+<p>ファクトリー・インパルス・レスポンスを内蔵しており、5つのIRローダー・スロットから使用できます。</p>
+<h4 id="h.v7dj629rr40l">IRの選択</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3823bc9d8a.webp" width="790" height="212" alt="IR SLOTS V8" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを時計回りまたは反時計回りに回すと、IRスロットを選択できます。対応するLEDが点灯します。</p>
+<p>ライブラリー内のIRを、どのスロットにも割り当てずに使用している場合は、すべてのスロットLEDが点灯します。</p>
+<p>LEDが点灯しない最後の位置を選択すると、IRローダーがバイパスされます。</p>
+<h4 id="h.nn90m74fxa4n">Cortex Cloudライブラリー</h4>
+<p>10個のファクトリー・インパルス・レスポンスに加え、最大256個のユーザーIRを保存できます。Cortex Cloudのウェブサイトから追加したIRは、User Impulse Responsesフォルダーに保存されます。</p>
+<h3 id="nano-cortex-s18">エフェクト</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-597648fa81.webp" width="1200" height="219" alt="NanOS 200 Effects 005" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano Cortexには、単独でも組み合わせても使用できる5つのエフェクト・スロットがあります。</p>
+<h4 id="h.geddikpq04y8">エフェクト・スロットの選択</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-a9f771326b.webp" width="700" height="90" alt="FX Expanded V3b" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>FXを押すと、エフェクト・スロットが順番に切り替わります。選択中のスロットのLEDが点滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-413ffb52f7.webp" width="698" height="98" alt="FX Bypass V5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>FXを長押しすると、選択中のスロットのバイパス／有効が切り替わります。LEDの点灯／消灯で状態を確認できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-980032b176.webp" width="692" height="88" alt="BLOCK BYPASS V5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>バイパス中のエフェクト・スロットのLEDは消灯します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2215ac1fa6.webp" width="692" height="88" alt="BLOCKS ON" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>有効なエフェクト・スロットのLEDは点灯します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1b933795cf.webp" width="698" height="88" alt="BLOCK 1 BLINK" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>選択中のエフェクト・スロットのLEDは点滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-dd0232d110.webp" width="904" height="190" alt="FX AMOUNT V4" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>AMOUNTノブを時計回りまたは反時計回りに回すと、選択中のエフェクトのかかり具合を調整できます。</p>
+<h4 id="h.mhlh04uc417r">AMOUNTノブの動作</h4>
+<p>AMOUNTノブは、選択中のエフェクト・スロットにあらかじめ指定されたパラメーターを調整します。対象のパラメーターは、選択したバーチャル・デバイスによって異なります。</p>
+<aside class="man-note"><p><strong>Input Gateの調整</strong></p>
+<p>Capture Volume &amp; Input Gateモードで、入力ノイズ・ゲートのノイズ低減量を調整します。CAPTUREを2秒間長押しすると、このモードに入ります。</p></aside>
+<h3 id="nano-cortex-s19">プリセットの切り替えと保存</h3>
+<p>初期設定では、Cortex Cloudアプリを使用せずにカスタマイズできる4つのプリセットへ、すばやくアクセスできます。</p>
+<h4 id="h.gucymndll6jo">プリセットを切り替える</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-c19f3ad325.webp" width="778" height="162" alt="Preset AB V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを押すと、プリセットIA／IBが切り替わります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-70f16edf75.webp" width="778" height="162" alt="Preset IIBA" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを押すと、プリセットIIA／IIBが切り替わります。</p>
+<p>Neural Capture、IRローダー、エフェクト・スロットの設定値も、それに合わせて更新されます。アプリで別のプリセットを設定することもできます。</p>
+<aside class="man-note"><p><strong>フットスイッチの動作について</strong></p>
+<p>Nano Cortexのプリセットは、フットスイッチを押した瞬間ではなく、離したときに呼び出されます。</p>
+<p>これにより、押す長さに応じて複数の機能を使い分けられます。たとえば、短く押して離すとプリセットを呼び出し、長押しするとチューナーなどの別機能を開きます。</p></aside>
+<h4 id="h.ff01ycgtq3eh">プリセットを保存する</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e175b4c1e5.webp" width="778" height="96" alt="Preset Saving 2SEC" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>SAVEを2秒間長押しすると、現在のプリセット設定を上書き保存します。</p>
+<h4 id="h.7c535fwbn8c9">未保存の変更</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-d73a6f37bd.webp" width="778" height="108" alt="Dirty State V7" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>現在のプリセットに未保存の変更があると、SAVEのLEDリングがゆっくり点滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITを押すと、未保存の変更を取り消します。</p>
+<h3 id="nano-cortex-s20">キャプチャー・ボリュームと入力ノイズ・ゲート</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-98a1c0a9c3.webp" width="774" height="96" alt="CAPTURE VOL ACC 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTUREを2秒間長押しすると、Capture Volume &amp; Input Gateモードになります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-5d5c6a94d7.webp" width="1048" height="296" alt="NanOS 200 Capture &amp; Input Gate Mode 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>このモードでは、CAPTURE、LEVEL、AMOUNTのLEDリングがゆっくり点滅します。</p>
+<h4 id="h.gyhfkttq1tn1">ノブの動作</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-bc16f84f7a.webp" width="1200" height="193" alt="NanOS 200 Capture Gate Mode 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>LEVELノブで、シグナル・チェーン内のキャプチャーの出力ボリュームを調整します。範囲は−24～+12 dB、初期値は0.0 dBです。</p>
+<p>AMOUNTノブで、入力ノイズ・ゲートのノイズ低減量を0～100%の範囲で調整します。</p>
+<aside class="man-note"><p><strong>LEVELノブの動作について</strong></p>
+<p>このモードでは、LEVELノブはラッチ・モードで動作します。ノブの位置がLEDリングの示す設定値と一致してから、出力ボリュームの調整が始まります。</p></aside>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e175b4c1e5.webp" width="778" height="96" alt="Preset Saving 2SEC" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>SAVEを2秒間長押しすると、現在のプリセット設定を上書き保存します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITを押すと、Capture Volume &amp; Input Gateモードを終了します。</p>
+<h3 id="nano-cortex-s21">テンポ</h3>
+<p>テンポ・モードでは、フットスイッチIまたはCortex Cloudアプリを使い、同期対応エフェクトのテンポを設定できます。設定は全プリセット共通にも、プリセットごとにもできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-53ce29ab6a.webp" width="776" height="164" alt="Tempo Access 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>パフォーマンス・モードでフットスイッチIを長押しすると、テンポ・モードになります。</p>
+<h4 id="h.tvj47fjam0qt">テンポ・モード</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-809b760fbd.webp" width="766" height="164" alt="NC Tap Tempo Action 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIのLEDが、現在のテンポに合わせて点滅します。</p>
+<p>フットスイッチIを繰り返し押して、タップ・テンポを設定します。押す間隔でBPM（1分あたりの拍数）が決まります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-dc5a444eb2.webp" width="764" height="164" alt="NC MIDI Clock IN" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>指定したソース（USBまたはTRS MIDI）からMIDIクロックを受信すると、フットスイッチIのLEDが青くなります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-511a7b82a5.webp" width="778" height="162" alt="Tuner EXIT Stomp" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを押すと、テンポ・モードを終了します。</p>
+<aside class="man-note"><p><strong>アプリとの同期</strong></p>
+<p>Nano CortexがBluetoothで同期されている場合、テンポ・モードを開くと、Cortex Cloudアプリにも自動的に表示されます。アプリには、現在のBPMとメトロノームの設定が表示されます。</p>
+<p>• 「テンポとメトロノーム（アプリ）」を参照してください。</p></aside>
+<h3 id="nano-cortex-s22">チューナー</h3>
+<p>Nano Cortexにはクロマチック・チューナーが搭載されています。演奏した音を検出し、LEDリングにピッチのずれを表示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3a8a720838.webp" width="776" height="164" alt="Tunner Access 005" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>パフォーマンス・モードでフットスイッチIIを長押しすると、チューナーが開きます。</p>
+<h4 id="h.jvvy719pq0qr">チューニング表示</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f89021e873.webp" width="810" height="276" alt="Tuner IN TUNE 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>音を鳴らすと、GAIN、BASS、MID、TREBLE、AMOUNT、LEVELのLEDリングが点灯し、クロスフェード・アニメーションでピッチを表示します。表示範囲は±50セントです。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-65aa803b73.webp" width="1200" height="248" alt="Tuner Lights 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>音が低いときは表示が左へ、高いときは右へ動きます。音が合うと、MIDとTREBLEがすばやく点滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-fb08f5c87b.webp" width="778" height="164" alt="Tuner MUTE Switch 1sec" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>チューナーが開いているときにフットスイッチIIを1秒間長押しすると、入力信号のミュート／解除を切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-511a7b82a5.webp" width="778" height="162" alt="Tuner EXIT Stomp" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIIを押すと、チューナーを終了します。</p>
+<aside class="man-note"><p><strong>アプリとの同期</strong></p>
+<p>本体でチューナーを開くと、接続中のCortex Cloudアプリにも自動的に表示されます。</p></aside>
+</section><section class="man-chapter" id="ch-05" data-ch><h2 class="man-ch"><span class="man-ch__n">05</span>キャプチャー・モード</h2>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-659f715a80.webp" width="1200" height="667" alt="Capture Mode V8" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<h3 id="nano-cortex-s23">Neural Captureとは</h3>
+<p>Neural Captureは、アンプ、スピーカー・キャビネット、オーバードライブ・ペダルの音響特性を、正確かつリアルに学習し、再現する機能です。</p>
+<p>Neural Capture Version 1は、本機で直接学習を行う最初のNeural Captureアルゴリズムです。数分で作成でき、軽量で高速なため、外出先やインターネットを使えない環境に適しています。ギター・アンプ、コンボ・アンプ、キャビネット、オーバードライブを高い精度でキャプチャーできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-421695d082.webp" width="1200" height="738" alt="Neural Capture Welcome 003" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>新しいNeural Captureは、Cortex Cloudアプリを使用せず、Nano Cortex本体のみで作成できます。</p>
+<p>オーバードライブ・ペダル、マイクで収音するキャビネット、またはリアクティブ・ロード・ボックスを接続したアンプを本機に接続します。作成したキャプチャーは、どのプリセットでも使用できます。</p>
+<p>CAPTURE INPUTはダイナミック・マイクに対応しています。コンデンサー・マイクには、外部プリアンプによる給電が必要です。</p>
+<aside class="man-note"><p><strong>真空管アンプに関する警告</strong></p>
+<p>真空管アンプのスピーカー出力をNano Cortexに直接接続すると、両方の機器が重大な損傷を受けるおそれがあります。次のいずれかの方法で接続してください。</p>
+<p>• アンプをスピーカー・キャビネットに接続したまま、DI出力を使用します。または、</p>
+<p>• アンプのスピーカー出力とNano Cortexの間に、リアクティブ・ロード・ボックスを接続します。</p></aside>
+<h3 id="nano-cortex-s24">キャプチャー・モードを開く</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-90beec8772.webp" width="778" height="96" alt="Capture Mode V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTUREを押すと、キャプチャー・モードになります。CAPTUREのLEDリングは点灯したままになります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITを押すと、パフォーマンス・モードに戻ります。</p>
+<h3 id="nano-cortex-s25">接続図</h3>
+<h4 id="h.f06tqri7obz8">01 リファレンス用の楽器</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1cb9ba1027.webp" width="728" height="260" alt="CAPTURE Process 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>楽器をINPUTに接続します。［訳注：</strong>原文のINPUT 1は、本体の表記に合わせてINPUTに統一しています。］</p>
+<h4 id="h.cmks759wjeke">02 モニター機器</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-115a5af4ff.webp" width="728" height="258" alt="CAPTURE Process 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ヘッドホンをHP OUTPUTに、またはモニター・スピーカーをOUTPUT 1Lに接続します。</p>
+<h4 id="h.mv8zm7ve73nn">03 対象機器</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-07a4e7dea6.webp" width="728" height="260" alt="CAPTURE Process 03" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano CortexのCAPTURE OUT（OUTPUT 2R）を、対象機器の入力に接続します。</p>
+<h4 id="h.ufzhmvonxz5e">04 Nano Cortexへのリターン</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-02b3afa074.webp" width="730" height="176" alt="CAP 004b" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>オーバードライブ・ペダル</strong></p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-24d5c64955.webp" width="1200" height="270" alt="CAPTURE PEDAL B" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペダルの出力を、Nano CortexのCAPTURE INPUTに直接接続します。</p>
+<p><strong>アンプ＋キャビネット／コンボ・アンプ</strong></p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-450ce4e9ad.webp" width="1200" height="389" alt="CAPTURE MIC B" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>キャビネットの前にマイクを設置し、CAPTURE INPUTに接続します。この入力はダイナミック・マイクに対応しています。コンデンサー・マイクには、外部プリアンプによる給電が必要です。</p>
+<p><strong>アンプ・ヘッド（スピーカーなし）</strong></p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-036122d89b.webp" width="1200" height="420" alt="CAPTURE LOADBOX C" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>スピーカーを内蔵しないアンプやアンプ・ヘッドをキャプチャーする場合は、スピーカー出力をリアクティブ・ロード・ボックスに接続します。次に、ロード・ボックスのバランス出力をCAPTURE INPUTに接続します。</p>
+<h4 id="h.ppe4bpnnxi5h">05 接続の確認</h4>
+<p>すべて正しく接続されていることを確認し、キャリブレーション設定に進みます。</p>
+<h3 id="nano-cortex-s26">Neural Captureのキャリブレーション設定</h3>
+<p>キャプチャー・モードでは、キャリブレーション設定を行えます。</p>
+<p>マイクの位置と対象機器の設定を調整し、Nano CortexのGAINノブを最小位置（0%）にしてください。</p>
+<h4 id="h.fcpfw6b55cqj">主な操作</h4>
+<p><strong>• GAIN：</strong>時計回りに回すと、CAPTURE INPUTのゲインを最大+24 dBまで上げられます。LEDリングはキャプチャー入力のレベル・メーターとして動作します。</p>
+<p><strong>• LEVEL：</strong>Nano Cortexの全体の出力ボリューム（OUTPUT 1L／2R）を調整します。</p>
+<p><strong>• フットスイッチII：</strong>回すとIRスロットが切り替わり、選択中のスロットに対応するLEDが点灯します。LEDが点灯しない最後の位置を選択すると、IRローダーをバイパスします。</p>
+<p><strong>• CAPTURE：</strong>3秒間長押しすると、キャプチャーを開始します。</p>
+<h4 id="h.32nixlrlqksf">その他の操作</h4>
+<p><strong>• HP LEVEL：</strong>ヘッドホン出力のボリュームを調整します。</p>
+<p><strong>• GND SWITCH：</strong>OUTPUTS 1L/2Rのグラウンド・リフトをオン／オフします。外部機器とのグラウンド・ループを断ち、不要なノイズを軽減します。</p>
+<p><strong>• BOOST SWITCH：</strong>アナログ・ブースト回路をオン／オフします。有効にすると、CAPTURE INPUTのゲインが26 dB上がります。</p>
+<h4 id="h.zauz7too7l51">GAINノブの動作</h4>
+<p>キャプチャー・モードでは、GAINのLEDリングがCAPTURE INPUTのレベル・メーターとして動作します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-edcec31061.webp" width="778" height="206" alt="CAPTURE GAIN V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>• 緑：</strong>CAPTURE INPUTのレベルが適切です。</p>
+<p><strong>• 青：</strong>入力レベルが低すぎます。GAINを上げるか、BOOSTをオンにして補正してください。</p>
+<p><strong>• 赤く点滅：</strong>入力でクリッピングが発生しています。BOOSTをオフにするか、対象機器の出力レベルを下げ、緑表示になるよう調整してください。</p>
+<aside class="man-note"><p><strong>アナログ・ブーストに関する警告</strong></p>
+<p>BOOSTをオンにする前に、GAINノブを最小位置（0%）にしてください。</p></aside>
+<h3 id="nano-cortex-s27">キャプチャーの処理</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-54ca66dfa4.webp" width="778" height="96" alt="CAPTURE START V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTUREを3秒間長押しすると、キャプチャーが始まります。EXITを押すと、パフォーマンス・モードに戻ります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-38cc2ab289.webp" width="778" height="108" alt="CAPTURE Progress V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>処理が始まるとCAPTUREのLEDリングが徐々に点灯します。キャプチャーには約5分かかります。</p>
+<p>Nano Cortexは対象機器のレイテンシーを測定し、モデリングに使用する録音済み信号を送信します。チェックが完了すると、対象機器の音色とダイナミックな応答を再現するニューラル・ネットワークを学習させます。</p>
+<p>学習が完了すると、Neural Captureを試聴し、保存できます。</p>
+<h3 id="nano-cortex-s28">Neural Captureの試聴と保存</h3>
+<p>作成が完了すると、キャプチャーと対象機器をA/B比較できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-6b472bc3c4.webp" width="1200" height="300" alt="Capture AB Controls 003" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<h4 id="h.n701ux5lilb4">A/B切り替え</h4>
+<p>フットスイッチIを押すと、Neural Captureと対象機器を切り替えます。</p>
+<p>フットスイッチIのLEDバーが緑のときは新しいキャプチャー、消灯しているときは対象機器の音を聴いています。</p>
+<h4 id="h.mdw4kwhs3xm4">IRローダー</h4>
+<p>作成直後のキャプチャーを試聴する際は、フットスイッチIIを回してIRスロットを選択します。選択中のスロットに対応するLEDが点灯します。</p>
+<p>LEDが点灯しない最後の位置を選択すると、IRローダーをバイパスします。キャビネットを含むキャプチャーを試聴する場合は、バイパスを推奨します。</p>
+<h4 id="h.8brvkx1wdzq1">本機のバイパス</h4>
+<p>フットスイッチIIを押すと、Nano Cortexをバイパスします。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-0637c0f732.webp" width="778" height="96" alt="CAPTURE SAVE V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>SAVEを押して、新しいキャプチャーの保存操作を開始します。</p>
+<h4 id="h.5y3gsuz4t12d">保存先</h4>
+<p>BANKとキャプチャー・スロットのLEDが点滅し、保存先を選べる状態になります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e0f332cc57.webp" width="778" height="86" alt="Bank Cycle V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BANKを押して、キャプチャー・バンクを切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-0c1f935bb7.webp" width="674" height="218" alt="SAVING CAPTURE 03" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチIを回して、キャプチャー・スロットを選択します。</p>
+<p>すべてのLEDが点灯する位置は、ユーザー・ライブラリーを表します。この位置を選ぶと、スロットに割り当てずに保存できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1a6bc957ac.webp" width="778" height="96" alt="Preset Saving V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>SAVEを3秒間長押しすると、選択したスロットにNeural Captureを保存します。</p>
+<h4 id="h.wxi5b4os14a2">キャリブレーション設定に戻る</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITを押すと、キャリブレーション設定に戻り、新しいキャプチャーを開始できます。</p>
+<p>もう一度EXITを押すと、パフォーマンス・モードに戻ります。</p>
+<h3 id="nano-cortex-s29">Neural Capture Version 2プレーヤー</h3>
+<p>Neural Captureは、アンプ、スピーカー・キャビネット、オーバードライブ・ペダルの音響特性を、正確かつリアルに学習し、再現する機能です。</p>
+<p>Neural Capture Version 2は、Cortex Cloudで学習する発展型のNeural Captureです。より高い解像度を実現し、Version 1が得意とする機器に加え、ファズ、コンプレッサー、一部のアンプなど、タッチへの応答が繊細な機器に特に適しています。</p>
+<h4 id="h.ncg6bi296xna">V2 Neural Captureへの対応</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-688be8794f.webp" width="1200" height="141" alt="C2 Devices" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>NanOS 2.2.0でV2 Neural Captureへの対応が追加されました。Nano CortexでV2キャプチャーを探し、試聴し、任意のプリセットで使用できます。</p>
+<aside class="man-note"><p><strong>Cortex Cloudのコンテンツ</strong></p>
+<p>V2キャプチャーは、Cortex Cloudのダウンロード・コンテンツとして利用できます。</p>
+<p>• https://cloud.neuraldsp.com/cloud/</p></aside>
+</section><section class="man-chapter" id="ch-06" data-ch><h2 class="man-ch"><span class="man-ch__n">06</span>Cortex Cloudアプリ</h2>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-240918cd4d.webp" width="1200" height="488" alt="CORTEX CLOUD HEADER V5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<h3 id="nano-cortex-s30">Cortex Cloudの機能</h3>
+<p>Cortex Cloudアプリでは、詳細なプリセット編集に加え、次の機能を利用できます。</p>
+<p>• より詳細なプリセットのカスタマイズ</p>
+<p>• 追加のプリセット・スロット</p>
+<p>• IRローダーの追加設定</p>
+<p>• インパルス・レスポンス・ライブラリー</p>
+<p>• Neural Captureのメタデータ</p>
+<p>• コミュニティーが公開する数千種類のNeural Capture</p>
+<p>• 本機のクラウド・バックアップの作成と復元</p>
+<h3 id="nano-cortex-s31">Bluetoothペアリング</h3>
+<h4 id="h.hnpnpl94qm65">Bluetoothへのアクセス</h4>
+<p>Cortex CloudはBluetoothでNano Cortexとペアリングします。スマートフォンの設定で、アプリによるBluetoothへのアクセスを許可してください。</p>
+<h4 id="h.xrnzag8n162s">機器のペアリング</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-caf742f6c2.webp" width="1200" height="139" alt="BT Pairing 5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Cortex Cloudアプリを開き、DevicesメニューでAdd Newをタップします。近くにあるNano Cortexの検索が始まります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-22a9d90719.webp" width="778" height="96" alt="PAIRING V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITとCAPTUREを同時に1秒間長押しすると、ペアリング・モードになります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7c341d395d.webp" width="780" height="160" alt="BT Pairing 4b" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>GAINのLEDリングが時計回りに点灯し、フットスイッチIのLEDがゆっくり点滅して、ペアリング・モードを示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3b0b86b69f.webp" width="1200" height="292" alt="BT Pairing Succesful 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペアリングが完了すると、アプリに現在のNano Cortexの設定が表示されます。</p>
+<h4 id="h.o5tsp02mc6ca">2台目のNano Cortexをペアリングする</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ecbfbb7cbf.webp" width="1200" height="121" alt="Pairing 6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>DevicesメニューでAdd Newをタップすると、近くのNano Cortexの検索が始まります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-22a9d90719.webp" width="778" height="96" alt="PAIRING V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXITとCAPTUREを同時に1秒間長押しして、追加する本機をペアリング・モードにします。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-6abf289292.webp" width="1200" height="325" alt="Pairing 7 (rename)" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペアリング後、機器を識別しやすいように名前を変更できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3b0b86b69f.webp" width="1200" height="292" alt="BT Pairing Succesful 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>その後、アプリに現在のNano Cortexの設定が表示されます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f88f86b784.webp" width="778" height="96" alt="EXIT v6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペアリングを中止する場合はEXITを押し、パフォーマンス・モードに戻ります。</p>
+<h3 id="nano-cortex-s32">Devices画面</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-5c3c0d4b2e.webp" width="1200" height="348" alt="Device Screen 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>使用するNeural DSP機器を選択します。選択した機器に対応するコンテンツのみが表示されます。</p>
+<p><strong>• QUAD CORTEX：</strong>対応するプリセット、Neural Capture、ユーザーなどを表示します。</p>
+<p><strong>• NANO CORTEX：</strong>対応するNeural Capture、ユーザーなどを表示します。</p>
+<h3 id="nano-cortex-s33">コンテンツをダウンロードする</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-caf742f6c2.webp" width="1200" height="139" alt="BT Pairing 5" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Devices画面でNano Cortexが選択されていることを確認します。</p>
+<h4 id="h.rim1jng5d4k7">Neural Capture</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-23f4da425c.webp" width="502" height="48" alt="HOME SEARCH 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Cortex CloudでNeural Captureを検索します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4f03f67369.webp" width="1110" height="226" alt="AUDITION CAPTURE 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Neural CaptureまたはIRの横にある再生ボタンをタップすると、本機に保存する前に試聴できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e7b189b9ea.webp" width="300" height="50" alt="NC Audition LEDs" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>試聴中は、コンテンツに応じて本機のキャプチャーまたはIRスロットのLEDがゆっくり明滅します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4d71c1674b.webp" width="1110" height="226" alt="AUDITION CAPTURE 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>本機のEXITを押すか、アプリのStopをタップすると、試聴を終了します。</p>
+<p>複数のキャプチャーやIRをキャッシュできるため、最初の読み込みが終われば、すばやく切り替えられます。青い点は、キャッシュ済みであることを示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1b2421d9ae.webp" width="1110" height="226" alt="DOWNLOAD CAPTURE 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Neural Captureの横にあるダウンロード・ボタンをタップすると、本機に保存できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-512ac8bfab.webp" width="1110" height="192" alt="DOWNLOAD CAPTURE 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Neural Captureはライブラリーにダウンロードされます。バンクとスロットに割り当てることもできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2702e1e1b9.webp" width="1200" height="597" alt="DOWNLOAD CAPTURE 3" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>使用中のスロットに割り当てると、現在割り当てられているNeural Captureが置き換わります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-130b2107a5.webp" width="1200" height="778" alt="DOWNLOAD CAPTURE 4b" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>Nano Cortexがオフラインのときにダウンロードしたキャプチャーは、プロフィールのDownloads Historyに保存されます。</p>
+<h4 id="h.bpssmdpmn5gh">インパルス・レスポンスのアップロード</h4>
+<p>Cortex Cloudのウェブサイトから、自分のプロフィールにIRを追加できます。</p>
+<p>1. https://cloud.neuraldsp.com/cloudにアクセスします。</p>
+<p>2. 自分のProfileを開きます。</p>
+<p>3. IMPULSE RESPONSESを開きます。</p>
+<p>4. コンピューターからIRファイルをアップロード領域へドラッグ＆ドロップします。BROWSEから保存場所を選択することもできます。</p>
+<aside class="man-note"><p><strong>インパルス・レスポンスの互換性</strong></p>
+<p>対応するWAVファイルは、長さにかかわらずクラウドにアップロードできます。アップロード後は1024サンプル（約21 ms）に調整されます。</p></aside>
+<h4 id="h.drn6dwa46bbf">インパルス・レスポンスの追加</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4b426677fd.webp" width="1200" height="619" alt="DOWNLOAD IRS 1" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>Profileを開き、Impulse Responsesをタップします。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-464ca251f0.webp" width="1110" height="242" alt="UPLOAD IR 3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>IRファイルの横にあるボタンをタップすると、Nano Cortexにダウンロードされます。</p>
+<h3 id="nano-cortex-s34">プリセット・ライブラリー</h3>
+<p>Nano Cortexは最大64個のプリセットを保存できます。フットスイッチI／IIに割り当てるか、MIDIで呼び出せます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1beb8aefd8.webp" width="1200" height="624" alt="PRESETS 0003" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>SHOW ALL PRESETSを選択すると、すべてのプリセット・スロットを1画面に表示します。</p>
+<h4 id="h.qf88wzqv4vwa">プリセットの操作</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-816f37e1bd.webp" width="1200" height="116" alt="PRESET 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>フットスイッチに割り当てられたプリセットをタップすると、読み込まれます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-76dc966bee.webp" width="1200" height="115" alt="PRESET 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>未割り当てのプリセットもタップして読み込めます。この場合、フットスイッチIが赤くなり、現在のプリセットがどのフットスイッチにも割り当てられていないことを示します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ff00c75b01.webp" width="1200" height="450" alt="PRESET 03" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>プリセットの右側にあるボタンをタップすると、コンテキスト・メニューが開きます。</p>
+<p><strong>• RENAME PRESET：</strong>選択したプリセットの名前を変更します。</p>
+<p><strong>• DELETE PRESET：</strong>選択したプリセットを削除します。</p>
+<p><strong>• ASSIGN TO FOOTSWITCH：</strong>フットスイッチへの割り当て、または割り当ての変更を行います。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-574cfe1a99.webp" width="1200" height="74" alt="Preset Multi Footswitch" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>1つのプリセットを、複数のフットスイッチに同時に割り当てることもできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2f27c732b1.webp" width="1200" height="224" alt="NC Lifted preset" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>プリセットを長押ししてドラッグ＆ドロップすると、別のプリセット・スロットに移動できます。MIDIの割り当て番号はスロット側に保持されるため、移動したプリセットは移動先の番号に対応します。［訳注：原文ではCCと記載されていますが、プリセットの呼び出しは後述のPC 0～63に対応します。］</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-592e5bf6c9.webp" width="1200" height="116" alt="PRESET 04" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>空のスロットをタップして読み込みます。またはCreate New Preset…をタップして新規作成します。少なくとも1つのデバイスを選び、SAVEをタップしてください。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-76c7655ade.webp" width="1200" height="368" alt="PRESET 05" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>右上のPC/CCボタンで、プリセット一覧のPCメッセージ表示を切り替えます。</p>
+<h3 id="nano-cortex-s35">Neural Captureライブラリー</h3>
+<p>Nano Cortexには、5つのバンクに整理された25個のファクトリーNeural Captureがあります。各バンクには最大5個を割り当てられます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-85bb702d9f.webp" width="1200" height="824" alt="NCapture Screen 04" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>SHOW ALL BANKSを選択すると、すべてのキャプチャー・バンクを1画面に展開します。</p>
+<h4 id="h.o68luvravt1t">Neural Captureライブラリーの操作</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b6d78230c8.webp" width="1200" height="114" alt="Capture Volume Slider 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>CAPTURE VOLUMEスライダーで、現在のキャプチャー・スロットの出力ボリュームを調整します。範囲は−24～+12 dBです。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-63f1b3d2f6.webp" width="1200" height="267" alt="NCAP Swipe 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>左右にスワイプして、キャプチャー・バンクを切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-0dc8311d10.webp" width="1200" height="130" alt="NCAP Slot 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>無効なキャプチャー・スロットをタップすると、有効になります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-a2e0288bec.webp" width="1200" height="122" alt="NCAP Details 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>有効なキャプチャー・スロットをタップすると、詳細画面が開きます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-e6a267c804.webp" width="1200" height="361" alt="NCAP Swap 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>有効なスロット右側の入れ替えボタンからライブラリーを開き、現在のNeural Captureを置き換えられます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2c460b60d1.webp" width="1200" height="134" alt="NCAP Swap 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Neural Captureをタップして試聴し、USEをタップして現在のスロットに読み込みます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-26305e95b5.webp" width="1200" height="106" alt="NCAP Bypass 01" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BypassボタンでNeural Captureモジュールをバイパスします。</p>
+<h4 id="h.hm9e8u6702v6">Neural Captureの詳細画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b2f325c456.webp" width="1200" height="1267" alt="NCAP Details Screen V6" loading="lazy" decoding="async" style="--dw:466px"></figure>
+<p><strong>• EXIT：</strong>キャプチャー・ライブラリーに戻ります。</p>
+<p><strong>• EDIT：</strong>現在のNeural Captureの情報を編集します。他のユーザーのキャプチャーでは使用できません。</p>
+<p><strong>• CONTEXTUAL MENU：</strong>現在のキャプチャーを削除（DELETE）または共有（SHARE）します。</p>
+<p><strong>• OWNER/NAME：</strong>キャプチャーの所有者のプロフィールを開きます。</p>
+<p><strong>• ICON/COVER：</strong>キャプチャーのアイコンとカスタム・カバー画像を表示します。</p>
+<p><strong>• DESCRIPTION FIELD：</strong>説明と作成日を表示します。</p>
+<p><strong>• UPLOAD TO CLOUD：</strong>現在のキャプチャーをクラウドにアップロードします。他のユーザーのキャプチャーでは使用できません。</p>
+<p><strong>• VISIBILITY：</strong>公開範囲をPrivate／Publicに切り替えます。他のユーザーのキャプチャーでは使用できません。</p>
+<p><strong>• PREFERRED INSTRUMENT：</strong>推奨する楽器を表示します。</p>
+<p><strong>• GAIN：</strong>作成後、サチュレーションの深さに応じて1～10のゲイン値を自動計算します。1はクリーン、10は最も深いディストーションを表します。［訳注：原文のclean 10は文脈に合わせて修正しています。］</p>
+<p><strong>• SEND TO A FRIEND：</strong>選択したキャプチャーを友人に送信します。</p>
+<p><strong>• DOWNLOAD：</strong>現在のキャプチャーをNano Cortexのライブラリーへダウンロードします。</p>
+<h3 id="nano-cortex-s36">IRローダー・ライブラリー</h3>
+<p>ファクトリー・インパルス・レスポンスを内蔵しており、5つのIRローダー・スロットから使用できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2387a8a877.webp" width="1200" height="600" alt="IR Loader V6b" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<h4 id="h.8avgj6p7s58r">IRローダーの操作</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-82fe429b4c.webp" width="1200" height="130" alt="IR slot 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>無効なIRスロットをタップすると、有効になります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7878155d2c.webp" width="1200" height="122" alt="IR slot 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>有効なIRスロットをタップすると、パラメーター画面が開きます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-9e6bbd21ed.webp" width="1200" height="163" alt="IR slot 3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BypassボタンでIRローダーをバイパスします。</p>
+<h4 id="h.581yqbeenacn">IRローダーのパラメーター画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-09d0ff70e2.webp" width="1200" height="1372" alt="IR Loader Screen V5" loading="lazy" decoding="async" style="--dw:430px"></figure>
+<p>ユーザーIRの使用時は、MicrophonesとMic Positionの設定項目は表示されません。</p>
+<p><strong>• BYPASS：</strong>IRローダーのバイパス／有効を切り替えます。</p>
+<p><strong>• IMPULSE RESPONSE：</strong>現在読み込まれているインパルス・レスポンスを表示します。</p>
+<p><strong>• IR LIBRARY：</strong>ファクトリーIRとユーザーIRのライブラリーを開きます。</p>
+<p><strong>• PHASE：</strong>現在のIRの位相を反転します。</p>
+<p><strong>• UP/DOWN：</strong>インパルス・レスポンスを切り替えます。</p>
+<p><strong>• MICROPHONES：</strong>ファクトリー・マイクの一覧から選択します。ユーザーIRの使用時は表示されません。</p>
+<p><strong>• MIC POSITION：</strong>選択したマイクの6つの固定位置から選びます。ユーザーIRの使用時は表示されません。</p>
+<p><strong>• LEVEL FADER：</strong>IRの出力ボリュームを上げ下げします。</p>
+<p><strong>• HI PASS FADER：</strong>値を上げると、IR信号の低域を除去します。</p>
+<p><strong>• LOW PASS FADER：</strong>値を下げると、IR信号の高域を除去します。</p>
+<h3 id="nano-cortex-s37">エフェクト・ライブラリー</h3>
+<p>Nano Cortexには、単独でも組み合わせても使用できる5つのエフェクト・スロットがあります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b9a3e8a0c8.webp" width="1200" height="793" alt="CorOS 200 Effects Layout 008" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<h4 id="h.kuh74mmom3rg">エフェクト・ライブラリーの操作</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-eed45964ac.webp" width="1200" height="131" alt="FX Bypass Toggle 04" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Bypassボタンで、現在のエフェクトのバイパス／有効を切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f85a837620.webp" width="1200" height="190" alt="FX Block params access 03" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>エフェクト・スロットをタップすると、パラメーター画面が開きます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-59f6e4294d.webp" width="1200" height="263" alt="Multi FX 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>画面下部のPRE／POSTをタップすると、パラメーター画面内で前段／後段のスロットを切り替えられます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-66b0af753e.webp" width="1200" height="129" alt="Multi FX 002" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>各スロットには異なるバーチャル・デバイスを割り当てられます。デバイスのタブをタップして一覧を開きます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ff529cfce8.webp" width="1200" height="126" alt="Multi FX 003" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>矢印をタップして、バーチャル・デバイスを切り替えます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-248e57b7f2.webp" width="1200" height="105" alt="FX Unsaved Changes 02" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>パラメーター画面に未保存の変更があると、エフェクト・スロットの左上に白い点が表示されます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-072661db66.webp" width="888" height="166" alt="AMOUNT FX Update v1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>本機のAMOUNTとFXのLEDは、Cortex Cloudアプリで行った変更をリアルタイムに反映します。</p>
+<h3 id="nano-cortex-s38">アプリから新しいNeural Captureを作成する</h3>
+<p>アプリを使わずに作成することもできますが、アプリでは最初から最後まで、画面の案内に沿って操作できます。</p>
+<p>オーバードライブ・ペダル、マイクで収音するキャビネット、またはリアクティブ・ロード・ボックスを接続したアンプを用意してください。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-a2edb5deed.webp" width="1200" height="101" alt="Capture App 002" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからCreate New Neural Captureを選択すると、Connection Diagram画面が開きます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-90beec8772.webp" width="778" height="96" alt="Capture Mode V6" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリを開いた状態で本機のCAPTUREを押す方法もあります。この場合は接続図を省略し、Calibration Settings画面が開きます。</p>
+<h4 id="h.2xwdj19jplit">Connection Diagram画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-aab52ada98.webp" width="1200" height="622" alt="Capture App Diagram 003" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>画面の案内に従って接続し、NEXTで次の手順へ進みます。</p>
+<p>SKIPでキャリブレーション設定へ進むこともできます。</p>
+<aside class="man-note"><p><strong>真空管アンプに関する警告</strong></p>
+<p>真空管アンプのスピーカー出力をNano Cortexに直接接続すると、両方の機器が重大な損傷を受けるおそれがあります。次のいずれかの方法で接続してください。</p>
+<p>• アンプをスピーカー・キャビネットに接続したまま、DI出力を使用します。または、</p>
+<p>• アンプのスピーカー出力とNano Cortexの間に、リアクティブ・ロード・ボックスを接続します。</p></aside>
+<h4 id="h.ce7v8m1slnv">Calibration Settings画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-6ae2decd6e.webp" width="1200" height="1081" alt="Capture App Calibration Settings 002" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>対象機器の設定を調整し、本機のGAINノブを最小位置にします。</p>
+<p><strong>• CAPTURE GAIN：</strong>スライダーでキャプチャー入力のゲインを上げます。最大+24 dBです。</p>
+<p><strong>• OUTPUT LEVEL：</strong>全体の出力ボリューム（OUTPUT 1Lとヘッドホン）を調整します。</p>
+<p><strong>• IR LOADER：</strong>IRローダーのバイパスを切り替えます。</p>
+<p><strong>• IR SLOT：</strong>IRスロットを選択します。</p>
+<p><strong>• START CAPTURE：</strong>キャプチャーを開始します。</p>
+<h4 id="h.roll6q540af">キャプチャーの処理とメタデータ</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-5885337b89.webp" width="1200" height="234" alt="Capture App Process 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>本機が対象機器のレイテンシーを測定し、モデリング用の録音済み信号を送信します。</p>
+<p>処理中に、Name、Type、Description、Preferred Instrumentなどのメタデータを追加できます。</p>
+<p>NEXTをタップすると、Testing画面が開きます。</p>
+<h4 id="h.89f20yqc4gtf">Testing画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ff30492dbb.webp" width="1200" height="913" alt="Capture App AB Saving 001" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p><strong>• NEW NEURAL CAPTURE：</strong>Neural Captureのメタデータを編集します。</p>
+<p><strong>• A/B COMPARE：</strong>対象機器と作成したNeural Captureを切り替えてモニターします。2秒、4秒、6秒ごとの自動切り替えも設定できます。</p>
+<p><strong>• IR LOADER：</strong>IRローダーのバイパスを切り替えます。</p>
+<p><strong>• IR SLOT：</strong>IRスロットを選択します。</p>
+<p><strong>• SAVE TO SLOT：</strong>新しいNeural Captureをキャプチャー・スロットへ保存します。</p>
+<p><strong>• SAVE TO LIBRARY：</strong>新しいNeural Captureをライブラリーへ保存します。</p>
+<p>保存後、DONEをタップすると、キャプチャー・モードを終了します。</p>
+<p>CREATE ANOTHER CAPTUREをタップすると、キャリブレーション設定に戻り、次のキャプチャーを作成できます。</p>
+<h3 id="nano-cortex-s39">テンポとメトロノーム（アプリ）</h3>
+<p>TempoメニューはCortex Cloudアプリと連携し、時間系エフェクトをBPMに同期させたり、メトロノームの再生をアプリから直接操作したりできます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-8f1f95e912.webp" width="1200" height="84" alt="Tempo Access App 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからTempoを選択します。</p>
+<h4 id="h.ls1key2weriy">テンポのパラメーター</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-79ee5d4f4a.webp" width="1200" height="964" alt="NC Tempo &amp; Metronome" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p><strong>• EXIT：</strong>メニューを閉じます。</p>
+<p><strong>• TEMPO KNOB：</strong>ノブを上下にドラッグして、テンポを手動で調整します。</p>
+<p><strong>• BPM VALUE：</strong>現在のテンポを1分あたりの拍数で表示します。タップして正確な値を入力できます。指定したソースからMIDIクロックを受信している場合は、入力できません。</p>
+<p><strong>• TAP PAD：</strong>リズムに合わせてタップすると、その間隔からテンポを設定します。タップするたびにBPMがリアルタイムで更新されます。</p>
+<p><strong>• TEMPO MODE：</strong>GLOBALモードとPRESETモードを切り替えます。</p>
+<p><strong>• GLOBAL MODE：</strong>BPMをすべてのプリセットで共有します。BPMの変更は全体に適用されます。</p>
+<p><strong>• PRESET MODE：</strong>BPMをプリセットごとに保存し、各プリセット固有のテンポを保持します。</p>
+<h4 id="h.xfirfmuxtfvp">メトロノーム</h4>
+<p>Tempoメニューにはメトロノームが搭載されています。一定の拍を鳴らし、練習や演奏のタイミングを合わせるのに役立ちます。</p>
+<p><strong>• PLAYBACK：</strong>メトロノームの再生をオン／オフします。</p>
+<p><strong>• VOLUME：</strong>メトロノームの出力レベルを調整します。</p>
+<p><strong>• SOUND：</strong>メトロノームの音色を選択します。</p>
+<p><strong>• TIME SIGNATURE：</strong>拍子記号を設定します。1小節の拍数とアクセントの位置に影響します。</p>
+<p><strong>• SUBDIVISIONS：</strong>1拍あたりのリズムの分割数を設定します。</p>
+<aside class="man-note"><p><strong>メトロノームの再生動作</strong></p>
+<p>Tempoメニューを閉じたり、プリセットを切り替えたりしても、メトロノームの再生は止まりません。現在のテンポまたは受信中のMIDIクロックに同期して、動作を続けます。</p>
+<p>Nano Cortexの電源を入れ直すと、メトロノームのすべてのパラメーターが初期値に戻り、再生音は自動的にミュートされます。</p></aside>
+<h4 id="h.67yxb7dwn315">MIDIによるタップ・テンポ</h4>
+<p>次のMIDIメッセージをNano Cortexに送信して、タップ・テンポを操作することもできます。</p>
+<p><strong>• CC#42（0～127）：</strong>タップ・テンポの押下操作を再現します。</p>
+<h3 id="nano-cortex-s40">チューナー（アプリ）</h3>
+<p>Nano Cortexのクロマチック・チューナーは、Cortex Cloudアプリと連携します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-8480f69fc3.webp" width="1200" height="84" alt="Tuner Access App 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからTunerを選択します。</p>
+<h4 id="h.7osa7ffow867">チューナーの画面</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b1d76b48b4.webp" width="1200" height="1049" alt="Tuner Screen Layout 01" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>演奏した音のピッチを検出し、本機のLEDリングとCortex Cloudアプリに表示します。</p>
+<p><strong>• EXIT：</strong>チューナーを終了します。</p>
+<p><strong>• TUNING DISPLAY：</strong>演奏中の音名と現在のピッチを表示します。</p>
+<p><strong>• FREQUENCY：</strong>基準ピッチを400～480 Hzの範囲で調整します。初期値は440 Hzです。</p>
+<p><strong>• MUTE：</strong>チューナーが開いている間、入力信号のミュート／解除を切り替えます。</p>
+<h3 id="nano-cortex-s41">USB MIDI出力</h3>
+<p>フットスイッチの操作時やプリセットの読み込み時に、USB-C経由で外部機器へMIDIメッセージを送信できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-70806a90e9.webp" width="1200" height="84" alt="USB MIDI Out Access 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからUSB MIDI Outを選択します。</p>
+<h4 id="h.pd6dsza6hv0k">プリセット読み込み時のメッセージ</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-20ba7696dc.webp" width="1200" height="899" alt="USB MIDI OUT Preset Screen 001" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>プリセットごとに最大12個のMIDIメッセージを設定でき、該当するプリセットの読み込み時にUSB経由で同時に送信します。</p>
+<p><strong>• EXIT：</strong>USB MIDI設定画面を閉じます。</p>
+<p><strong>• CURRENT PRESET：</strong>プリセット一覧を開き、メッセージを設定するプリセットを選択します。複数のプリセットに設定できます。</p>
+<p><strong>• ADD（+）：</strong>MIDIメッセージを作成します。</p>
+<p><strong>• DELETE：</strong>MIDIメッセージを削除します。</p>
+<p><strong>• TYPE：</strong>MIDIメッセージの種類（CCまたはPC）を選択します。</p>
+<p><strong>• CHANNEL：</strong>MIDIチャンネル（1～16）を設定します。</p>
+<p><strong>• メッセージの構成：</strong><br />
+<strong>CC：</strong>CC#とValue。<br />
+<strong>PC：</strong>Bank CC#0、Bank CC#32、Program。</p>
+<h4 id="h.z86545mep9f9">フットスイッチ</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-eb07f848c7.webp" width="1200" height="856" alt="USB MIDI OUT Footswitches Screen 002" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>フットスイッチごとに最大12個のMIDIメッセージを設定でき、指定したフットスイッチを押すとUSB経由で同時に送信します。</p>
+<p><strong>• EXIT：</strong>USB MIDI設定画面を閉じます。</p>
+<p><strong>• FOOTSWITCH：</strong>フットスイッチを選択すると、そのスイッチに設定したMIDIメッセージが表示されます。</p>
+<p><strong>• ADD（+）：</strong>MIDIメッセージを作成します。</p>
+<p><strong>• DELETE：</strong>MIDIメッセージを削除します。</p>
+<p><strong>• TYPE：</strong>MIDIメッセージの種類（CCまたはPC）を選択します。</p>
+<p><strong>• CHANNEL：</strong>MIDIチャンネル（1～16）を設定します。</p>
+<p><strong>• メッセージの構成：</strong><br />
+<strong>CC：</strong>CC#とValue。<br />
+<strong>PC：</strong>Bank CC#0、Bank CC#32、Program。</p>
+<h3 id="nano-cortex-s42">MIDIメッセージの受信</h3>
+<p>Nano Cortexは、USB-CおよびTRS MIDI Type-A経由でMIDIメッセージを受信できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f03082a859.webp" width="1200" height="84" alt="Settings Access 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>TRS MIDI入力を有効にするには、アプリ右上のコンテキスト・メニューからSettingsを開き、EXP/MIDIの動作モードをMIDIに設定します。</p>
+<h4 id="h.z65iwqbrv201">プログラム・チェンジによるプリセット呼び出し</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-76c7655ade.webp" width="1200" height="368" alt="PRESET 05" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ALL PRESETS内のスロットは、Program 0～63のPCメッセージに自動的に対応します。右上のPC/CCボタンで、PCメッセージ表示を切り替えます。</p>
+<h4 id="h.58s7eonei2ij">USB MIDIのルーティング</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1749fb8f3d.webp" width="1200" height="341" alt="USB MIDI Routing 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>1. Nano CortexをUSB-Cでコンピューターに接続します。</p>
+<p>2. DAWを起動し、本機がMIDI機器として認識されていることを確認します。</p>
+<p>3. MIDIトラックを作成し、出力先をNano Cortexに設定して、MIDIクリップにプログラム・チェンジを書き込みます。</p>
+<p>4. 再生すると、メッセージに対応するプリセットが呼び出されます。</p>
+<aside class="man-note"><p><strong>Windows®用ASIO®ドライバー</strong></p>
+<p>Windows®でUSB機能を使用するには、公式サイトからNano Cortex ASIO®ドライバーをダウンロードし、インストールしてください。Mac®ではドライバーのインストールは不要です。</p></aside>
+<h4 id="h.lvaq7266m3wu">TRS MIDI Type-Aのルーティング</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b55fc4f4bd.webp" width="1200" height="349" alt="TRS MIDI ROUTING 002" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>1. Nano Cortex Settings画面で、EXP/MIDIの動作モードをMIDIに設定します。</p>
+<p>2. TRS MIDI Type-Aケーブルで、外部機器のMIDI OUTと本機のEXP/MIDI入力を接続します。</p>
+<p>3. 外部機器からProgram 0～63のプログラム・チェンジを送信するよう設定します。</p>
+<p>4. Nano Cortexが、対応するプリセットを呼び出します。</p>
+<h4 id="h.qz2kt7sid25c">TRS MIDI Type-Aの接続</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-03a0bc1a1e.webp" width="1200" height="387" alt="TRS MIDI Support 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>TRS MIDI Type-Aは、MIDI Associationが採用する正式な規格です。EXP/MIDI入力は、次の配線条件を満たすケーブルに対応しています。</p>
+<p><strong>• TIP（チップ）：</strong>データ線、MIDI DINの5番ピン。</p>
+<p><strong>• RING（リング）：</strong>電圧基準線、MIDI DINの4番ピン。</p>
+<p><strong>• SLEEVE（スリーブ）：</strong>シールド線、MIDI DINの2番ピン。</p>
+<h3 id="nano-cortex-s43">受信MIDI CC一覧</h3>
+<p>次のコントロール・チェンジ（CC）メッセージは、Nano Cortexの各パラメーターを直接制御するために予約されています。</p>
+<h4 id="h.py9pam19rn74">エクスプレッション・ペダルの制御</h4>
+<p><strong>• CC#1：</strong>エクスプレッション・ペダルの位置。</p>
+<p><strong>• 値0：</strong>ヒール位置。</p>
+<p><strong>• 値127：</strong>トウ位置。</p>
+<h4 id="h.k4nbsq3btyi1">スロットのバイパス</h4>
+<p><strong>• CC#34：</strong>INPUT GATEスロットのバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#35：</strong>CAPTUREスロットのバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#36：</strong>CAB/IRスロットのバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#37：</strong>FXスロット1のバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#38：</strong>FXスロット2のバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#39：</strong>FXスロット3のバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#40：</strong>FXスロット4のバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<p><strong>• CC#41：</strong>FXスロット5のバイパス。</p>
+<p><strong>• 値0～63：</strong>オフ。</p>
+<p><strong>• 値64～127：</strong>オン。</p>
+<h4 id="h.icd3gzntopkf">ユーティリティーの制御</h4>
+<p><strong>• CC#42：</strong>タップ・テンポ。</p>
+<p><strong>• 値0～127：</strong>タップ操作。</p>
+<p><strong>• CC#43：</strong>チューナーを開く／閉じる。</p>
+<p><strong>• 値0～63：</strong>チューナー・オフ。</p>
+<p><strong>• 値64～127：</strong>チューナー・オン。</p>
+<h3 id="nano-cortex-s44">クラウド・バックアップ</h3>
+<p>Cortex Cloudアプリでは、Nano Cortexのコンテンツと設定を最大5件、クラウドにバックアップできます。プリセット、Neural Capture、インパルス・レスポンスが対象です。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-c8f6de198c.webp" width="1200" height="84" alt="NC Cloud Backups Access 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからBackupsを選択します。</p>
+<h4 id="h.4pipauyi0ijn">クラウド・バックアップを作成する</h4>
+<p>次の手順で、本機のクラウド・バックアップを作成します。</p>
+<p>1. Nano CortexとCortex Cloudアプリをペアリングします。</p>
+<p>2. アプリ右上のコンテキスト・メニューからBackupsを選択します。</p>
+<p>3. CREATE NEW CLOUD BACKUPをタップします。</p>
+<p>処理が完了するまで、SAVEのLEDリングが回転します。</p>
+<h4 id="h.atnetuefhi7z">クラウド・バックアップの操作</h4>
+<p>バックアップの右側にあるボタンから、追加の操作を開きます。</p>
+<p><strong>• EDIT NAME：</strong>選択したバックアップの名前を変更します。</p>
+<p><strong>• UPDATE：</strong>現在のコンテンツと設定で、既存のバックアップを更新します。</p>
+<p><strong>• DOWNLOAD：</strong>選択したバックアップをNano Cortexにダウンロードして復元します。</p>
+<p><strong>• DELETE：</strong>選択したバックアップを削除します。</p>
+<aside class="man-note"><p><strong>警告</strong></p>
+<p>クラウド・バックアップを復元すると、本機に保存されているすべてのコンテンツと設定が上書きされます。</p></aside>
+<h3 id="nano-cortex-s45">エクスプレッション・ペダルの設定</h3>
+<p>Nano Cortexの多くのパラメーターを、対応するエクスプレッション・ペダルで外部から制御できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f03082a859.webp" width="1200" height="84" alt="Settings Access 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからSettingsを開き、EXP/MIDIの動作モードをEXPRESSION PEDALに設定します。</p>
+<h4 id="h.oucpimz7tu7j">エクスプレッション・ペダルのキャリブレーション</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-fde7c0d724.webp" width="1200" height="328" alt="EXP Calibration 04" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ペダルの全可動範囲に正しく反応するよう、初回使用時にSettings画面でキャリブレーションが必要になる場合があります。</p>
+<p>1. 使用する床面にペダルを置き、TRSケーブルでEXP/MIDI入力に接続します。</p>
+<p>2. RECALIBRATEをタップします。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1d925f141d.webp" width="450" height="64" alt="HEEL TOE Switch 02" loading="lazy" decoding="async" style="--dw:302px"></figure>
+<p>3. ペダルをヒール位置まで戻し、トウ位置までいっぱいに踏み込みます。</p>
+<p>4. SAVEをタップします。</p>
+<p>キャリブレーション設定は、次にキャリブレーションするまで保持されます。</p>
+<h4 id="h.3a1phfd5ad13">エクスプレッション・ペダルの割り当て</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-c0c170ad91.webp" width="1200" height="84" alt="Exp Pedal Assign Access 3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからExpression Pedalを選択します。</p>
+<p>複数のパラメーターの可変範囲や、スロットのバイパスをエクスプレッション・ペダルに割り当てられます。</p>
+<p>• パラメーターの範囲</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-230b312e7d.webp" width="1200" height="270" alt="EXP RANGE CARD 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>対象はGAIN、BASS、MID、TREBLE、AMOUNT、LEVELです。</p>
+<p>1. 制御したいパラメーターをタップします。複数を同時に割り当てられます。</p>
+<p>2. 初期設定の範囲は0～100%です。バーの両端をドラッグすると、範囲を制限できます。</p>
+<p>3. 右上のボタンで、ヒールとトウの動作方向を反転します。</p>
+<p>4. 左上のボタンで、割り当てを削除できます。</p>
+<p>• スロットのバイパス</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-98df8084b3.webp" width="1200" height="424" alt="EXP BYPASS CARD 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>対象はCAPTURE、IR LOADER、EFFECTSスロットです。</p>
+<p>1. ペダルでバイパスを制御したい項目をタップします。複数を同時に割り当てられます。</p>
+<p>2. Switch on欄をタップして、バイパス・モードを選びます。<br />
+<br />
+<strong>SWITCH：</strong>トウ・スイッチを押すと、スロットのバイパス／有効を切り替えます。Latch Emulationを有効にすると、モーメンタリー・スイッチをラッチ動作として使用できます。<br />
+<br />
+<strong>STOP：</strong>ペダルを動かさずにいると、スロットをバイパスします。SWITCH DELAYバーで、バイパスされるまでの時間を設定します。<br />
+<br />
+<strong>HEEL-TOE：</strong>ヒール位置でスロットをバイパスします。SWITCH DELAYバーで、最大2000 msまでの時間を設定できます。</p>
+<p>3. 右上のボタンで、ヒールとトウの動作方向を反転します。</p>
+<p>4. 左上のボタンで、割り当てを削除できます。</p>
+<h4 id="h.llvrvb9vjl8d">エクスプレッション・ペダルの対応条件</h4>
+<p>次の条件に対応したエクスプレッション・ペダルを使用できます。</p>
+<p><strong>• TRS CONNECTOR：</strong>単一のTRSエクスプレッション出力を使用します。ワウやボリューム用の音声出力は使用できません。</p>
+<p><strong>• CURVE：</strong>リニア／ログのカーブに対応します。初回使用時にキャリブレーションを行ってください。</p>
+<p><strong>• TOE-SWITCHES：</strong>トウ・スイッチは任意です。ラッチ／モーメンタリーに対応し、モーメンタリーはLatch Emulationを有効にした場合のみ使用できます。</p>
+<p><strong>• ADDITIONAL CONTROLS：</strong>可変範囲を調整するノブや、極性切り替えスイッチにも対応します。</p>
+<h3 id="nano-cortex-s46">ファームウェアのアップデート</h3>
+<p>Nano CortexのOSはNanOSと呼ばれます。常に最新の状態に保つことで、機能、安全性、使い勝手が向上します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-efa067316a.webp" width="1200" height="139" alt="BT Pairing 4" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>本機とスマートフォンが正しくペアリングされ、インターネット接続が安定していることを確認します。</p>
+<h4 id="h.im66p8h8ndy">アップデートの手順</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-0966369d4c.webp" width="750" height="80" alt="Nanos Update Banner 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>NanOSのアップデートが利用可能になると、アプリ画面上部にバナーが表示されます。</p>
+<p>1. バナー右側のUpdateをタップします。</p>
+<p>2. 画面の案内に従い、UPDATEをタップしてダウンロードを開始します。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3aad6c3c68.webp" width="682" height="162" alt="Update LED Loop 003" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>BANKとCAPTUREのLEDがダウンロードの進行状況を示します。完了後、本機がインストールを終えるまで数分待ちます。</p>
+<p>インストール後、Nano Cortexが再起動し、スマートフォンに自動的に再接続します。</p>
+<aside class="man-note"><p><strong>ファームウェア更新時の注意</strong></p>
+<p>NanOSのアップデートには数分かかることがあります。</p>
+<p>処理中は、本機をスマートフォンの近くに置いてください。インストール時の問題を防ぐため、スマートフォンのロック、Bluetoothの無効化、アプリの最小化や終了は避けてください。</p></aside>
+<h3 id="nano-cortex-s47">本体設定</h3>
+<p>Settings画面で、本機の多くの機能を設定できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-f03082a859.webp" width="1200" height="84" alt="Settings Access 001" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>アプリ右上のコンテキスト・メニューからSettingsを選択して、Nano Cortex Settings画面を開きます。</p>
+<h4 id="h.r5ztepcdd1x5">Nano Cortex Settings画面</h4>
+<p><strong>• DEVICE NAME：</strong>機器名</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-a5718e6a26.webp" width="1162" height="198" alt="Settings Device Name 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano Cortexに、最大22文字の名前を付けられます。</p>
+<p><strong>• STORAGE：</strong>ストレージ</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-56e314ce47.webp" width="1162" height="146" alt="Settings Storage 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano Cortexの空き容量を表示します。</p>
+<p><strong>• LED BRIGHTNESS：</strong>LEDの明るさ</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-d1765c4fa4.webp" width="1162" height="192" alt="Settings Brightness 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>スライダーでLEDの明るさを調整します。初期値は60%です。</p>
+<p><strong>• USB PLAYBACK VOLUME：</strong>USB再生ボリューム</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-d0ad60d740.webp" width="1162" height="192" alt="Settings USB Playback" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>スライダーでUSB再生のボリュームを調整します。初期値は−6.0 dBです。</p>
+<p><strong>• ANALOG OUTPUTS AUTO-SUM：</strong>アナログ出力の自動合成</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-886b6d75c0.webp" width="1162" height="94" alt="Nano Auto Sum Switch" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Auto-Sum to Monoを有効にすると、Output 1LまたはOutput 2Rのいずれか一方のみにケーブルを接続したとき、出力が自動的にモノラルに合成されます。パンや時間系エフェクトのトレイルなど、シグナル・パス内のすべてのステレオ・エフェクトに影響します。</p>
+<p><strong>• PRESET OPERATION MODE：</strong>プリセット動作モード</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1942296aae.webp" width="1164" height="656" alt="Settings Preset Mode 2" loading="lazy" decoding="async" style="--dw:529px"></figure>
+<p>4-Preset Modeを有効にすると、フットスイッチI／IIにIA、IB、IIA、IIBのプリセットを割り当てられます。</p>
+<p>無効にすると2-Preset Modeになります。フットスイッチIでプリセットA／Bを呼び出し、フットスイッチIIはグローバル・バイパス・スイッチとして動作します。</p>
+<p><strong>• KNOB OPERATION MODE：</strong>ノブの動作モード</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-97f57fb57a.webp" width="1162" height="94" alt="Settings Knobs Mode 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>初期設定では、ノブを回すとすぐにパラメーターが変化します。無効にするとラッチ・モードになり、ノブ位置がLEDリングの設定値と一致してから調整が始まります。</p>
+<p><strong>• IR BYPASS：</strong>IRのバイパス</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-3b14a46677.webp" width="1162" height="96" alt="Settings IR Byass" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>選択した出力（1L、2R、またはグローバル）でIRローダーをバイパスします。実際のギター・キャビネットや外部のキャビネット・シミュレーションを使う場合に便利です。</p>
+<p><strong>• TRAILS：</strong>トレイル</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-5cf3484938.webp" width="1162" height="94" alt="Settings Trails" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>Nano Cortexのバイパス時に、ディレイとリバーブのトレイルを残します。4-Preset Modeでは動作しません。</p>
+<p><strong>• EXP/MIDI INPUT BEHAVIOR：</strong>EXP/MIDI入力の動作</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-c58252c3b8.webp" width="1162" height="214" alt="Settings EXPMIDI IN 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p><strong>• INPUT MODE：</strong>エクスプレッション・ペダル入力とMIDI入力を切り替えます。</p>
+<p><strong>• RANGE CALIBRATION：</strong>Recalibrateをタップし、ペダルをヒールからトウまで動かします。全範囲を動かしたらSaveで保存します。</p>
+<p><strong>• MIDI CHANNEL：</strong>Nano Cortexの基本MIDIチャンネルを設定します。</p>
+<p><strong>• MIDI THRU：</strong>TRS MIDI入力で受信したメッセージを、USB MIDI出力にそのまま転送します。</p>
+<p><strong>• MIDI CLOCK SOURCE：</strong>受信するMIDIクロックのソースをOFF、USB、TRS MIDIから選択します。</p>
+<p><strong>• MONITORING OPTIONS：</strong>モニター設定</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-1a1a0e8969.webp" width="1162" height="212" alt="Settings Mute" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>USBオーディオ・インターフェース使用時のルーティングを設定し、リアンプやDAWでのモニター時に信号の重複やフィードバックを防ぎます。</p>
+<p><strong>• MUTE GUITAR INPUT：</strong>シグナル・チェーンに入るアナログINPUTをミュートし、本機でのダイレクト・モニタリングを止めます。USB INPUT 1は有効なままです。USB OUTPUT 3からリアンプする場合に使用します。</p>
+<p><strong>• MUTE GUITAR OUTPUT：</strong>シグナル・チェーンからOUTPUTS 1L/2Rへ送るアナログ音声をミュートします。DAWからのUSB再生はそのまま出力されるため、DAWで処理した音のみをモニターする場合に適しています。</p>
+<p><strong>• ABOUT：</strong>本機について</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b2f63df8cf.webp" width="1162" height="92" alt="Settings Firmware Version 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>現在のNanOSバージョンとシリアル番号を表示します。シリアル番号は本体底面にも刻印されています。</p>
+<p><strong>• FACTORY RESET：</strong>ファクトリー・リセット</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-ae64b3eb3e.webp" width="1162" height="80" alt="Settings Factory Reset 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>ファクトリー・リセットを実行すると、本機のすべてのユーザー・コンテンツが削除されます。</p>
+</section><section class="man-chapter" id="ch-07" data-ch><h2 class="man-ch"><span class="man-ch__n">07</span>コンピューターとの接続</h2>
+<p>USBでコンピューターに接続すると、Nano Cortexをオーディオ・インターフェースとして使用できます。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-9681ca6954.webp" width="1200" height="425" alt="COMPUTER HEADER V1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<h3 id="nano-cortex-s48">USBオーディオの設定</h3>
+<p>Nano Cortexは、Windows®とMac®で使用できる、USB 2.0、24 bit、48 kHz固定の低レイテンシー・オーディオ・インターフェースとして動作します。</p>
+<p>付属のUSB-Cケーブルで、コンピューターに接続します。</p>
+<h4 id="h.ytngwkig6a15">macOS®の設定</h4>
+<p>1. Nano Cortexをコンピューターに接続します。</p>
+<p>2. システム環境設定のサウンドを開き、入力機器と出力機器にNano Cortexを選択します。</p>
+<p>3. 各アプリのオーディオ設定で、モニター・ボリュームを調整します。</p>
+<h4 id="h.anpxemuhq2fq">Windows®の設定</h4>
+<p>1. 公式サイトのDownloadsから、ドライバーのインストーラーをダウンロードします。</p>
+<p>2. インストーラーを実行し、完了後にコンピューターを再起動します。</p>
+<p>3. Nano Cortexをコンピューターに接続します。</p>
+<p>4. コントロール・パネルのハードウェアとサウンドからサウンドを開き、本機を既定の再生機器と録音機器に設定します。</p>
+<p>5. 各アプリのオーディオ設定で、モニター・ボリュームを調整します。</p>
+<p>ドライバーは、次の場所にインストールされます。<br />
+C:\Program Files\NeuralDSP\Nano Cortex Driver</p>
+<aside class="man-note"><p><strong>Windows®用ASIO®ドライバー</strong></p>
+<p>Windows®でUSB機能を使用するには、公式サイトからNano Cortex ASIO®ドライバーをダウンロードし、インストールしてください。Mac®ではドライバーのインストールは不要です。</p></aside>
+<h3 id="nano-cortex-s49">USBチャンネル</h3>
+<p>Nano Cortexは、4入力／3出力の合計7つのUSBチャンネルを備えています。</p>
+<p><strong>DAW側のチャンネル</strong></p>
+<p><strong>信号の経路</strong></p>
+<p><strong>用途</strong></p>
+<p>Input 1</p>
+<p>アナログINPUT → ホスト</p>
+<p>楽器のドライDI信号を録音</p>
+<p>Input 2</p>
+<p>CAPTURE INPUT → ホスト</p>
+<p>キャプチャー入力のドライ信号を録音</p>
+<p>Input 3</p>
+<p>OUTPUT 1L → ホスト</p>
+<p>処理済み信号の左チャンネルを録音</p>
+<p>Input 4</p>
+<p>OUTPUT 2R → ホスト</p>
+<p>処理済み信号の右チャンネルを録音</p>
+<p>Output 1</p>
+<p>ホスト → OUTPUT 1L</p>
+<p>左チャンネルを再生。HP OUTでもモニター可能</p>
+<p>Output 2</p>
+<p>ホスト → OUTPUT 2R</p>
+<p>右チャンネルを再生。HP OUTでもモニター可能</p>
+<p>Output 3</p>
+<p>ホスト → 本機の入力パス</p>
+<p>録音済みのオーディオ・トラックをリアンプ</p>
+<h3 id="nano-cortex-s50">ホスト側のモニター</h3>
+<h4 id="h.ov0w8fqle5pv">DI信号と処理済み信号の同時録音</h4>
+<p>Nano Cortexでは、ドライ音と処理済み信号を同時に録音できます。楽器をINPUTに接続し、コンピューターで本機を既定のオーディオ・インターフェースに設定してください。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-7ca5537f65.webp" width="1200" height="473" alt="USB DAW 3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>1. DAWでモノラルのオーディオ・トラックを作成し、入力をInput 1（ドライ入力信号）に設定します。</p>
+<p>2. ステレオのオーディオ・トラックを作成し、入力をInput 3/4（OUTPUT 1L／2Rの処理済み信号）に設定します。</p>
+<p>3. 両方のトラックを録音待機にします。</p>
+<p>4. 録音済みのDIトラックをリアンプするには、出力をOutput 3（Nano CortexのINPUTへ送信）に設定します。別のステレオ・トラックを作成し、入力をInput 3/4にして録音待機にします。</p>
+<h4 id="h.hauf0a1phxlc">iPhone®／iPad®との接続</h4>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-4e7f1175a4.webp" width="1200" height="533" alt="USB IPHONE 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>iPhone®とiPad®では、USBオーディオ・クラス準拠の機器を使用できます。iPhone 15以降などのUSB-C対応機器には、USB-Cケーブルで接続できます。</p>
+<p>iPhone 14以前では、本機を外部マイクとして認識させるために、Apple®のLightning to USB-C Camera Adapter（原文表記）が必要です。［訳注：Lightning対応USBカメラアダプターとケーブルの端子形状を実際の機器に合わせて確認してください。］</p>
+<p>GarageBand®などのオーディオ・アプリで、Nano Cortexを使って録音できます。</p>
+</section><section class="man-chapter" id="ch-08" data-ch><h2 class="man-ch"><span class="man-ch__n">08</span>補足情報</h2>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-040d93467e.webp" width="1200" height="496" alt="Specs V3" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<h3 id="nano-cortex-s51">バーチャル・デバイス一覧</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b5f02768c5.webp" width="1200" height="506" alt="nc-virtual-device-200" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>すべての製品名は各所有者の商標です。各所有者はNeural DSPと提携・関連していません。記載された名称は、バーチャル・デバイスの開発時に研究した製品を特定する目的でのみ使用しています。</p>
+<aside class="man-note"><p><strong>バーチャル・デバイス一覧</strong></p>
+<p>https://neuraldsp.com/nano-cortex-device-list</p></aside>
+<h3 id="nano-cortex-s52">ファクトリー・リセット</h3>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-84dd8747df.webp" width="830" height="160" alt="Factory Reset 1" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>EXIT、CAPTURE、フットスイッチIIを同時に2秒間長押しします。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-b9f027fd10.webp" width="1200" height="511" alt="Factory Reset 2" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>各LEDが点灯し、GAIN、フットスイッチI／IIが青くなります。</p>
+<figure class="man-fig"><img src="/neuraldsp-jp-preview/assets/man-2929b25ad0.webp" width="830" height="96" alt="Calibration 004" loading="lazy" decoding="async" style="--dw:620px"></figure>
+<p>LEDが点灯している間に、Nano Cortexが再起動するまでSAVEを長押しします。すべてのユーザー・データが削除されます。</p>
+<aside class="man-note"><p><strong>警告</strong></p>
+<p>ファクトリー・リセットを実行すると、Neural Capture、プリセット、IRを含むすべてのユーザー・コンテンツが削除されます。この操作は取り消せません。</p></aside>
+<h3 id="nano-cortex-s53">ハードウェア仕様</h3>
+<h4 id="h.5mnlvptx9a28">楽器入力</h4>
+<p><strong>• 端子：</strong>1/4インチTRSメス</p>
+<p><strong>• 入力インピーダンス：</strong>1 MΩ</p>
+<p><strong>• 最大入力レベル：</strong>+10 dBu</p>
+<h4 id="h.9am2tuafyjpt">コンボ・キャプチャー入力</h4>
+<p><strong>• 端子：</strong>XLRメス＋1/4インチTRSメス</p>
+<p><strong>• TS入力インピーダンス：</strong>1 MΩ</p>
+<p><strong>• XLR入力インピーダンス：</strong>45 kΩ</p>
+<p><strong>• 最大入力レベル：</strong>+10 dBu</p>
+<p><strong>• ブースト・ゲイン：</strong>+26 dB</p>
+<h4 id="h.c2n7ethiqhxz">TRS出力1L/2R</h4>
+<p><strong>• 端子：</strong>1/4インチTRSメス×2</p>
+<p><strong>• 出力インピーダンス：</strong>560 Ω</p>
+<p><strong>• 最大出力レベル：</strong>アンバランス+10 dBu／バランス+16 dBu</p>
+<h4 id="h.ato8bfllmuzu">ヘッドホン出力</h4>
+<p><strong>• 端子：</strong>3.5 mm TRSメス</p>
+<p><strong>• 最大出力：</strong>20 Ω負荷時55 mW</p>
+<h4 id="h.wj4hm26zf4i2">EXP/MIDI入力</h4>
+<p><strong>• エクスプレッション端子：</strong>1/4インチTRSメス</p>
+<p><strong>• MIDI端子：</strong>TRS MIDI Type-A</p>
+<h4 id="h.qi3s7wa1ap3f">USBオーディオ</h4>
+<p><strong>• 形式：</strong>USB Audio Class 2.0準拠</p>
+<p><strong>• チャンネル数：</strong>7（4入力／3出力）</p>
+<p><strong>• オーディオ・クロック：</strong>48 kHz固定</p>
+<h4 id="h.8c3wedrm05iy">一般仕様</h4>
+<p><strong>• 筐体：</strong>アルマイト処理のアルミニウム一体構造</p>
+<p><strong>• 操作部：</strong><br />
+ステンレス製の回転機能付きフットスイッチ×2<br />
+ノブ×7<br />
+アナログ・スイッチ×2<br />
+デジタル・スイッチ×5</p>
+<p><strong>• 外形寸法：</strong>14.4 × 10.3 × 6.2 cm／5.6 × 4.0 × 2.4インチ</p>
+<p><strong>• 重量：</strong>620 g／1.36 lbs</p>
+<p><strong>• 電源：</strong><br />
+DC 9～12 V、600 mA、センター・マイナス<br />
+USB-C 5 V、1.5 A以上</p>
+<h4 id="h.7ketah25byht">環境条件</h4>
+<p><strong>• 動作温度：</strong>0～50 °C（32～122 °F）</p>
+<p><strong>• 保管温度：</strong>−10～70 °C（14～158 °F）</p>
+<p><strong>• 湿度：</strong>結露しないこと。［原文に上限値の記載はありません。］</p>
+<aside class="man-note"><p><strong>免責事項</strong></p>
+<p>製品改良のため、Nano Cortexの仕様は予告なく変更される場合があります。ご質問はsupport@neuraldsp.comまでお問い合わせください。</p></aside>
+<h3 id="nano-cortex-s54">規制に関する情報</h3>
+<h4 id="h.e0ijgkxbx6sl">FCCに関する規制情報</h4>
+<p>FCC §15.19 ラベル表示の要件</p>
+<p>本機は、FCC規則のPart 15およびISEDの免許不要RSS規格に適合しています。動作には、次の2つの条件が適用されます。</p>
+<p>（1）本機が有害な干渉を引き起こさないこと。</p>
+<p>（2）意図しない動作を引き起こす可能性がある干渉を含め、受信したあらゆる干渉を受け入れること。</p>
+<p><strong>FCC §15.21 ユーザーへの情報</strong></p>
+<p>適合責任者が明示的に承認していない変更や改造を行うと、本機を操作する権限が失われる場合があります。</p>
+<p><strong>高周波曝露の要件</strong></p>
+<p>本機は、非管理環境におけるFCCおよびICの放射線曝露限度に適合しています。設置・使用時には、放射部と人体の間を20 cm以上離してください。</p>
+<p>本送信機を、他のアンテナまたは送信機と同じ場所に設置したり、同時に動作させたりしないでください。</p>
+<p>FCC §15.105に基づく声明</p>
+<p>本機は試験の結果、FCC規則Part 15に定められたクラスBデジタル機器の制限に適合していることが確認されています。この制限は、住宅環境での設置において、有害な干渉に対する適切な保護を提供するためのものです。</p>
+<p>本機は高周波エネルギーを発生・使用し、放射する可能性があります。指示に従わずに設置・使用すると、無線通信に有害な干渉を与える場合があります。ただし、特定の設置環境で干渉が起きないことを保証するものではありません。</p>
+<p>本機の電源を切り、再び入れることでラジオやテレビの受信への有害な干渉が確認された場合は、次のいずれかの方法で改善を試みてください。</p>
+<p>• 受信アンテナの向きや設置場所を変更します。</p>
+<p>• 本機と受信機の距離を離します。</p>
+<p>• 受信機を接続している回路とは別の回路のコンセントに、本機を接続します。</p>
+<p>• 販売店、または経験のあるラジオ／テレビ技術者に相談します。</p>
+<h4 id="h.1av8oeyo61lp">ISEDに関する規制情報</h4>
+<p>本機は、免許不要の無線機器に適用されるISEDのRSS規格に適合しています。次の2つの条件の下で使用できます。［フランス語原文の訳］</p>
+<p>（1）本機が干渉を引き起こさないこと。</p>
+<p>（2）動作に支障を与える可能性がある干渉を含め、受けたあらゆる無線干渉を受け入れること。</p>
+<p><strong>高周波曝露の要件</strong></p>
+<p>本機は、非管理環境におけるカナダの放射線曝露限度に適合しています。設置・使用時には、放射部と人体の間を20 cm以上離してください。</p>
+<p><strong>放射線曝露に関する声明［フランス語原文の訳］</strong></p>
+<p>本機は、非管理環境におけるICの放射線曝露限度に適合しています。設置・使用時には、放射部と人体の間を20 cm以上離してください。</p>
+<p>本送信機を、他の送信機やアンテナと同じ場所に設置したり、同時に使用したりしないでください。</p>
+<p><strong>カナダのクラスB適合声明</strong></p>
+<p>本クラスBデジタル機器は、カナダのICES-003に適合しています。</p>
+<p>本クラスBデジタル機器は、カナダのNMB-003に適合しています。［フランス語原文の訳］</p>
+<p>Neural DSP®、Neural Capture®、Capture®、Quad Cortex®、Nano Cortex®、Archetype®、Algorithmically Perfect®、Nameless®は、Neural DSP Technologies Oyの登録商標です。</p>
+</section><div class="man-foot"><p>本マニュアルは Neural DSP 公式オンライン・マニュアルの日本語版です。画面の英語表記は実機に合わせています。最新の情報は英語版マニュアルもあわせてご確認ください。</p></div><a class="man-top" href="#MainContent">ページの先頭へ</a>
+    </article>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const box = root.querySelector('[data-toc-box]');
+    const mq = matchMedia('(max-width: 989px)');
+    const sync = () => { box.open = !mq.matches; };
+    sync(); mq.addEventListener('change', sync);
+    root.querySelectorAll('.man-toc a').forEach((a) => a.addEventListener('click', () => { if (mq.matches) box.open = false; }));
+    const links = new Map([...root.querySelectorAll('[data-toc]')].map((a) => [a.dataset.toc, a]));
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('is-on')); links.get(e.target.id)?.classList.add('is-on'); } });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    root.querySelectorAll('[data-ch]').forEach((c) => io.observe(c));
+  })();
+</script>
+
+</div>
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="/neuraldsp-jp-preview/">
+          <img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26" loading="lazy">
+          <span class="logo__region">JAPAN</span>
+        </a></div><div >
+          <h4>製品</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/products/nano-cortex">Nano Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex">Quad Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">Quad Cortex mini</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Quad Cortex + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-plugin">Quad Cortex mini + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/accessory">Accessory</a></li></ul>
+        </div><div >
+          <h4>サポート</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual">Quad Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">Quad Cortex mini マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual">Nano Cortex マニュアル</a></li><li><a href="https://neuraldsp.jp/a/support/support-category/shopping-guide">お買い物ガイド</a></li><li><a href="https://neuraldsp.jp/a/support/quad-cortex/quad-cortex-faq">Quad Cortex® F.A.Q.</a></li><li><a href="https://neuraldsp.jp/a/support/nano-cortex/nano-cortex-faq">Nano Cortex® F.A.Q.</a></li><li><a href="https://neuraldsp.jp/a/support/support-category/troubleshooting">トラブルシューティング</a></li><li><a href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a></li></ul>
+        </div><div >
+          <h4>法的事項</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/terms-of-service">利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/hardware-warranty-policy">保証ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/refund-policy">返金ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/terms-of-use-cortex-cloud">Cortex Cloud 利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/privacy-policy">プライバシーポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/legal-notice">特定商取引法に基づく表記</a></li></ul>
+        </div></div>
+
+    <div class="site-footer__bottom">
+      <div class="social"><a class="icon-btn" href="https://x.com/NeuraldspJapan" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="icon-btn" href="https://www.youtube.com/channel/UCjLErxPQl71bralJAH8K_9w" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a class="icon-btn" href="https://lin.ee/Ayk4amH7" aria-label="LINE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.5 14.2 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2 -.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a></div><ul class="payment-icons" aria-label="お支払い方法"><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">visa</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">master</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">american_express</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">jcb</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">apple_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">google_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">shopify_pay</text></svg></li></ul><span class="site-footer__copy">© 2026 Neural DSP 日本公式オンラインストア, All rights reserved.</span>
+    </div><p class="site-footer__legal">Neural DSP®, Neural Capture®, Capture®, Quad Cortex®, Archetype®, Algorithmically Perfect®, and Nameless® are registered trademarks of Neural DSP Technologies Oy.</p></div>
+</footer>
+
+
+</div>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js"></script>
+</body>
+</html>

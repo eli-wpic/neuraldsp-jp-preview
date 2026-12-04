@@ -31,7 +31,7 @@
           "type": "column",
           "settings": {
             "title": "サポート",
-            "links": "Quad Cortex マニュアル|https://neuraldsp.com/manual/quad-cortex\nQuad Cortex mini マニュアル|https://neuraldsp.com/manual/quad-cortex-mini\nNano Cortex マニュアル|https://neuraldsp.com/manual/nano-cortex\nお買い物ガイド|/a/support/support-category/shopping-guide\nQuad Cortex® F.A.Q.|/a/support/quad-cortex/quad-cortex-faq\nNano Cortex® F.A.Q.|/a/support/nano-cortex/nano-cortex-faq\nトラブルシューティング|/a/support/support-category/troubleshooting\nお問い合わせ|/pages/contact"
+            "links": "Quad Cortex マニュアル|/pages/quad-cortex-manual\nQuad Cortex mini マニュアル|/pages/quad-cortex-mini-manual\nNano Cortex マニュアル|/pages/nano-cortex-manual\nお買い物ガイド|/a/support/support-category/shopping-guide\nQuad Cortex® F.A.Q.|/a/support/quad-cortex/quad-cortex-faq\nNano Cortex® F.A.Q.|/a/support/nano-cortex/nano-cortex-faq\nトラブルシューティング|/a/support/support-category/troubleshooting\nお問い合わせ|/pages/contact"
           }
         },
         "col_3": {
