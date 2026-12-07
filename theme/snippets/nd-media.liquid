@@ -13,7 +13,10 @@
   {{ image | image_url: width: 2400 | image_tag: loading: _loading, sizes: _sizes, widths: '480, 800, 1200, 1600, 2400', alt: _alt, class: class }}
 {%- elsif url != blank -%}
   {%- assign _u = url | split: '?' | first -%}
-  {%- if _u contains 'cdn.shopify.com' or _u contains '/cdn/shop/' -%}
+  {%- assign _asset = true -%}{%- if _u contains '/' -%}{%- assign _asset = false -%}{%- endif -%}
+  {%- if _asset -%}
+    <img src="{{ _u | asset_url }}" width="{{ _w }}" height="{{ _h }}" alt="{{ _alt | escape }}" loading="{{ _loading }}" decoding="async"{% if class %} class="{{ class }}"{% endif %}>
+  {%- elsif _u contains 'cdn.shopify.com' or _u contains '/cdn/shop/' -%}
     <img src="{{ _u }}?width=1600" srcset="{{ _u }}?width=600 600w, {{ _u }}?width=1000 1000w, {{ _u }}?width=1600 1600w, {{ _u }}?width=2400 2400w" sizes="{{ _sizes }}" width="{{ _w }}" height="{{ _h }}" alt="{{ _alt | escape }}" loading="{{ _loading }}" decoding="async"{% if class %} class="{{ class }}"{% endif %}>
   {%- else -%}
     <img src="{{ url }}" width="{{ _w }}" height="{{ _h }}" alt="{{ _alt | escape }}" loading="{{ _loading }}" decoding="async"{% if class %} class="{{ class }}"{% endif %}>

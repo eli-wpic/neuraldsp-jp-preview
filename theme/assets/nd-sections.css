@@ -1060,7 +1060,6 @@ html:is([data-scheme="light"], [data-scheme="campaign"][data-ctone="light"]) .nd
 /* manual figures: outlined frame instead of a white box on the dark site; line drawings become white lines */
 html:not([data-scheme="light"]) .man-fig { background: none; border: 1px solid rgba(var(--ink-rgb), .18); }
 html:not([data-scheme="light"]) .man-fig:not(.man-fig--line) img { border-radius: 6px; }
-html:not([data-scheme="light"]) .man-fig--line img { filter: invert(1) hue-rotate(180deg) brightness(1.35); }
 html[data-scheme="light"] .man-fig { border: 1px solid rgba(17, 18, 20, .14); }
 
 /* support centre (imported help articles) — same layout as the manuals */
@@ -1117,3 +1116,19 @@ html[data-scheme="light"] :is(.sup-hub .sup-group, .sup-fig, .sup-help) { border
 .man-jump__btn:active { transform: scale(.94); }
 html[data-scheme="light"] .man-jump__btn { background: rgba(255, 255, 255, .9); border-color: rgba(17, 18, 20, .2); color: var(--text); }
 @media (max-width: 760px) { .man-jump { right: 12px; bottom: 12px; } .man-jump__btn { width: 40px; height: 40px; } }
+.man-img--dark { display: none; }
+html:not([data-scheme="light"]) .man-fig--line .man-img--light { display: none; }
+html:not([data-scheme="light"]) .man-fig--line .man-img--dark { display: block; }
+html:not([data-scheme="light"]) .man-fig--line { background: none; }
+.nd-specs__h { margin: 0 0 20px; font-size: var(--fs-l); }
+.nd-specs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.nd-specs__item { position: relative; display: grid; gap: 4px; align-content: start; min-height: 96px; padding: 20px 48px 20px 20px; border: 1px solid rgba(var(--ink-rgb), .16); border-radius: 12px; background: none; color: var(--text-hi); text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .2s, transform .15s var(--ease-out); }
+.nd-specs__item:hover { border-color: rgba(var(--ink-rgb), .45); }
+.nd-specs__item:active { transform: scale(.99); }
+.nd-specs__label { font-weight: 600; font-size: var(--fs-m); }
+.nd-specs__note { color: var(--text-2); font-size: var(--fs-s); line-height: 1.6; }
+.nd-specs__arrow { position: absolute; right: 20px; top: 20px; color: var(--text-3); transition: transform .2s var(--ease-out); }
+.nd-specs__item:hover .nd-specs__arrow { transform: translateX(3px); color: var(--text); }
+
+/* round 49: long hero titles */
+.nd-hero__title.nd-hero__title--long { font-size: calc(var(--fs-display) * .6); line-height: 1.12; text-wrap: balance; }

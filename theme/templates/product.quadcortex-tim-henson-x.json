@@ -49,7 +49,7 @@
       "type": "nd-feature",
       "settings": {
         "layout": "media-right",
-        "image_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/t/23/assets/thx-system-requirements.webp?v=1788843502",
+        "image_url": "pl-thx-system-requirements.webp",
         "image_alt": "Archetype: Tim Henson X システム要件",
         "heading": "システム要件",
         "body": "<p>Archetype: Tim Henson X は、以下の形式で提供されています：</p><p>64ビット VST2 / VST3 / AU / AAX / スタンドアロン（Standalone）</p><p>Windows および Mac の最新OSに対応しており、Apple Silicon（ネイティブ対応）でも動作します。</p><p>システム要件の詳細については、<a href=\"https://support.neuraldsp.com/help\" rel=\"noopener\" target=\"_blank\">サポートページ</a>をご覧ください。</p><p>使用には 無料の <a href=\"https://www.ilok.com/#!license-manager\" rel=\"noopener\" target=\"_blank\">iLok License Manager</a> および iLok アカウント が必要です。</p>"

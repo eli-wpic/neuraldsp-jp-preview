@@ -463,3 +463,20 @@ html[data-scheme="light"] .pdp-shot img { filter: drop-shadow(0 26px 26px rgba(0
 .bundle-go__btn { width: 100%; justify-content: space-between; gap: 16px; }
 .bundle-go__btn .yen { font-weight: 600; opacity: .85; }
 .bundle-anchor { display: block; height: 0; scroll-margin-top: 80px; }
+
+/* round 51b: buy column never wider than the screen */
+.pdp > * { min-width: 0; }
+.bundle-go__btn { white-space: normal; height: auto; min-height: 48px; padding-top: 10px; padding-bottom: 10px; text-align: left; line-height: 1.35; }
+.bundle-go__btn .yen { white-space: nowrap; }
+
+/* round 52: trust row without check marks */
+.trust { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.trust li { display: inline; }
+.trust li::before { content: none; }
+.trust li + li::before { content: ""; display: inline-block; width: 1px; height: .9em; background: var(--line-2); margin: 0 12px; vertical-align: -1px; }
+
+/* round 52b: type picker radio dot */
+.plug--link[aria-current="page"] .plug__tick { background: radial-gradient(circle, var(--paper) 0 5px, transparent 5.5px) !important; border-color: var(--paper); }
+
+/* round 53b */
+.buy .chapter__eyebrow { text-wrap: balance; }

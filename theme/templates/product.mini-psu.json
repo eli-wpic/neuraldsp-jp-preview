@@ -15,7 +15,7 @@
           "quad-cortex-mini-psu"
         ],
         "hardware_heading": "タイプを選ぶ",
-        "hardware_sub": "どちらの電源アダプターも Quad Cortex・Quad Cortex mini・Nano Cortex でご使用いただけます。",
+        "hardware_sub": "Quad Cortex 用電源アダプターは、Nano Cortex・Quad Cortex mini でもご使用いただけます。",
         "soon_label": "Quad Cortex mini 電源アダプター（PSU）",
         "soon_image": "minipsu-photo-1.webp"
       },
@@ -36,8 +36,8 @@
     "hero": {
       "type": "nd-hero",
       "settings": {
-        "title": "Quad Cortex mini 電源アダプター（PSU）",
-        "subtitle": "Quad Cortex mini用電源アダプターです。Quad Cortex・Nano Cortexでもご使用いただけます。",
+        "title": "Quad Cortex mini 用電源アダプター（PSU）",
+        "subtitle": "Quad Cortex mini 用の純正電源アダプターです。ロック式DC端子を採用し、AC 100-240V の入力電圧に対応しています。",
         "asset_image": "minipsu-photo-1.webp",
         "show_buy": true,
         "buy_label": "購入する",

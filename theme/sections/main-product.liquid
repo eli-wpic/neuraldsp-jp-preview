@@ -158,7 +158,7 @@
       {%- endunless -%}
 
       {%- assign info_only = false -%}
-      {%- if s.hardware_choices.count > 1 -%}{%- assign info_only = true -%}{%- endif -%}
+      {%- if s.hardware_choices.count > 1 and s.hardware_choices.first.handle contains 'plugin-bundle' -%}{%- assign info_only = true -%}{%- endif -%}
       {%- if info_only -%}
         {%- assign plug_code = s.hardware_choices.first.handle | split: '-' | last -%}
         <a class="btn btn--outline btn--nochev bundle-more" href="#BundleDetails-{{ section.id }}" data-bundle-more>{{ s.details_label | default: '詳しく見る' }}</a>
@@ -185,11 +185,12 @@
           {%- endfor -%}
         </div>
       {%- else -%}
-      {%- if s.hardware_choices.count == 1 and s.soon_label != blank -%}
+      {%- assign show_hw = false -%}{%- if s.hardware_choices.count > 1 -%}{%- assign show_hw = true -%}{%- elsif s.hardware_choices.count == 1 and s.soon_label != blank -%}{%- assign show_hw = true -%}{%- endif -%}
+      {%- if show_hw -%}
         <hr>
         <div>
           <h2 class="buy__h" id="HwLabel-{{ section.id }}">{{ s.hardware_heading }}</h2>
-          <p class="buy__sub">{{ s.hardware_sub }}</p>
+          {%- if s.hardware_sub != blank -%}<p class="buy__sub">{{ s.hardware_sub }}</p>{%- endif -%}
         </div>
         <nav class="plugs plugs--hw is-open" aria-labelledby="HwLabel-{{ section.id }}">
           {%- for h in s.hardware_choices -%}
@@ -418,7 +419,7 @@
     { "type": "checkbox", "id": "show_accessories", "label": "Show accessories", "default": false },
     { "type": "product_list", "id": "accessories", "label": "Accessory products", "limit": 4 },
     { "type": "text", "id": "acc_heading", "label": "Heading", "default": "アクセサリーを追加（任意）" },
-    { "type": "text", "id": "acc_note", "label": "Note", "default": "本体には電源アダプターが付属します。" },
+    { "type": "text", "id": "acc_note", "label": "Note" },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "total_label", "label": "Total label", "default": "合計（税込）" },
     { "type": "text", "id": "add_label", "label": "Add to cart", "default": "カートに追加する" },

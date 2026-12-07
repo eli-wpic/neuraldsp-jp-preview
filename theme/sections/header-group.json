@@ -51,7 +51,7 @@
           "type": "group",
           "settings": {
             "label": "アクセサリー",
-            "children": "Gig Case|/products/gig-case\n電源アダプター（PSU）|/products/quad-cortex-psu"
+            "children": "Gig Case|/products/gig-case\nQuad Cortex 用電源アダプター（PSU）|/products/quad-cortex-psu\nQuad Cortex mini 用電源アダプター（PSU）|/products/quad-cortex-mini-psu"
           }
         }
       },

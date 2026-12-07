@@ -41,7 +41,7 @@
 </section>
 <script>
   (function () { /* ↑ / ↓ : jump to the top or the end of the manual; appears once the reader has scrolled into it */
-    var sec = document.currentScript.previousElementSibling, box = sec.querySelector('[data-man-jump]'), body = sec.querySelector('.man-body');
+    var sec = document.querySelector('[data-manual]'), box = sec.querySelector('[data-man-jump]'), body = sec.querySelector('.man-body');
     if (!box || !body) return;
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-jump]'); if (!b) return;
@@ -54,7 +54,7 @@
 </script>
 <script>
   (() => {
-    const root = document.currentScript.previousElementSibling;
+    const root = document.querySelector('[data-manual]');
     const box = root.querySelector('[data-toc-box]');
     const mq = matchMedia('(max-width: 989px)');
     const sync = () => { box.open = !mq.matches; };

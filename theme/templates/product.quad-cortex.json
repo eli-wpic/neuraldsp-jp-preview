@@ -674,19 +674,29 @@
     "custom_liquid_ewjyyk": {
       "type": "nd-specs",
       "blocks": {
-        "manual": {
+        "card_0": {
           "type": "card",
           "settings": {
             "label": "マニュアル",
+            "note": "すべての機能と操作方法",
             "url": "/pages/quad-cortex-manual"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "サポート",
+            "note": "ダウンロード、デバイス一覧、お問い合わせ",
+            "url": "/pages/support"
           }
         }
       },
       "block_order": [
-        "manual"
+        "card_0",
+        "card_1"
       ],
       "settings": {
-        "band": "light"
+        "band": ""
       }
     },
     "capture_versions": {
@@ -1190,9 +1200,24 @@
         "band": "card",
         "card_image_url": ""
       }
+    },
+    "hero": {
+      "type": "nd-hero",
+      "settings": {
+        "title": "Quad Cortex",
+        "subtitle": "世界最高峰のフロア型アンプモデラー\nQuad Cortex® は、Neural DSP が開発した最先端のフロア型アンプモデラー & マルチエフェクターです。",
+        "asset_image": "qc-three-quarter-hero.webp",
+        "asset_width": 600,
+        "show_buy": true,
+        "buy_label": "購入する",
+        "overlay": 0,
+        "button_label": "詳しく見る",
+        "button_url": "#buy"
+      }
     }
   },
   "order": [
+    "hero",
     "main",
     "custom_liquid_6bnyff",
     "product_newsletter_popup_qjp3np",

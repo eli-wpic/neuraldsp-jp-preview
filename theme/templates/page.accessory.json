@@ -11,7 +11,7 @@
     "multicolumn_lez77y": {
       "type": "nd-columns",
       "settings": {
-        "columns": 2
+        "columns": 3
       },
       "blocks": {
         "column_0": {
@@ -27,15 +27,25 @@
           "type": "column",
           "settings": {
             "image_url": "https://neuraldsp.jp/cdn/shop/files/TOP.jpg?v=1751002730",
-            "title": "電源アダプター（PSU）",
+            "title": "Quad Cortex 用電源アダプター（PSU）",
             "link_label": "詳しく見る",
             "link_url": "/products/quad-cortex-psu"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "image_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Quad-Cortex-mini-PSU-4.jpg?v=1796277116",
+            "title": "Quad Cortex mini 用電源アダプター（PSU）",
+            "link_label": "詳しく見る",
+            "link_url": "/products/quad-cortex-mini-psu"
           }
         }
       },
       "block_order": [
         "column_0",
-        "column_1"
+        "column_1",
+        "column_2"
       ]
     }
   },

@@ -68,8 +68,7 @@
             <h3>{{ b.name | default: bp.title }}</h3>
             {%- if b.description != blank -%}<p>{{ b.description }}</p>{%- endif -%}
             {%- if b.genres != blank -%}<p class="genres">{{ b.genres }}</p>{%- endif -%}
-            <ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>
-            <p class="compat-note">Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>
+            <p class="compat-note">Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}{%- if s.bundle_only_label != blank -%}・{{ s.bundle_only_label }}{%- endif -%}<br>Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>
             <div class="plugin-actions">
               <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-{{ block.id }}">{{ s.trial_label }}</button>
               {%- if bp != blank -%}<a class="btn btn--primary" href="{{ bp.url }}">{{ s.details_label }}</a>{%- endif -%}

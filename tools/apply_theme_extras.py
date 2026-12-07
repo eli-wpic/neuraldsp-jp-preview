@@ -836,7 +836,7 @@ for tpl in ('index', 'page.quadcortex-plugin-bundle', 'page.quadcortex-mini-plug
 p = THEME / 'snippets/nd-trial-panel.liquid'
 t = p.read_text()
 old = '<a class="btn btn--primary btn--nochev" href="{{ url }}" download>{{ label }}</a>'
-if old in t:
+if old in t and "url contains '://'" not in t:  # once only (it used to wrap again on every run)
     t = t.replace(old, '{%- if url contains \'://\' -%}<a class="btn btn--primary btn--nochev" href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{%- else -%}<a class="btn btn--primary btn--nochev" href="{{ url }}" download>{{ label }}</a>{%- endif -%}')
     p.write_text(t)
 p = THEME / 'sections/nd-plugin-discovery.liquid'
@@ -987,7 +987,7 @@ print('round 32 ok')
 # ---- round 33: Plugin page = bundle-only, compatibility tags, simple title; category switch for A/B (style vs Archetype / Non-Archetype / Bass) ----
 p = THEME / 'sections/nd-plugin-discovery.liquid'
 t = p.read_text()
-if 'plug-tags' not in t:
+if 'category_mode' not in t:  # (was 'plug-tags', which round 44 removes — that made this round repeat)
     t = t.replace('<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>', '{%- if s.heading != blank -%}<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}')
     t = t.replace('<p class="compat">{{ s.compat_label }}：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex {{ s.not_supported }}）</span></p>',
         '<ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: \'対応\' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>\n'
@@ -1736,3 +1736,329 @@ for p in (THEME / 'templates').glob('*.json'):
     n = re.sub(r'"(/a/support(?:/[^"]*)?)"', _sup, t)
     if n != t: p.write_text(n); print('  support link fixed in', p.name)
 print('round 42f ok')
+# round 43: homepage opening. (a) No flash of the still photo (other size/angle) before the 3D is ready: the photo stays hidden
+#           and only shows if the 3D has not loaded after 4 s (same rule as the product viewer). (b) opening product centred in the
+#           free space right of the text (ox -0.18 → -0.15) (Eli, Dec 8 2026)
+p = THEME / 'assets/nd-qc3d.css'; t = p.read_text()
+if 'nd-poster-late' not in t:
+    t += '.js .qc3d__stage:not(.is-fallback):not(.is-ready):not(.is-media) .qc3d__poster { opacity: 0; animation: nd-poster-late .6s 4s forwards; } /* no flash of the still before the 3D */\n.js .qc3d__stage.is-ready .qc3d__poster { animation: none; opacity: 0; }\n'
+    p.write_text(t)
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+t = t.replace("{ pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.18 }", "{ pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15 }")
+t = t.replace("{ pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.18 }", "{ pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15 }")
+t = t.replace("{ pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.18 }", "{ pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15 }")
+p.write_text(t)
+print('round 43 ok')
+
+# ---- round 44: (a) hardware product pages open like the Gig Case page (centred product, name, short text, 購入する / 詳しく見る),
+#      buy area below — so every product page is laid out the same. Copy = each product's own tagline + first sentence.
+#      (b) plugin cards: no tag boxes; compatibility is one plain line (Eli, Dec 8 2026) ----
+_HERO = {
+    'product.quad-cortex.json': ('Quad Cortex', 'qc-three-quarter-1600.webp', '世界最高峰のフロア型アンプモデラー\nQuad Cortex® は、Neural DSP が開発した最先端のフロア型アンプモデラー & マルチエフェクターです。'),
+    'product.quad-cortex-mini.json': ('Quad Cortex mini', 'mini-three-quarter-1600.webp', '妥協ゼロ。ただ、コンパクト。\nQuad Cortex の体験を、コンパクトで使いやすいフォーマットに凝縮した次世代フロア型アンプモデラー＆マルチエフェクターです。'),
+    'product.nano-cortex.json': ('Nano Cortex', 'nano-three-quarter-1600.webp', 'あなたのトーン。あなたのリグ。どこでもプレイ\nNano Cortex® は、Neural DSP が開発した手のひらサイズのデジタルアンプ & エフェクトプロセッサーです。'),
+}
+for name, (title, img, sub) in _HERO.items():
+    p = THEME / 'templates' / name
+    t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+    j = json.loads(t[len(head):])
+    if 'hero' not in j['sections']:
+        j['sections']['hero'] = {'type': 'nd-hero', 'settings': {'title': title, 'subtitle': sub, 'asset_image': img, 'show_buy': True, 'buy_label': '購入する', 'overlay': 0, 'button_label': '詳しく見る', 'button_url': '#buy'}}
+        j['order'].insert(0, 'hero')
+        p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+p = THEME / 'sections/nd-plugin-discovery.liquid'; t = p.read_text()
+old_tags = """<ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>
+            <p class="compat-note">Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>"""
+if old_tags in t:
+    t = t.replace(old_tags, """<p class="compat-note">Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}{%- if s.bundle_only_label != blank -%}・{{ s.bundle_only_label }}{%- endif -%}<br>Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>""")
+    p.write_text(t)
+assert 'plug-tags' not in t, 'plugin tags still present'
+print('round 44 ok')
+
+# ---- round 45: manuals — real dark versions of the line drawings (transparent background, white lines; coloured marks keep
+#      their colour), saved as man-<id>-d.webp. Dark mode shows that file; light mode shows the original. No CSS filter (Eli, Dec 8 2026) ----
+_GEQ = ("format=rgba,geq="
+        "r='if(gt(max(r(X,Y),max(g(X,Y),b(X,Y)))-min(r(X,Y),min(g(X,Y),b(X,Y))),40),r(X,Y),255)':"
+        "g='if(gt(max(r(X,Y),max(g(X,Y),b(X,Y)))-min(r(X,Y),min(g(X,Y),b(X,Y))),40),g(X,Y),255)':"
+        "b='if(gt(max(r(X,Y),max(g(X,Y),b(X,Y)))-min(r(X,Y),min(g(X,Y),b(X,Y))),40),b(X,Y),255)':"
+        "a='(255-min(r(X,Y),min(g(X,Y),b(X,Y))))*alpha(X,Y)/255'")
+def _dark(src, dst):
+    with _tf.TemporaryDirectory() as d:
+        pam, png = os.path.join(d, 'a.pam'), os.path.join(d, 'a.png')
+        _sp.run(['dwebp', '-quiet', str(src), '-pam', '-o', pam], check=True)
+        _sp.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', pam, '-vf', _GEQ, png], check=True)
+        _sp.run(['cwebp', '-quiet', '-q', '82', '-alpha_q', '90', png, '-o', str(dst)], check=True)
+import os
+_made = 0
+for f in sorted((THEME / 'snippets').glob('nd-manual-*.liquid')):
+    t = f.read_text()
+    def _swap(m):
+        global _made
+        fig_cls, img = m.group(1), m.group(2)
+        if 'man-img--light' in img: return m.group(0)
+        name = re.search(r"\{\{ '([^']+)' \| asset_url \}\}", img).group(1)
+        dark = name.replace('.webp', '-d.webp')
+        if not (THEME / 'assets' / dark).exists(): _dark(THEME / 'assets' / name, THEME / 'assets' / dark); _made += 1
+        light_img = img.replace('<img ', '<img class="man-img--light" ', 1)
+        dark_img = img.replace('<img ', '<img class="man-img--dark" ', 1).replace("'" + name + "'", "'" + dark + "'")
+        return f'<figure class="{fig_cls}">{light_img}{dark_img}'
+    n = re.sub(r'<figure class="(man-fig man-fig--line[^"]*)">\s*(<img[^>]*>)', _swap, t)
+    if n != t: f.write_text(n)
+print('  dark line drawings made:', _made)
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+t = t.replace('html:not([data-scheme="light"]) .man-fig--line img { filter: invert(1) hue-rotate(180deg) brightness(1.35); }\n', '')
+if '.man-img--dark' not in t:
+    t += ('.man-img--dark { display: none; }\n'
+          'html:not([data-scheme="light"]) .man-fig--line .man-img--light { display: none; }\n'
+          'html:not([data-scheme="light"]) .man-fig--line .man-img--dark { display: block; }\n'
+          'html:not([data-scheme="light"]) .man-fig--line { background: none; }\n')
+p.write_text(t)
+p = THEME / 'sections/nd-manual.liquid'; t = p.read_text()
+# the in-browser detector is no longer needed for drawings already marked; keep it only for unmarked figures, never re-filter
+p.write_text(t)
+print('round 45 ok')
+# round 44b: hero cut-outs trimmed to the product (the QC file has wide empty margins, so it looked smaller than the others)
+def _trim(src, dst, pad=0.04):
+    with _tf.TemporaryDirectory() as d:
+        pam = os.path.join(d, 'a.pam'); _sp.run(['dwebp', '-quiet', str(src), '-pam', '-o', pam], check=True)
+        data = open(pam, 'rb').read(); e = data.index(b'ENDHDR\n') + 7
+        hdr = dict(l.split(b' ', 1) for l in data[:e].split(b'\n')[1:-2]); w, h = int(hdr[b'WIDTH']), int(hdr[b'HEIGHT']); px = data[e:]
+        xs = []; ys = []
+        for y in range(0, h, 2):
+            row = px[y * w * 4:(y + 1) * w * 4]
+            for x in range(0, w, 2):
+                if row[x * 4 + 3] > 16: xs.append(x); ys.append(y)
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); p = int(max(x1 - x0, y1 - y0) * pad)
+        x0, y0 = max(0, x0 - p), max(0, y0 - p); x1, y1 = min(w, x1 + p), min(h, y1 + p)
+        _sp.run(['cwebp', '-quiet', '-q', '86', '-alpha_q', '95', '-crop', str(x0), str(y0), str(x1 - x0), str(y1 - y0), str(src), '-o', str(dst)], check=True)
+for name, (title, img, sub) in _HERO.items():
+    trimmed = img.replace('-1600.webp', '-hero.webp')
+    if not (THEME / 'assets' / trimmed).exists(): _trim(THEME / 'assets' / img, THEME / 'assets' / trimmed)
+    p = THEME / 'templates' / name; t = p.read_text()
+    if f'"asset_image": "{img}"' in t: p.write_text(t.replace(f'"asset_image": "{img}"', f'"asset_image": "{trimmed}"'))
+print('round 44b ok')
+# round 44c: per-hero cut-out width (wide, flat products like the Quad Cortex need more width to look the same size)
+p = THEME / 'sections/nd-hero.liquid'; t = p.read_text()
+if 'asset_width' not in t:
+    t = t.replace('<div class="nd-hero__product nd-hero__product--asset">', '<div class="nd-hero__product nd-hero__product--asset"{% if s.asset_width > 0 %} style="width: min({{ s.asset_width }}px, 86vw)"{% endif %}>', 1)
+    t = t.replace('    { "type": "checkbox", "id": "show_buy",', '    { "type": "number", "id": "asset_width", "label": "Cut-out width in px (optional, default 420)" },\n    { "type": "checkbox", "id": "show_buy",', 1)
+    assert t.count('asset_width') >= 3, 'hero width patch failed'
+    p.write_text(t)
+p = THEME / 'templates/product.quad-cortex.json'; t = p.read_text()
+if '"asset_width"' not in t: p.write_text(t.replace('"asset_image": "qc-three-quarter-hero.webp"', '"asset_image": "qc-three-quarter-hero.webp",\n        "asset_width": 600', 1))
+print('round 44c ok')
+
+# ---- round 46: the spec/manual buttons at the end of product pages (a lone マニュアル button) become a titled
+#      「資料とサポート」 block: outlined link tiles with a one-line note and an arrow (Eli, Dec 8 2026) ----
+p = THEME / 'sections/nd-specs.liquid'; t = p.read_text()
+if 'nd-specs__item' not in t:
+    a = t.index('<section class="nd-specs'); b = t.index('</section>') + len('</section>')
+    t = t[:a] + '''<section class="nd-specs{% if section.settings.band != blank %} nd-band nd-band--{{ section.settings.band }}{% endif %}">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}<h2 class="nd-specs__h">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="nd-specs__grid">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- capture inner -%}<span class="nd-specs__label">{{ b.label }}</span>{%- if b.note != blank -%}<span class="nd-specs__note">{{ b.note }}</span>{%- endif -%}<span class="nd-specs__arrow" aria-hidden="true">→</span>{%- endcapture -%}
+      {%- if b.modal_html != blank -%}
+        <button type="button" class="nd-specs__item" data-dialog-open="Spec-{{ block.id }}" {{ block.shopify_attributes }}>{{ inner }}</button>
+        <dialog class="nd-dialog" id="Spec-{{ block.id }}" aria-label="{{ b.label | escape }}">
+          <button type="button" class="nd-dialog__close" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+          <h2>{{ b.label }}</h2>
+          <div class="nd-prose nd-prose--table">{{ b.modal_html }}</div>
+        </dialog>
+      {%- else -%}
+        <a class="nd-specs__item" href="{{ b.url }}"{% if b.url contains 'http' %}{% unless b.url contains request.host %} target="_blank" rel="noopener"{% endunless %}{% endif %} {{ block.shopify_attributes }}>{{ inner }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+    </div>
+  </div>
+</section>''' + t[b:]
+    t = t.replace('''        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },''', '''        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "One-line note under the label"
+        },''', 1)
+    t = t.replace('  "settings": [\n    {\n      "type": "select",\n      "id": "band",', '  "settings": [\n    { "type": "text", "id": "heading", "label": "Heading", "default": "資料とサポート" },\n    {\n      "type": "select",\n      "id": "band",', 1)
+    p.write_text(t)
+css = '''.nd-specs__h { margin: 0 0 20px; font-size: var(--fs-l); }
+.nd-specs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.nd-specs__item { position: relative; display: grid; gap: 4px; align-content: start; min-height: 96px; padding: 20px 48px 20px 20px; border: 1px solid rgba(var(--ink-rgb), .16); border-radius: 12px; background: none; color: var(--text-hi); text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .2s, transform .15s var(--ease-out); }
+.nd-specs__item:hover { border-color: rgba(var(--ink-rgb), .45); }
+.nd-specs__item:active { transform: scale(.99); }
+.nd-specs__label { font-weight: 600; font-size: var(--fs-m); }
+.nd-specs__note { color: var(--text-2); font-size: var(--fs-s); line-height: 1.6; }
+.nd-specs__arrow { position: absolute; right: 20px; top: 20px; color: var(--text-3); transition: transform .2s var(--ease-out); }
+.nd-specs__item:hover .nd-specs__arrow { transform: translateX(3px); color: var(--text); }
+'''
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+if '.nd-specs__grid' not in t: p.write_text(t + css)
+_SPECS = {
+    'product.quad-cortex.json': [('マニュアル', 'すべての機能と操作方法', '/pages/quad-cortex-manual'), ('サポート', 'ダウンロード、デバイス一覧、お問い合わせ', '/pages/support')],
+    'product.quad-cortex-mini.json': [('マニュアル', 'すべての機能と操作方法', '/pages/quad-cortex-mini-manual'), ('サポート', 'ダウンロード、デバイス一覧、お問い合わせ', '/pages/support')],
+}
+for name, cards in _SPECS.items():
+    p = THEME / 'templates' / name; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+    j = json.loads(t[len(head):])
+    for sec in j['sections'].values():
+        if sec['type'] == 'nd-specs' and len(sec.get('blocks', {})) < 3:
+            sec['blocks'] = {f'card_{i}': {'type': 'card', 'settings': {'label': l, 'note': n, 'url': u}} for i, (l, n, u) in enumerate(cards)}
+            sec['block_order'] = list(sec['blocks']); sec['settings']['band'] = ''
+    p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+p = THEME / 'templates/product.nano-cortex.json'; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+j = json.loads(t[len(head):])
+for sec in j['sections'].values():
+    if sec['type'] == 'nd-specs':
+        bl = sec['blocks']
+        for k, v in bl.items():
+            st = v['settings']
+            if st.get('label') == '詳細を見る': st['label'] = 'よくある質問'; st['note'] = 'Nano Cortex のすべての質問と回答'
+            elif st.get('label') == 'ハードウェア仕様': st.setdefault('note', '入出力・電源・サイズ・重量')
+            elif st.get('label') == 'マニュアル': st.setdefault('note', 'すべての機能と操作方法')
+        if 'support' not in bl:
+            bl['support'] = {'type': 'card', 'settings': {'label': 'サポート', 'note': 'ダウンロード、デバイス一覧、お問い合わせ', 'url': '/pages/support'}}; sec['block_order'].append('support')
+        sec['settings']['band'] = ''
+p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+# collapse the trial button if an older run nested it
+p = THEME / 'snippets/nd-trial-panel.liquid'; t = p.read_text()
+_one = "{%- if url contains '://' -%}<a class=\"btn btn--primary btn--nochev\" href=\"{{ url }}\" target=\"_blank\" rel=\"noopener\">{{ label }}</a>{%- else -%}<a class=\"btn btn--primary btn--nochev\" href=\"{{ url }}\" download>{{ label }}</a>{%- endif -%}"
+t2 = re.sub(r"(\{%- if url contains '://' -%\}<a class=\"btn btn--primary btn--nochev\" href=\"\{\{ url \}\}\" target=\"_blank\" rel=\"noopener\">\{\{ label \}\}</a>\{%- else -%\})+<a class=\"btn btn--primary btn--nochev\" href=\"\{\{ url \}\}\" download>\{\{ label \}\}</a>(\{%- endif -%\})+", lambda m: _one, t)
+if t2 != t: p.write_text(t2)
+print('round 46 ok')
+# round 46b: manual scripts find their own section (the jump-button script sits between, so "previous element" was wrong → TOC script crashed)
+p = THEME / 'sections/nd-manual.liquid'; t = p.read_text()
+t = t.replace("var sec = document.currentScript.previousElementSibling, box", "var sec = document.querySelector('[data-manual]'), box")
+t = t.replace("    const root = document.currentScript.previousElementSibling;", "    const root = document.querySelector('[data-manual]');")
+p.write_text(t)
+print('round 46b ok')
+# round 47: PSU pages follow the live store (Dec 2026): new titles; the mini PSU text no longer claims it powers a Quad Cortex /
+#           Nano Cortex (it is 12V/1.25A — the old placeholder text was copied from the Quad Cortex PSU page)
+for name, old_t, new_t, old_s, new_s in (
+    ('product.mini-psu.json', 'Quad Cortex mini 電源アダプター（PSU）', 'Quad Cortex mini 用電源アダプター（PSU）',
+     'Quad Cortex mini用電源アダプターです。Quad Cortex・Nano Cortexでもご使用いただけます。', 'Quad Cortex mini 用の純正電源アダプターです。ロック式DC端子を採用し、AC 100-240V の入力電圧に対応しています。'),
+    ('product.psu.json', '電源アダプター（PSU）', 'Quad Cortex 用電源アダプター（PSU）', None, None)):
+    p = THEME / 'templates' / name; t = p.read_text()
+    t = t.replace(f'"title": "{old_t}"', f'"title": "{new_t}"')
+    if old_s: t = t.replace(old_s, new_s)
+    p.write_text(t)
+print('round 47 ok')
+# round 48: mini PSU (on sale Dec 2026). The PSU type picker no longer says both adapters power every unit — the live store says
+#           only the Quad Cortex PSU (12V/3A) also works with Nano Cortex / Quad Cortex mini. The mini PSU joins the
+#           accessories menu and the accessory page.
+_OLD_SUB = 'どちらの電源アダプターも Quad Cortex・Quad Cortex mini・Nano Cortex でご使用いただけます。'
+_NEW_SUB = 'Quad Cortex 用電源アダプターは、Nano Cortex・Quad Cortex mini でもご使用いただけます。'
+for name in ('product.psu.json', 'product.mini-psu.json'):
+    p = THEME / 'templates' / name; t = p.read_text()
+    if _OLD_SUB in t: p.write_text(t.replace(_OLD_SUB, _NEW_SUB))
+p = THEME / 'sections/header-group.json'; t = p.read_text()
+_old = 'Gig Case|/products/gig-case\\n電源アダプター（PSU）|/products/quad-cortex-psu"'
+_new = 'Gig Case|/products/gig-case\\nQuad Cortex 用電源アダプター（PSU）|/products/quad-cortex-psu\\nQuad Cortex mini 用電源アダプター（PSU）|/products/quad-cortex-mini-psu"'
+if _old in t: p.write_text(t.replace(_old, _new))
+p = THEME / 'templates/page.accessory.json'; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+j = json.loads(t[len(head):]); sec = j['sections']['multicolumn_lez77y']
+if 'column_2' not in sec['blocks']:
+    sec['blocks']['column_1']['settings']['title'] = 'Quad Cortex 用電源アダプター（PSU）'
+    sec['blocks']['column_2'] = {'type': 'column', 'settings': {
+        'image_url': 'https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Quad-Cortex-mini-PSU-4.jpg?v=1796277116',
+        'title': 'Quad Cortex mini 用電源アダプター（PSU）', 'link_label': '詳しく見る', 'link_url': '/products/quad-cortex-mini-psu'}}
+    sec['block_order'].append('column_2'); sec['settings']['columns'] = 3
+    p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+print('round 48 ok')
+# round 48b: Nano add-on note only says what the support F.A.Q. says (USB-C 5V-1.5A power via the included cable; the Quad Cortex PSU works)
+p = THEME / 'templates/product.nano-cortex.json'; t = p.read_text()
+t = t.replace('本体には USB-C ケーブルが付属します（電源アダプターは付属しません）。USB-C ケーブルからの給電でもご使用いただけます。',
+              '付属の USB-C ケーブルで給電できます（USB-C 5V-1.5A）。Quad Cortex 用電源アダプターもご使用いただけます。')
+p.write_text(t)
+print('round 48b ok')
+# round 48c: the mini add-on note no longer says a PSU is in the box (not stated anywhere on the live store) — uses the live product line
+p = THEME / 'templates/product.quad-cortex-mini.json'; t = p.read_text()
+t = t.replace('"acc_note": "本体には電源アダプターが1つ付属します。予備や追加用としてもご購入いただけます。"', '"acc_note": "Quad Cortex mini 用の純正電源アダプターです。"')
+p.write_text(t)
+print('round 48c ok')
+# round 49: long hero titles (e.g. "Quad Cortex mini 用電源アダプター（PSU）") wrap onto two lines; at the display size's .92 line height the
+#           Japanese line ran into the Latin one. Titles over 16 characters get a smaller size and normal line height.
+p = THEME / 'sections/nd-hero.liquid'; t = p.read_text()
+t = t.replace('<h1 class="nd-hero__title">{{ s.title }}</h1>', '<h1 class="nd-hero__title{% if s.title.size > 16 %} nd-hero__title--long{% endif %}">{{ s.title }}</h1>')
+p.write_text(t)
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+_css = '\n/* round 49: long hero titles */\n.nd-hero__title.nd-hero__title--long { font-size: calc(var(--fs-display) * .6); line-height: 1.12; text-wrap: balance; }\n'
+if 'round 49: long hero titles' not in t: p.write_text(t + _css)
+print('round 49 ok')
+# round 50: no よくある質問 tile under 資料とサポート — the F.A.Q. section right above already ends with 詳しく見る to the same page
+for _n in ('product.nano-cortex.json', 'product.quad-cortex.json', 'product.quad-cortex-mini.json'):
+  p = THEME / 'templates' / _n; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+  j = json.loads(t[len(head):]); ch = False
+  for sec in j['sections'].values():
+    if sec['type'] == 'nd-specs':
+        for k in [k for k, v in sec['blocks'].items() if v['settings'].get('label') in ('よくある質問', '詳細を見る')]:
+            del sec['blocks'][k]; sec['block_order'].remove(k); ch = True
+  if ch: p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+print('round 50 ok')
+# round 50b: the add-on note has no default text (the old default said a PSU is always in the box)
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+t = t.replace('"id": "acc_note", "label": "Note", "default": "本体には電源アダプターが付属します。"', '"id": "acc_note", "label": "Note"')
+p.write_text(t)
+print('round 50b ok')
+# round 51: the plugin-set layout (no cart, 「…のページで購入」) switched on whenever a product had two hardware choices. Now that the
+#           mini PSU exists, both PSU pages lost their cart. It now applies only to plugin bundles; two ordinary choices show the type picker.
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+t = t.replace("{%- if s.hardware_choices.count > 1 -%}{%- assign info_only = true -%}{%- endif -%}",
+              "{%- if s.hardware_choices.count > 1 and s.hardware_choices.first.handle contains 'plugin-bundle' -%}{%- assign info_only = true -%}{%- endif -%}")
+t = t.replace("      {%- if s.hardware_choices.count == 1 and s.soon_label != blank -%}\n        <hr>",
+              "      {%- assign show_hw = false -%}{%- if s.hardware_choices.count > 1 -%}{%- assign show_hw = true -%}{%- elsif s.hardware_choices.count == 1 and s.soon_label != blank -%}{%- assign show_hw = true -%}{%- endif -%}\n      {%- if show_hw -%}\n        <hr>")
+p.write_text(t)
+print('round 51 ok')
+# round 51b: plugin-set buy buttons may wrap on phones (「Quad Cortex mini のページで購入 ¥…」 pushed the page 38px wider than the screen)
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+_css = '\n/* round 51b: buy column never wider than the screen */\n.pdp > * { min-width: 0; }\n.bundle-go__btn { white-space: normal; height: auto; min-height: 48px; padding-top: 10px; padding-bottom: 10px; text-align: left; line-height: 1.35; }\n.bundle-go__btn .yen { white-space: nowrap; }\n'
+if 'round 51b: buy column' not in t: p.write_text(t + _css)
+print('round 51b ok')
+# round 52: no check marks — the 送料無料 / 返品 / 保証 lines under the cart become one plain row separated by thin lines
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+_css = '\n/* round 52: trust row without check marks */\n.trust { display: flex; flex-wrap: wrap; gap: 4px 0; }\n.trust li { display: inline; }\n.trust li::before { content: none; }\n.trust li + li::before { content: ""; display: inline-block; width: 1px; height: .9em; background: var(--line-2); margin: 0 12px; vertical-align: -1px; }\n'
+if 'round 52: trust row' not in t: p.write_text(t + _css)
+print('round 52 ok')
+# round 52b: the single-choice type picker (Quad Cortex / mini, PSU type) marks the current item with a radio dot, not a tick
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+_css = '\n/* round 52b: type picker radio dot */\n.plug--link[aria-current="page"] .plug__tick { background: radial-gradient(circle, var(--paper) 0 5px, transparent 5.5px) !important; border-color: var(--paper); }\n'
+if 'round 52b: type picker radio dot' not in t: p.write_text(t + _css)
+print('round 52b ok')
+# round 52c: Quad Cortex PSU page — the picker line repeated the description right above it
+p = THEME / 'templates/product.psu.json'; t = p.read_text()
+t = t.replace('"hardware_sub": "Quad Cortex 用電源アダプターは、Nano Cortex・Quad Cortex mini でもご使用いただけます。"', '"hardware_sub": ""')
+p.write_text(t)
+print('round 52c ok')
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+t = t.replace('          <p class="buy__sub">{{ s.hardware_sub }}</p>', '          {%- if s.hardware_sub != blank -%}<p class="buy__sub">{{ s.hardware_sub }}</p>{%- endif -%}')
+p.write_text(t)
+print('round 52d ok')
+# round 53: plugin pages pointed at images in an old live theme (…/t/23/assets/…) that Shopify no longer serves (404). The images
+#           now ship in the theme (assets/pl-*.webp, resized from the live store's current copies, 80–280 KB instead of 2–7 MB).
+#           nd-media accepts a bare asset file name. The background video cannot ship in a theme, so it points at the live store's
+#           current copy (theme 42) — move it to Content → Files before launch (see install guide).
+_PL = ['jmx-overview-all-clean', 'jmx-system-requirements-3', 'misha-system-requirements', 'petrucci-system-requirements', 'rabea-system-requirements', 'thx-system-requirements']
+for _n in _PL: assert (THEME / 'assets' / f'pl-{_n}.webp').exists(), f'missing assets/pl-{_n}.webp'
+p = THEME / 'snippets/nd-media.liquid'; t = p.read_text()
+_old = "  {%- assign _u = url | split: '?' | first -%}\n  {%- if _u contains 'cdn.shopify.com'"
+_new = ("  {%- assign _u = url | split: '?' | first -%}\n  {%- assign _asset = true -%}{%- if _u contains '/' -%}{%- assign _asset = false -%}{%- endif -%}\n"
+        "  {%- if _asset -%}\n    <img src=\"{{ _u | asset_url }}\" width=\"{{ _w }}\" height=\"{{ _h }}\" alt=\"{{ _alt | escape }}\" loading=\"{{ _loading }}\" decoding=\"async\"{% if class %} class=\"{{ class }}\"{% endif %}>\n"
+        "  {%- elsif _u contains 'cdn.shopify.com'")
+if _old in t: p.write_text(t.replace(_old, _new))
+for f in (THEME / 'templates').glob('*.json'):
+    t = f.read_text(); t2 = re.sub(r'https://cdn\.shopify\.com/s/files/1/0747/8109/8202/t/23/assets/([a-z0-9-]+)\.(?:webp|png)\?v=\d+', lambda m: f'pl-{m.group(1)}.webp' if m.group(1) in _PL else m.group(0), t)
+    t2 = t2.replace('https://cdn.shopify.com/s/files/1/0747/8109/8202/t/23/assets/jmx-bg-video.mp4?v=1788765617', 'https://cdn.shopify.com/s/files/1/0747/8109/8202/t/42/assets/jmx-bg-video.mp4')
+    if t2 != t: f.write_text(t2)
+print('round 53 ok')
+# round 53b: product eyebrow (「Neural DSP ／ Quad Cortex 用電源アダプター（PSU）」) wraps in balanced lines, no lone 「プター（PSU）」
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+if 'round 53b' not in t: p.write_text(t + '\n/* round 53b */\n.buy .chapter__eyebrow { text-wrap: balance; }\n')
+print('round 53b ok')

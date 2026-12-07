@@ -8,7 +8,7 @@
       "type": "nd-hero",
       "settings": {
         "show_buy": true,
-        "video_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/t/23/assets/jmx-bg-video.mp4?v=1788765617",
+        "video_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/t/42/assets/jmx-bg-video.mp4",
         "title": "Quad Cortex + Archetype: John Mayer X",
         "subtitle": "John Mayerのアイコニックなトーンを、ひとつの決定版プラグインに。",
         "film_url": "https://youtu.be/qXxagV9Smcw",
@@ -39,7 +39,7 @@
       "type": "nd-feature",
       "settings": {
         "layout": "media-right",
-        "image_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/t/23/assets/jmx-overview-all-clean.png?v=1788765610",
+        "image_url": "pl-jmx-overview-all-clean.webp",
         "image_alt": "Archetype: John Mayer X プラグインUI全体",
         "heading": "Archetype: John Mayer Xについて",
         "button_label": "詳しく見る",
@@ -51,7 +51,7 @@
       "type": "nd-feature",
       "settings": {
         "layout": "media-left",
-        "image_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/t/23/assets/jmx-system-requirements-3.webp?v=1788836429",
+        "image_url": "pl-jmx-system-requirements-3.webp",
         "image_alt": "Archetype: John Mayer X システム要件 — アンプ＆機材スタック",
         "heading": "システム要件",
         "body": "<p>Archetype: John Mayer X は、以下の形式で提供されています：</p><p>64ビット VST2 / VST3 / AU / AAX / スタンドアロン（Standalone）</p><p>Windows および Mac の最新OSに対応しており、Apple Silicon（ネイティブ対応）でも動作します。</p><p>システム要件の詳細については、<a href=\"https://support.neuraldsp.com/help\" rel=\"noopener\" target=\"_blank\">サポートページ</a>をご覧ください。</p><p>使用には 無料の <a href=\"https://www.ilok.com/#!license-manager\" rel=\"noopener\" target=\"_blank\">iLok License Manager</a> および iLok アカウント が必要です。</p>"

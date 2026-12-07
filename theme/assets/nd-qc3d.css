@@ -233,3 +233,5 @@ a.qc3d__banner:hover .nd-banner { scale: 1.01; }
 .qc3d__banner--bleed .nd-banner__img, .qc3d__banner--bleed .nd-banner__img img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
 .qc3d__media:has(.qc3d__banner--bleed) { inset: 0; }
+.js .qc3d__stage:not(.is-fallback):not(.is-ready):not(.is-media) .qc3d__poster { opacity: 0; animation: nd-poster-late .6s 4s forwards; } /* no flash of the still before the 3D */
+.js .qc3d__stage.is-ready .qc3d__poster { animation: none; opacity: 0; }

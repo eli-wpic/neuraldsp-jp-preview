@@ -50,7 +50,7 @@
         "photo_assets": "mini-photo-2.webp",
         "bundle_help_url": "/pages/quad-cortex-mini-plugin#plugins",
         "film_mp4": "",
-        "acc_note": "本体には電源アダプターが1つ付属します。予備や追加用としてもご購入いただけます。"
+        "acc_note": "Quad Cortex mini 用の純正電源アダプターです。"
       },
       "blocks": {},
       "block_order": []
@@ -606,15 +606,25 @@
           "type": "card",
           "settings": {
             "label": "マニュアル",
+            "note": "すべての機能と操作方法",
             "url": "/pages/quad-cortex-mini-manual"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "サポート",
+            "note": "ダウンロード、デバイス一覧、お問い合わせ",
+            "url": "/pages/support"
           }
         }
       },
       "block_order": [
-        "card_0"
+        "card_0",
+        "card_1"
       ],
       "settings": {
-        "band": "light"
+        "band": ""
       }
     },
     "compare": {
@@ -1230,9 +1240,23 @@
         "c2",
         "c3"
       ]
+    },
+    "hero": {
+      "type": "nd-hero",
+      "settings": {
+        "title": "Quad Cortex mini",
+        "subtitle": "妥協ゼロ。ただ、コンパクト。\nQuad Cortex の体験を、コンパクトで使いやすいフォーマットに凝縮した次世代フロア型アンプモデラー＆マルチエフェクターです。",
+        "asset_image": "mini-three-quarter-hero.webp",
+        "show_buy": true,
+        "buy_label": "購入する",
+        "overlay": 0,
+        "button_label": "詳しく見る",
+        "button_url": "#buy"
+      }
     }
   },
   "order": [
+    "hero",
     "main",
     "product_newsletter_popup_qjp3np",
     "coros_update",

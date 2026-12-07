@@ -21,12 +21,12 @@
     {%- endif -%}
   </div>
   {%- if s.asset_image != blank -%}
-    <div class="nd-hero__product nd-hero__product--asset"><img src="{{ s.asset_image | asset_url }}" alt="{{ s.title | escape }}" width="1600" height="1100" fetchpriority="high"></div>
+    <div class="nd-hero__product nd-hero__product--asset"{% if s.asset_width > 0 %} style="width: min({{ s.asset_width }}px, 86vw)"{% endif %}><img src="{{ s.asset_image | asset_url }}" alt="{{ s.title | escape }}" width="1600" height="1100" fetchpriority="high"></div>
   {%- elsif s.image != blank or s.image_url != blank -%}
     <div class="nd-hero__product">{% render 'nd-media', image: s.image, url: s.image_url, alt: s.title, loading: 'eager', sizes: '(max-width: 760px) 90vw, 620px' %}</div>
   {%- endif -%}
   <div class="nd-hero__copy container">
-    {%- if s.title != blank -%}<h1 class="nd-hero__title">{{ s.title }}</h1>{%- endif -%}
+    {%- if s.title != blank -%}<h1 class="nd-hero__title{% if s.title.size > 16 %} nd-hero__title--long{% endif %}">{{ s.title }}</h1>{%- endif -%}
     {%- if s.subtitle != blank -%}<p class="nd-hero__sub">{{ s.subtitle }}</p>{%- endif -%}
     <div class="nd-hero__ctas">
       {%- if s.show_buy and buy_product != blank -%}
@@ -70,6 +70,7 @@
     { "type": "image_picker", "id": "image", "label": "Product cut-out" },
     { "type": "text", "id": "image_url", "label": "Product cut-out URL" },
     { "type": "range", "id": "overlay", "label": "Darken background", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    { "type": "number", "id": "asset_width", "label": "Cut-out width in px (optional, default 420)" },
     { "type": "checkbox", "id": "show_buy", "label": "Show buy button", "default": true },
     { "type": "product", "id": "product", "label": "Product for buy button (defaults to this page's product)" },
     { "type": "text", "id": "buy_label", "label": "Buy button label", "default": "購入する" },

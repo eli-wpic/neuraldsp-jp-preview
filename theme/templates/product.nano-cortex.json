@@ -20,7 +20,7 @@
         "film_url": "",
         "film_label": "▶ フル動画を見る",
         "photo_assets": "nano-photo-1.webp",
-        "acc_note": "本体には USB-C ケーブルが付属します（電源アダプターは付属しません）。USB-C ケーブルからの給電でもご使用いただけます。",
+        "acc_note": "付属の USB-C ケーブルで給電できます（USB-C 5V-1.5A）。Quad Cortex 用電源アダプターもご使用いただけます。",
         "film_mp4": ""
       },
       "blocks": {},
@@ -863,36 +863,39 @@
     "custom_liquid_wu4vmx": {
       "type": "nd-specs",
       "blocks": {
-        "card_0": {
-          "type": "card",
-          "settings": {
-            "label": "詳細を見る",
-            "url": "/pages/support-nano-faq"
-          }
-        },
         "card_1": {
           "type": "card",
           "settings": {
             "label": "ハードウェア仕様",
             "video_url": "https://cdn.shopify.com/videos/c/o/v/26969da01e1648fb98680ff3f5356853.mp4",
-            "modal_html": "<p><h2>ハードウェア仕様</h2>×</p><p><strong>インストゥルメント入力</strong><br/>コネクタ：1/4インチ TRS-F<br/>インピーダンス：1MΩ<br/>最大入力レベル：+10dBu</p><p><strong>コンボキャプチャ入力</strong><br/>コネクタ：XLR-F + 1/4インチ TRS-F<br/>TSインピーダンス：1MΩ<br/>XLRインピーダンス：45kΩ<br/>最大入力レベル：+10dBu<br/>ブーストゲイン：+26dB</p><p><strong>TRS出力1L/2R</strong><br/>コネクタ：（2）1/4インチ TRS-F<br/>インピーダンス：560Ω<br/>最大出力レベル：+10dBu（アンバランス） / +16dBu（バランス）</p><p><strong>ヘッドフォン出力</strong><br/>コネクタ：3.5mm TRS-F<br/>最大出力：55mW（20Ω負荷時）</p><p><strong>EXP / MIDI入力</strong><br/>エクスプレッションコネクタ：1/4インチ TRS-F<br/>MIDIコネクタ：MIDI TRSタイプA</p><p><strong>USBオーディオ</strong><br/>フォーマット：USBオーディオクラス2.0準拠<br/>チャンネル数：7（入力4 / 出力3）<br/>オーディオクロック：48kHz（固定）</p><p><strong>一般仕様</strong><br/>外装：アルマイト処理アルミニウムユニボディ<br/>操作系：<br/>・ステンレス製ストンプ + ロータリーフットスイッチ ×2<br/>・ノブ ×7<br/>・アナログスイッチ ×2<br/>・デジタルスイッチ ×5</p><p><strong>寸法</strong><br/>14.4 x 10.3 x 6.2 cm / 5.6 x 4.0 x 2.4インチ</p><p><strong>重量</strong><br/>620g / 1.36ポンド</p><p><strong>電源入力</strong><br/>9–12V DC、600mA（センターマイナス）<br/>USB-C：5V、1.5A以上</p><p><strong>環境情報</strong><br/>動作温度：0～50°C（32～122°F）<br/>保存温度：-10～70°C（14～158°F）<br/>湿度：最大結露なし</p>"
+            "modal_html": "<p><h2>ハードウェア仕様</h2>×</p><p><strong>インストゥルメント入力</strong><br/>コネクタ：1/4インチ TRS-F<br/>インピーダンス：1MΩ<br/>最大入力レベル：+10dBu</p><p><strong>コンボキャプチャ入力</strong><br/>コネクタ：XLR-F + 1/4インチ TRS-F<br/>TSインピーダンス：1MΩ<br/>XLRインピーダンス：45kΩ<br/>最大入力レベル：+10dBu<br/>ブーストゲイン：+26dB</p><p><strong>TRS出力1L/2R</strong><br/>コネクタ：（2）1/4インチ TRS-F<br/>インピーダンス：560Ω<br/>最大出力レベル：+10dBu（アンバランス） / +16dBu（バランス）</p><p><strong>ヘッドフォン出力</strong><br/>コネクタ：3.5mm TRS-F<br/>最大出力：55mW（20Ω負荷時）</p><p><strong>EXP / MIDI入力</strong><br/>エクスプレッションコネクタ：1/4インチ TRS-F<br/>MIDIコネクタ：MIDI TRSタイプA</p><p><strong>USBオーディオ</strong><br/>フォーマット：USBオーディオクラス2.0準拠<br/>チャンネル数：7（入力4 / 出力3）<br/>オーディオクロック：48kHz（固定）</p><p><strong>一般仕様</strong><br/>外装：アルマイト処理アルミニウムユニボディ<br/>操作系：<br/>・ステンレス製ストンプ + ロータリーフットスイッチ ×2<br/>・ノブ ×7<br/>・アナログスイッチ ×2<br/>・デジタルスイッチ ×5</p><p><strong>寸法</strong><br/>14.4 x 10.3 x 6.2 cm / 5.6 x 4.0 x 2.4インチ</p><p><strong>重量</strong><br/>620g / 1.36ポンド</p><p><strong>電源入力</strong><br/>9–12V DC、600mA（センターマイナス）<br/>USB-C：5V、1.5A以上</p><p><strong>環境情報</strong><br/>動作温度：0～50°C（32～122°F）<br/>保存温度：-10～70°C（14～158°F）<br/>湿度：最大結露なし</p>",
+            "note": "入出力・電源・サイズ・重量"
           }
         },
         "manual": {
           "type": "card",
           "settings": {
             "label": "マニュアル",
-            "url": "/pages/nano-cortex-manual"
+            "url": "/pages/nano-cortex-manual",
+            "note": "すべての機能と操作方法"
+          }
+        },
+        "support": {
+          "type": "card",
+          "settings": {
+            "label": "サポート",
+            "note": "ダウンロード、デバイス一覧、お問い合わせ",
+            "url": "/pages/support"
           }
         }
       },
       "block_order": [
-        "card_0",
         "card_1",
-        "manual"
+        "manual",
+        "support"
       ],
       "settings": {
-        "band": "light"
+        "band": ""
       }
     },
     "nanos_update": {
@@ -980,9 +983,23 @@
         "c1",
         "c2"
       ]
+    },
+    "hero": {
+      "type": "nd-hero",
+      "settings": {
+        "title": "Nano Cortex",
+        "subtitle": "あなたのトーン。あなたのリグ。どこでもプレイ\nNano Cortex® は、Neural DSP が開発した手のひらサイズのデジタルアンプ & エフェクトプロセッサーです。",
+        "asset_image": "nano-three-quarter-hero.webp",
+        "show_buy": true,
+        "buy_label": "購入する",
+        "overlay": 0,
+        "button_label": "詳しく見る",
+        "button_url": "#buy"
+      }
     }
   },
   "order": [
+    "hero",
     "main",
     "video_89yj6x",
     "custom_liquid_hjp4qe",
