@@ -36,7 +36,7 @@ const MODELS = {
   // Quad Cortex mini: flat glass top, W:D:H = 1 : 0.517 : 0.205, four rotary footswitches in the corners
   mini: {
     W: 3, D: 3 * 0.517, HR: 3 * 0.205, HF: 3 * 0.205, VC: 1, RAD: 3 * 0.045,
-    tex: ['top', 'rear'], glassTop: true,
+    tex: ['top', 'rear'], glassTop: true, glbTopTilt: 0.85,
     screen: { u0: 0.145, u1: 0.842, v0: 0.118, v1: 0.86 },
     switches: [[0.073, 0.192], [0.914, 0.192], [0.073, 0.804], [0.914, 0.804]],
     knobs: [], leds: [],
@@ -201,10 +201,12 @@ function knob(k, rubber, mark) {
 }
 
 /* top-down camera (review: 全体 on product pages and the end of the homepage move look straight down at the top) */
-function viewsFor(M, mode) {
+function viewsFor(M, mode, glb) {
   const V = (M.scrollViews || M.views).map((v) => ({ ...v }));
   const a = V[0], d = Math.hypot(a.pos[0] - a.tgt[0], a.pos[1] - a.tgt[1], a.pos[2] - a.tgt[2]);
-  const top = (ox) => ({ pos: [0, a.tgt[1] + d * 0.985, d * 0.17], tgt: [0, a.tgt[1], 0], ox });
+  // Neural's glass-top model (mini) mirrors the studio light straight back when seen from directly above, so its "top" view leans forward
+  const tt = glb && M.glassTop ? M.glbTopTilt : 0.171;
+  const top = (ox) => ({ pos: [0, a.tgt[1] + d * Math.cos(tt), d * Math.sin(tt)], tgt: [0, a.tgt[1], 0], ox });
   if (mode === 'viewer') V[0] = top(0); else V[V.length - 1] = top((V[V.length - 1].ox || 0) + 0.05);
   const k = mode === 'viewer' ? (M.viewerScale || 1) : (M.scrollScale || 1); // camera pulled back so the units sit smaller in the frame (review: sizes were too in-your-face)
   if (k !== 1) V.forEach((v) => { v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * k); });
@@ -390,7 +392,7 @@ export class ND3D {
       this.model.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => { m.map?.dispose(); m.dispose(); }); });
     }
     this.model = group; this.scene.add(group);
-    Object.assign(this, { M, G, key, views: viewsFor(M, this.mode), screenMat: null, leds: [], spin: 0, spinVel: 0 });
+    Object.assign(this, { M, G, key, views: viewsFor(M, this.mode, true), screenMat: null, leds: [], spin: 0, spinVel: 0 });
     requestAnimationFrame(() => this.el.classList.remove('is-swapping'));
   }
 
