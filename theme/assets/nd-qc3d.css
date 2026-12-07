@@ -1,7 +1,7 @@
 /* Pinned 3D hero. Shopify: assets/nd-qc3d.css with sections/nd-qc3d.liquid */
 
 
-.qc3d { position: relative; height: 480svh; margin-top: -64px; background: var(--dk-050506); } /* slides under the translucent sticky header */
+.qc3d { position: relative; height: 640svh; margin-top: -64px; background: var(--dk-050506); } /* slides under the translucent sticky header */
 .qc3d__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
 /* studio backdrop: soft key pool + faint warm floor bounce */
@@ -134,7 +134,7 @@ body.show-buy .qc3d__buybar { opacity: 1; translate: 0 0; pointer-events: auto; 
 
 /* ---------- phones / portrait: unit in the upper half, copy below ---------- */
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
-  .qc3d { height: 440svh; }
+  .qc3d { height: 600svh; }
   .chapter, .chapter--right, .chapter--hero {
     left: var(--gutter); right: var(--gutter); width: auto; top: auto; bottom: 92px; translate: 0 0; gap: 12px;
   }
@@ -235,3 +235,6 @@ a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
 .qc3d__media:has(.qc3d__banner--bleed) { inset: 0; }
 .js .qc3d__stage:not(.is-fallback):not(.is-ready):not(.is-media) .qc3d__poster { opacity: 0; animation: nd-poster-late .6s 4s forwards; } /* no flash of the still before the 3D */
 .js .qc3d__stage.is-ready .qc3d__poster { animation: none; opacity: 0; }
+
+/* round 55a: the stepper takes clicks (its parent layer passes the pointer through to the 3D) */
+.qc3d__nav, .qc3d__nav button { pointer-events: auto; }

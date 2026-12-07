@@ -9,6 +9,7 @@
       {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.body != blank -%}<div class="nd-prose">{{ s.body }}</div>{%- endif -%}
+      <p class="compat-note compat-note--once">Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}{%- if s.bundle_only_label != blank -%}・{{ s.bundle_only_label }}{%- endif -%}<br>Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>
     </header>
 
     <div class="plug-layout">
@@ -68,10 +69,9 @@
             <h3>{{ b.name | default: bp.title }}</h3>
             {%- if b.description != blank -%}<p>{{ b.description }}</p>{%- endif -%}
             {%- if b.genres != blank -%}<p class="genres">{{ b.genres }}</p>{%- endif -%}
-            <p class="compat-note">Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}{%- if s.bundle_only_label != blank -%}・{{ s.bundle_only_label }}{%- endif -%}<br>Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>
             <div class="plugin-actions">
               <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-{{ block.id }}">{{ s.trial_label }}</button>
-              {%- if bp != blank -%}<a class="btn btn--primary" href="{{ bp.url }}">{{ s.details_label }}</a>{%- endif -%}
+              {%- if bp != blank -%}<a class="btn btn--primary" href="{{ bp.url }}#details">{{ s.details_label }}</a>{%- endif -%}
             </div>
             {%- if s.trial_note != blank -%}<p class="trial-note">{{ s.trial_note }}{%- if b.plugin_url != blank -%} <a class="ext" href="{{ b.plugin_url }}" target="_blank" rel="noopener">{{ s.site_label }}</a>{%- endif -%}</p>{%- endif -%}
           </div>
@@ -158,7 +158,7 @@
     { "type": "text", "id": "bundle_only_note", "label": "Bundle-only note", "default": "プラグイン単品ではご購入いただけません" },
     { "type": "text", "id": "trial_label", "label": "Trial button", "default": "14日間無料体験" },
     { "type": "text", "id": "trial_url", "label": "Trial URL", "default": "https://neuraldsp.com/downloads" },
-    { "type": "text", "id": "details_label", "label": "Plugin page button", "default": "セットを見る", "info": "Plugins are sold with a Quad Cortex or Quad Cortex mini, so this opens the plugin page where the hardware is chosen." },
+    { "type": "text", "id": "details_label", "label": "Plugin page button", "default": "詳しく見る", "info": "Opens the plugin page at its explanation (#details)." },
     { "type": "text", "id": "site_label", "label": "neuraldsp.com link", "default": "neuraldsp.com" },
     { "type": "text", "id": "trial_note", "label": "Trial note" },
     { "type": "text", "id": "more_label", "label": "Plugin details link", "default": "詳しく見る" },

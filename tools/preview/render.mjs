@@ -36,7 +36,7 @@ function loadProduct(handle) {
 }
 fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && f !== 'collections.json').forEach((f) => loadProduct(f.replace('.json', '')));
 const collList = JSON.parse(fs.readFileSync(path.join(DATA, 'collections.json'), 'utf8'));
-const mkColl = (c) => { const ps = c.products.map(loadProduct).filter(Boolean); return { title: c.title, handle: c.handle, url: '/collections/' + c.handle, description: c.description, image: c.image ? mkImage(c.image) : null, products: ps, products_count: ps.length, all_products_count: ps.length, sort_options: [], sort_by: '', default_sort_by: 'manual' }; };
+const mkColl = (c) => { const ps = c.products.map(loadProduct).filter(Boolean); return { title: c.title, handle: c.handle, url: '/collections/' + c.handle, description: c.description, image: c.image ? mkImage(c.image) : null, products: ps, products_count: ps.length, all_products_count: ps.length, sort_options: [['manual','おすすめ'],['best-selling','ベストセラー'],['title-ascending','アルファベット順, A-Z'],['title-descending','アルファベット順, Z-A'],['price-ascending','価格の安い順'],['price-descending','価格の高い順'],['created-ascending','古い順'],['created-descending','新しい順']].map(([value, name]) => ({ value, name })), sort_by: '', default_sort_by: 'manual' }; };
 const collections = Object.fromEntries(collList.map((c) => [c.handle, mkColl(c)]));
 collections.all = mkColl({ handle: 'all', title: 'すべての製品', description: '', products: Object.keys(products) });
 const unesc = (t) => String(t || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -97,7 +97,7 @@ engine.registerFilter('t', (key, ...a) => {
 });
 engine.registerFilter('json', (v) => JSON.stringify(v ?? null, (k, val) => (k === 'object' ? undefined : val)));
 engine.registerFilter('handleize', (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
-engine.registerFilter('payment_type_svg_tag', (t) => `<svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">${t}</text></svg>`);
+engine.registerFilter('payment_type_svg_tag', (t) => { const L = { visa: 'VISA', master: 'Mastercard', american_express: 'AMEX', jcb: 'JCB', apple_pay: 'Pay', google_pay: 'G Pay', shopify_pay: 'shop' }[t] || t; return `<svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="${t}"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="${L.length > 6 ? 5.6 : 7.5}" font-weight="700" fill="#1a1a1a" text-anchor="middle">${L}</text></svg>`; }); // preview stand-in: Shopify draws the real card logos
 engine.registerFilter('default_errors', () => 'error');
 engine.registerFilter('payment_button', () => '');
 engine.registerFilter('video_tag', () => '<video></video>');
@@ -178,7 +178,7 @@ async function renderPage(tplName, outFile, extra = {}) {
     cart: { item_count: 0, currency: { iso_code: 'JPY' } },
     localization: { available_countries: [], available_languages: [] },
     settings: { video_files: process.env.VIDEO_FILES || '', color_scheme: 'dark', color_bar: true, nd_preview: true, glb_qc: '/assets/nd-qc.glb', glb_mini: '/assets/nd-mini.glb', glb_nano: '/assets/nd-nano.glb', campaign_on: false, campaign_theme: 'hanabi', campaign_accent: '#7fd1c4' }, linklists, collections, blogs, all_products: products,
-    template: { name: tplName.split('.')[0], suffix: tplName.split('.')[1] || '' },
+    template: { name: tplName.split('.')[0], suffix: tplName.split('.')[1] || '', toString() { return tplName; } },
     canonical_url: '/', current_page: 1, page_title: extra.title || 'Neural DSP Japan', ...extra,
   };
   let main = '';

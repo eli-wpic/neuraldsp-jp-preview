@@ -26,10 +26,10 @@ const MODELS = {
     knobs: [{ u: 0.104, v: 0.294, r: 0.165, h: 0.13, mark: 0.82 }],
     leds: [[0.059, 0.634, '#f2f2f2'], [0.279, 0.634, '#ff9a1a'], [0.5, 0.634, '#ffc02e'], [0.72, 0.634, '#2f7bff'], [0.059, 0.875, '#ff3b2f'], [0.279, 0.875, '#ffe600'], [0.5, 0.875, '#e24cff'], [0.72, 0.875, '#3dffc0'], [0.941, 0.875, '#6dff4a']],
     views: [
-      { pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15 }, // centred in the free space right of the opening text
+      { pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15, pz: 0.84, poy: 0.17 }, // centred in the free space right of the opening text
       { pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.24 },
       { pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.15 },
-      { pos: [3.1, 1.8, -5.2], tgt: [0, 0.22, -0.6], ox: -0.21 },
+      { pos: [3.6, 2.1, -6.0], tgt: [0, 0.22, -0.6], ox: -0.27, pz: 1.3, poy: 0.25 },
       { pos: [-5.0, 3.9, 6.1], tgt: [0, 0.2, 0], ox: 0.19 }, // last step continues the same turn (front-left again) instead of swinging back
     ],
   },
@@ -43,10 +43,10 @@ const MODELS = {
     viewerScale: 1.3,
     scrollScale: 1.25,
     scrollViews: [
-      { pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15 },
+      { pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15, pz: 0.86, poy: 0.17 },
       { pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.24 },
       { pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.2 },
-      { pos: [2.9, 1.8, -5.2], tgt: [0, 0.3, -0.3], ox: -0.22 },
+      { pos: [3.35, 2.1, -6.0], tgt: [0, 0.3, -0.3], ox: -0.27, pz: 1.4, poy: 0.31 },
       { pos: [-5.1, 3.9, 6.3], tgt: [0, 0.42, 0], ox: 0.2 },
     ],
     views: [
@@ -70,10 +70,10 @@ const MODELS = {
     buttons: [[0.309, 0.196], [0.486, 0.196], [0.664, 0.196], [0.091, 0.411], [0.882, 0.411]],
     leds: [],
     scrollViews: [
-      { pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15 },
+      { pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15, pz: 0.72, poy: 0.17 },
       { pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.24 },
       { pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.2 },
-      { pos: [3.0, 2.2, -5.8], tgt: [0, 0.5, -0.3], ox: -0.22 },
+      { pos: [3.45, 2.5, -6.6], tgt: [0, 0.5, -0.3], ox: -0.27, pz: 1.05, poy: 0.15 },
       { pos: [-4.6, 4.2, 5.6], tgt: [0, 0.45, 0], ox: 0.19 },
     ],
     views: [
@@ -435,14 +435,15 @@ export class ND3D {
     const s = new THREE.Spherical(sa.radius + (sb.radius - sa.radius) * f, sa.phi + (sb.phi - sa.phi) * f, sa.theta + dT * f);
     if (this.tilt) s.phi = Math.max(0.08, Math.min(1.45, s.phi - this.tilt)); // up/down drag: from straight above to eye level
     const aspect = this.camera.aspect, portrait = aspect < 1.05;
-    if (portrait) s.radius *= Math.max(1.2, 0.9 / aspect);
+    const pz = (a.pz ?? 1) + ((b.pz ?? 1) - (a.pz ?? 1)) * f;
+    if (portrait) s.radius *= Math.max(1.2, 0.9 / aspect) * (this.mode === 'scroll' ? pz : 1);
     else if (this.mode === 'viewer') s.radius *= Math.max(0.92, 1.15 / aspect);
     this.camera.position.setFromSpherical(s).add(tgt);
     this._tgt = tgt;
     this.camera.lookAt(tgt);
     const { w, h } = this.size || { w: 1, h: 1 };
     const ox = portrait || this.mode === 'viewer' ? 0 : (a.ox || 0) + ((b.ox || 0) - (a.ox || 0)) * f;
-    const oy = portrait && this.mode === 'scroll' ? 0.2 : 0;
+    const oy = portrait && this.mode === 'scroll' ? (a.poy ?? 0.2) + ((b.poy ?? 0.2) - (a.poy ?? 0.2)) * f : 0;
     this.camera.setViewOffset(w, h, ox * w, oy * h, w, h);
   }
 
@@ -553,15 +554,16 @@ function initScroll(sec) {
     view.progress = view.shown = to; view.spin = view.spinVel = 0; view.tiltTo = 0;
     setTimeout(() => stage.classList.remove('is-swapping'), 180);
   };
+  const hold = (x) => { const i = Math.floor(x), f = x - i; return i + Math.max(0, Math.min(1, (f - 0.25) / 0.5)); };
   const update = () => {
     const raw = progress(), dy = scrollY - lastY; lastY = scrollY;
     if (performance.now() > jumpUntil && dy < -1 && raw > 0.02 && !held) { held = true; if (raw < n - 0.02) snap(n); }
     if (held && raw <= 0.001) { held = false; snap(0); }
-    const p = held ? n : raw; view?.setProgress(p);
+    const p = held ? n : raw; view?.setProgress(hold(p));
     const active = Math.round(p);
     chapters.forEach((c, i) => {
-      c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(p - i) * 2.4));
-      c.style.transform = `translateY(${(i - p) * 36}px)`;
+      c.style.opacity = Math.max(0, Math.min(1, (0.5 - Math.abs(p - i)) / 0.18)); // fully visible for |p−i| < 0.32, gone at 0.5
+      c.style.transform = `translateY(${(i - p) * 24}px)`;
       c.inert = i !== active; c.classList.toggle('is-active', i === active);
     });
     pills.forEach((b, i) => b.setAttribute('aria-current', String(i === active)));
@@ -600,7 +602,7 @@ function initScroll(sec) {
   });
 
   // the buy pill appears once the hero's own buy button scrolls away, and then stays for the rest of the page
-  const buyToggle = () => document.body.classList.toggle('show-buy', scrollY > innerHeight * 0.45 && cur.dataset.kind !== 'campaign');
+  const buyToggle = () => document.body.classList.toggle('show-buy', scrollY > innerHeight * 0.45 && sec.getBoundingClientRect().bottom > innerHeight * 0.75 && cur.dataset.kind !== 'campaign');
   collect(); showMedia(cur.dataset.item);
   addEventListener('scroll', () => { update(); buyToggle(); }, { passive: true }); addEventListener('resize', update); update(); buyToggle();
   const q = new URLSearchParams(location.search);

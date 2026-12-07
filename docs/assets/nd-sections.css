@@ -1132,3 +1132,9 @@ html:not([data-scheme="light"]) .man-fig--line { background: none; }
 
 /* round 49: long hero titles */
 .nd-hero__title.nd-hero__title--long { font-size: calc(var(--fs-display) * .6); line-height: 1.12; text-wrap: balance; }
+
+/* round 56c: manuals on white */
+.man.nd-band--light { padding-bottom: 1px; }
+html .nd-band--light .man-fig--line .man-img--light { display: block; }
+html .nd-band--light .man-fig--line .man-img--dark { display: none; }
+.man.nd-band--light .man-toc__box { background: #fff; }

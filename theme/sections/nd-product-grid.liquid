@@ -1,0 +1,24 @@
+{%- comment -%}
+  Product grid: hand-picked products as the same cards as the collection pages (photo, title, price from Shopify).
+  Installed by tools/apply_theme_extras.py (round 57); used on the Accessory page.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section nd-pgrid">
+  <div class="container">
+    {%- if s.heading != blank -%}<h2 class="nd-pgrid__h">{{ s.heading }}</h2>{%- endif -%}
+    <div class="nd-grid nd-pgrid__grid">
+      {%- for p in s.products -%}{% render 'product-card', product: p %}{%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "ND · Product grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 }
+  ],
+  "presets": [{ "name": "ND · Product grid" }]
+}
+{% endschema %}

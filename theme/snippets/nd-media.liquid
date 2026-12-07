@@ -13,6 +13,8 @@
   {{ image | image_url: width: 2400 | image_tag: loading: _loading, sizes: _sizes, widths: '480, 800, 1200, 1600, 2400', alt: _alt, class: class }}
 {%- elsif url != blank -%}
   {%- assign _u = url | split: '?' | first -%}
+  {%- assign _k = _u -%}{%- if _u contains '/assets/' -%}{%- assign _k = _u | split: '/' | last -%}{%- endif -%}
+  {%- if h == blank -%}{%- capture _dims -%}{%- render 'nd-img-size', u: _k -%}{%- endcapture -%}{%- assign _dims = _dims | strip -%}{%- if _dims != blank -%}{%- assign _d = _dims | split: ' ' -%}{%- assign _w = _d[0] -%}{%- assign _h = _d[1] -%}{%- endif -%}{%- endif -%}
   {%- assign _asset = true -%}{%- if _u contains '/' -%}{%- assign _asset = false -%}{%- endif -%}
   {%- if _asset -%}
     <img src="{{ _u | asset_url }}" width="{{ _w }}" height="{{ _h }}" alt="{{ _alt | escape }}" loading="{{ _loading }}" decoding="async"{% if class %} class="{{ class }}"{% endif %}>

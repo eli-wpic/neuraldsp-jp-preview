@@ -23,7 +23,7 @@
       <div class="nd-numbered__media"{% if section.settings.media_max > 0 %} style="max-width: {{ section.settings.media_max }}px"{% endif %}>
         <div class="nd-numbered__frame">
           {%- if section.settings.image_asset != blank -%}
-            <img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+            {%- capture _dims -%}{%- render 'nd-img-size', u: section.settings.image_asset -%}{%- endcapture -%}{%- assign _d = _dims | strip | split: ' ' -%}<img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.heading | escape }}"{% if _d.size == 2 %} width="{{ _d[0] }}" height="{{ _d[1] }}"{% endif %} loading="lazy">
           {%- else -%}
             {% render 'nd-media', image: section.settings.image, url: img_url, alt: section.settings.heading, sizes: '(max-width: 900px) 100vw, 90vw' %}
           {%- endif -%}

@@ -186,7 +186,7 @@ Open **Customize → Home page → ND · Hero 3D + campaign**. The hero holds a 
 - **Links to the live store** (`https://neuraldsp.jp/...`) inside page content are now relative, so the new theme's pages link to each other on preview and on the live domain. Images on Shopify's CDN are unchanged.
 - **Hardware product pages show photos only** (no 3D renders): each view button shows a real photo, which drifts slightly while scrolling. The photos are set per product in Customize → product section → View photos.
 - **Plugin set pages** (Quad Cortex + plugin) have no hardware selector and no cart. They show 詳しく見る, a short セット販売について explanation, and buttons to buy on the Quad Cortex / Quad Cortex mini page with that plugin pre-selected.
-- **Manuals in dark mode:** line drawings switch to a second copy of each picture with a transparent background and white lines (`assets/man-<id>-d.webp`, 171 files). Photos and screenshots stay as they are. Every figure sits in an outlined frame.
+- **Manuals are white pages** (also when the site is dark), with the original line drawings. The dark copies of the drawings (`assets/man-<id>-d.webp`) are kept but not used. Every figure sits in an outlined frame.
 - **FAQs and search/AI answers (GEO):** the Quad Cortex, mini and Nano product pages keep their full FAQ in the page, with FAQPage structured data (Customize → FAQ section → "Add FAQ structured data", on by default). A 詳しく見る button links to the full support F.A.Q. (Nano → `/pages/support-nano-faq`, Quad Cortex and mini → `/pages/support-qc-faq`). The support F.A.Q. pages carry the same structured data.
 - **Manual jump buttons:** after scrolling into a manual, ↑ / ↓ buttons in the bottom-right corner jump to the top or the end.
 - **No blue accent:** tabs, selected cards, badges and links now use white on dark pages and black on light pages, like neuraldsp.com. Seasonal campaigns can still set their own colour.
@@ -199,9 +199,22 @@ Open **Customize → Home page → ND · Hero 3D + campaign**. The hero holds a 
 - The new product `quad-cortex-mini-psu` (¥4,950) is on the live store. Assign it the template **`product.mini-psu`** (Products → Quad Cortex mini 用電源アダプター（PSU） → Theme template).
 - Titles follow the live store: 「Quad Cortex 用電源アダプター（PSU）」 and 「Quad Cortex mini 用電源アダプター（PSU）」.
 - Compatibility text follows the live product descriptions only: the Quad Cortex PSU (12V / 3A) also works with Nano Cortex and Quad Cortex mini. The mini PSU (12V / 1.25A) is described only as the mini's own adapter. Please confirm with Neural before adding other compatibility lines.
-- The mini PSU is added to the アクセサリー menu and to the Accessory page (3 columns).
-- Add-on notes under 購入する: Nano says it can be powered over USB-C (5V-1.5A) with the included cable, or with the Quad Cortex PSU (both from the Nano F.A.Q.). The mini note no longer says a PSU comes in the box, because the live store does not say so. **Please confirm the mini box contents with Neural**; if a PSU is included, change the note in Customize → product section → Note (under アクセサリーを追加).
+- The mini PSU is added to the アクセサリー menu and to the Accessory page.
+- Add-on notes under 購入する: Nano says it can be powered over USB-C (5V-1.5A) with the included cable, or with the Quad Cortex PSU (both from the Nano F.A.Q.). The Quad Cortex mini ships with one PSU (confirmed Dec 2026), so its note says the PSU here is a spare or extra. The mini PSU page says the same.
 - **Fixed: the PSU pages had no cart.** They showed plugin-set buttons once the mini PSU existed. They now show the PSU type picker and the cart.
 - **Plugin page images** (system requirements, John Mayer X overview) now ship in the theme as `assets/pl-*.webp`. Before, they pointed at an old live theme's files, which no longer load.
 - **To do before launch:** the John Mayer X background video still links to the live theme's files. Upload `jmx-bg-video.mp4` to **Content → Files**, then paste the link into Customize → John Mayer X page → video section → Video URL.
 
+## 18. Design pass and fixes (Dec 2026)
+- **One stylesheet for the polish:** the design fixes from this round are in `assets/nd-polish.css`, loaded last. The preview repo keeps the source in `tools/nd-polish.css`.
+- **Accessory page:** now a product grid (section "ND · Product grid") that shows each product's photo, title and price from Shopify. Add or remove products in Customize → Accessory page → Product grid → Products.
+- **Image sizes:** every linked image now reserves its real size before it loads, so pages no longer jump while scrolling. The sizes are listed in `snippets/nd-img-size.liquid`. A new image added by URL that is not in that list reserves 1600×1000. If such an image makes its section jump, add its width and height to the list.
+- **Shopping guide anchors:** the お買い物ガイド page sections have anchors `#order`, `#payment` and `#shipping`. The support page links to each one.
+- **Phones:** product grids (collections, Accessory page) show two products per row; the manual header buttons are full width.
+- **Feature lists** (Nano 主な特徴) run in two columns on desktop.
+- **Product galleries** on every hardware page use the retail photo sets, with the front photo first. Heroes show the product facing front.
+- **Homepage story:** the 3D unit holds still on each screen and turns between screens. On phones, screens 00 and 03 are framed so the unit is fully visible above the text. Materials, lighting and models are unchanged.
+- **The floating 購入する pill** on the homepage appears only while the 3D story is on screen.
+- **Forms:** 必須 / 任意 are plain text next to the label (no pill badges).
+- **The floating メルマガに登録する button** hides on product pages while the bottom buy bar is showing.
+- **Preview only:** the card logos, sort menu and cart on the preview are placeholders. Shopify draws the real ones on the live store.

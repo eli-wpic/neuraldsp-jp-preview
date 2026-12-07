@@ -1,0 +1,78 @@
+/* nd-polish.css: design-polish pass (round 57+). Copied into the theme by tools/apply_theme_extras.py; edit it here. Loaded last. */
+
+/* preview-only season picker: sits in the colour bar row instead of floating over the page's bottom-left corner */
+.nd-season-pick { position: absolute; top: 3px; right: 12px; bottom: auto; left: auto; padding: 2px 8px; border-radius: 8px; z-index: 61; }
+.nd-season-pick select { padding: 2px 6px; }
+
+/* required / optional marks and "MAJOR UPDATE": plain text, not pill badges */
+.badge, .badge--req, .nd-update__badge {
+  background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
+  color: var(--text-3) !important; font-weight: 400; letter-spacing: 0; margin-left: 6px; vertical-align: baseline;
+}
+.badge--req { color: var(--text-2) !important; }
+.nd-update__badge { display: block; margin: 0 0 14px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .16em; color: var(--text-2) !important; }
+
+/* homepage screen 04: four awards as two columns, so the captions read as lines instead of 5-word stacks */
+.chapter__awards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; max-width: 540px; }
+.chapter__awards li { gap: 8px; }
+.chapter__awards img { height: 34px; }
+.chapter__awards li.is-strip { grid-template-columns: 1fr; }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .chapter__awards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .chapter__awards li { grid-template-columns: 1fr; }
+  .chapter__awards img { height: 28px; }
+  /* opening screen: price on its own line, both buttons side by side underneath */
+  .chapter__buy .price { flex-basis: 100%; margin: 0; }
+}
+
+/* plugin list: the compatibility note appears once under the intro */
+.compat-note--once { margin-top: 14px; font-size: var(--fs-s); color: var(--text-3); line-height: 1.7; }
+
+/* product "inputs and outputs": three wide columns instead of four narrow ones */
+@media (min-width: 1101px) { .nd-numbered--stacked .nd-numbered__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 56px; row-gap: 12px; } }
+
+/* product cards: hardware photos keep their real relative size (QC 1 : mini .79 : Nano .5) within the card — the small-thumbnail
+   width (64px) was applying, so QC/mini/Nano showed as stamps; every photo sits on the same quiet tile */
+.nd-card__media { position: relative; display: grid; place-items: center; padding: 9%; border-radius: 14px; background: rgba(var(--ink-rgb), .035); overflow: hidden; }
+.nd-card__media img { width: 100%; height: 100%; object-fit: contain; }
+.nd-card__media img.nd-scaled { --tw: 100%; height: 100%; margin-inline: 0; width: calc(100% * var(--s, 1)) !important; object-position: center center !important; }
+.nd-card { gap: 6px; padding-bottom: 18px; }
+.nd-card__title { margin-top: 10px; }
+.nd-card:hover .nd-card__media { background: rgba(var(--ink-rgb), .06); }
+.nd-pgrid { padding-top: 0; }
+.nd-pgrid__h { margin-bottom: 24px; }
+
+/* floating newsletter button: hidden on product pages while the sticky buy bar is up (it covered text on phones) */
+body:has(.sticky-buy.is-in) .nd-nl-fab { opacity: 0; pointer-events: none; }
+.nd-nl-fab { transition: opacity .25s; }
+.nd-faq-section[id] { scroll-margin-top: 80px; }
+
+/* support hub: groups flow as balanced columns (no half-empty last row, no tall empty boxes) */
+@media (min-width: 761px) {
+  .sup-hub { display: block; columns: 3 280px; column-gap: 16px; }
+  .sup-hub .sup-group { break-inside: avoid; margin: 0 0 16px; display: block; }
+}
+
+/* plugin page: its header already says plugins are sold only with the hardware — the list note would repeat it */
+[class*="template-page-quad-cortex-and-plugin"] .compat-note--once, [class*="template-page-quad-cortex-mini-plugin"] .compat-note--once { display: none; }
+
+/* feature images: a lazy image with width:auto has no size until it loads, so the page grew ~500px while scrolling (QC page,
+   Cortex Cloud). Full width + contain keeps the reserved space from the width/height attributes. */
+.nd-feature__media img { width: 100%; }
+/* support article figures: same cause (width:auto on a lazy image = no size until loaded). Each image carries its ratio (--r,
+   added by round 57j), so its width is known before it loads: full width, but never taller than the height cap. */
+.sup-fig img[style*="--r"] { width: min(100%, calc(min(600px, 75vh) * var(--r))); height: auto; }
+
+/* feature lists (Nano 主な特徴): long Japanese bullets read better in two wide columns than four narrow ones */
+@media (min-width: 761px) { .nd-columns__grid:has(.nd-prose ul) { --cols: 2 !important; column-gap: clamp(32px, 5vw, 72px); } }
+.nd-columns__item .nd-prose ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+
+/* manual header: two equal buttons on phones instead of two odd widths stacked */
+@media (max-width: 560px) { .man-hero__actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; } }
+
+/* product grids on phones: two across (one tall tile per row made three small accessories fill three screens) */
+@media (max-width: 560px) {
+  .nd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .nd-grid .nd-card__media { padding: 7%; border-radius: 10px; }
+  .nd-grid .product-card__title, .nd-grid .nd-card__title { font-size: var(--fs-s); line-height: 1.4; }
+}

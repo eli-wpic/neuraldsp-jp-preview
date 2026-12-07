@@ -8,49 +8,19 @@
       "type": "main-page",
       "settings": {}
     },
-    "multicolumn_lez77y": {
-      "type": "nd-columns",
+    "accessory_grid": {
+      "type": "nd-product-grid",
       "settings": {
-        "columns": 3
-      },
-      "blocks": {
-        "column_0": {
-          "type": "column",
-          "settings": {
-            "image_url": "https://neuraldsp.jp/cdn/shop/files/Comp0.jpg?v=1748845530",
-            "title": "Gig Case",
-            "link_label": "詳しく見る",
-            "link_url": "/products/gig-case"
-          }
-        },
-        "column_1": {
-          "type": "column",
-          "settings": {
-            "image_url": "https://neuraldsp.jp/cdn/shop/files/TOP.jpg?v=1751002730",
-            "title": "Quad Cortex 用電源アダプター（PSU）",
-            "link_label": "詳しく見る",
-            "link_url": "/products/quad-cortex-psu"
-          }
-        },
-        "column_2": {
-          "type": "column",
-          "settings": {
-            "image_url": "https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Quad-Cortex-mini-PSU-4.jpg?v=1796277116",
-            "title": "Quad Cortex mini 用電源アダプター（PSU）",
-            "link_label": "詳しく見る",
-            "link_url": "/products/quad-cortex-mini-psu"
-          }
-        }
-      },
-      "block_order": [
-        "column_0",
-        "column_1",
-        "column_2"
-      ]
+        "products": [
+          "gig-case",
+          "quad-cortex-psu",
+          "quad-cortex-mini-psu"
+        ]
+      }
     }
   },
   "order": [
     "main",
-    "multicolumn_lez77y"
+    "accessory_grid"
   ]
 }

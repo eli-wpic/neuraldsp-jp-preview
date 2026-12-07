@@ -14,7 +14,8 @@
       "settings": {
         "eyebrow": "",
         "heading": "ご注文について",
-        "compact": true
+        "compact": true,
+        "anchor": "order"
       },
       "blocks": {
         "qa_0": {
@@ -58,7 +59,8 @@
       "settings": {
         "eyebrow": "",
         "heading": "お支払い方法について",
-        "compact": true
+        "compact": true,
+        "anchor": "payment"
       },
       "blocks": {
         "qa_0": {
@@ -102,7 +104,8 @@
       "settings": {
         "eyebrow": "",
         "heading": "配送・送料について",
-        "compact": true
+        "compact": true,
+        "anchor": "shipping"
       },
       "blocks": {
         "qa_0": {

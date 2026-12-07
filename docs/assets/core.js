@@ -201,7 +201,8 @@ function initKeepPlace() {
 /* FAQs: the first few questions show; the button reveals the rest (and scrolls back when closing) */
 function initFaqMore() {
   document.querySelectorAll('[data-faq-toggle]').forEach((btn) => {
-    const list = btn.previousElementSibling;
+    const list = btn.closest('section, .nd-faq, [data-faq-wrap]')?.querySelector('[data-faq]') || btn.previousElementSibling;
+    if (!list) return;
     const more = btn.textContent;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';

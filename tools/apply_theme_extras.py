@@ -1964,8 +1964,8 @@ _old = 'Gig Case|/products/gig-case\\n電源アダプター（PSU）|/products/q
 _new = 'Gig Case|/products/gig-case\\nQuad Cortex 用電源アダプター（PSU）|/products/quad-cortex-psu\\nQuad Cortex mini 用電源アダプター（PSU）|/products/quad-cortex-mini-psu"'
 if _old in t: p.write_text(t.replace(_old, _new))
 p = THEME / 'templates/page.accessory.json'; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
-j = json.loads(t[len(head):]); sec = j['sections']['multicolumn_lez77y']
-if 'column_2' not in sec['blocks']:
+j = json.loads(t[len(head):]); sec = j['sections'].get('multicolumn_lez77y')  # gone since round 57e (product grid)
+if sec and 'column_2' not in sec['blocks']:
     sec['blocks']['column_1']['settings']['title'] = 'Quad Cortex 用電源アダプター（PSU）'
     sec['blocks']['column_2'] = {'type': 'column', 'settings': {
         'image_url': 'https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Quad-Cortex-mini-PSU-4.jpg?v=1796277116',
@@ -2062,3 +2062,207 @@ print('round 53 ok')
 p = THEME / 'assets/nd-product.css'; t = p.read_text()
 if 'round 53b' not in t: p.write_text(t + '\n/* round 53b */\n.buy .chapter__eyebrow { text-wrap: balance; }\n')
 print('round 53b ok')
+# round 54: the user confirmed (2026-12-08) that the Quad Cortex mini ships with a PSU; the PSU sold here is a spare/extra
+p = THEME / 'templates/product.quad-cortex-mini.json'; t = p.read_text()
+t = t.replace('"acc_note": "Quad Cortex mini 用の純正電源アダプターです。"', '"acc_note": "本体には電源アダプターが1つ付属します。予備や追加用としてもご購入いただけます。"')
+p.write_text(t)
+p = THEME / 'templates/product.mini-psu.json'; t = p.read_text()
+_s = 'Quad Cortex mini 用の純正電源アダプターです。ロック式DC端子を採用し、AC 100-240V の入力電圧に対応しています。'
+if _s in t: p.write_text(t.replace(_s, _s + '本体にも1つ付属しています。予備や追加用にどうぞ。'))
+print('round 54 ok')
+# round 55 (user, 2026-12-08):
+#  a) homepage 00–04 buttons could not be clicked — the chapter-copy layer ignores the pointer (pointer-events: none) and the
+#     stepper inherited it, so clicks fell through to the 3D canvas
+#  b) chapter text flashed past: it was fully visible at one exact scroll point and gone within a third of a screen. Each chapter
+#     now stays fully visible for ~2/3 of its stretch, and the story is longer (480svh → 640svh ≈ 1.1 screens per chapter)
+#  c) every hardware product uses the Gig Case photo gallery (large photo, arrows, thumbnails) with the full retail photo set
+#     from Neural (Quad Cortex 1–5, mini 1–4, Nano 1–5; assets/*-photo-N.webp), front photo first
+p = THEME / 'assets/nd-qc3d.css'; t = p.read_text()
+t = t.replace('.qc3d { position: relative; height: 480svh;', '.qc3d { position: relative; height: 640svh;').replace('  .qc3d { height: 440svh; }', '  .qc3d { height: 600svh; }')
+if 'round 55a' not in t: t += '\n/* round 55a: the stepper takes clicks (its parent layer passes the pointer through to the 3D) */\n.qc3d__nav, .qc3d__nav button { pointer-events: auto; }\n'
+p.write_text(t)
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+t = t.replace("c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(p - i) * 2.4));\n      c.style.transform = `translateY(${(i - p) * 36}px)`;",
+              "c.style.opacity = Math.max(0, Math.min(1, (0.5 - Math.abs(p - i)) / 0.18)); // fully visible for |p−i| < 0.32, gone at 0.5\n      c.style.transform = `translateY(${(i - p) * 24}px)`;")
+p.write_text(t)
+_GAL = {'product.quad-cortex.json': 'qc-photo-1.webp,qc-photo-2.webp,qc-photo-3.webp,qc-photo-4.webp,qc-photo-5.webp',
+        'product.quad-cortex-mini.json': 'mini-photo-2.webp,mini-photo-1.webp,mini-photo-3.webp,mini-photo-4.webp',
+        'product.nano-cortex.json': 'nano-photo-1.webp,nano-photo-2.webp,nano-photo-3.webp,nano-photo-4.webp,nano-photo-5.webp'}
+for name, photos in _GAL.items():
+    for ph in photos.split(','): assert (THEME / 'assets' / ph).exists(), ph
+    p = THEME / 'templates' / name; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+    j = json.loads(t[len(head):]); st = j['sections']['main']['settings']
+    if st.get('media_mode') == '3d' or st.get('photo_assets') != photos:
+        st['media_mode'] = 'gallery'; st['photo_assets'] = photos
+        p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+print('round 55 ok')
+# round 55d: gallery thumbnails stay in one row (6 photos wrapped onto two rows on phones); extra ones swipe sideways
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+t = re.sub(r'\n/\* round 55d \*/[\s\S]*$', '', t)
+if True: p.write_text(t + '\n/* round 55d */\n.gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 3px; margin: -3px; }\n.gallery__thumbs::-webkit-scrollbar { display: none; }\n.gallery__thumbs button { flex: 0 0 calc((100% - 32px) / 5); scroll-snap-align: start; }\n@media (max-width: 760px) { .gallery__thumbs button { flex-basis: calc((100% - 24px) / 4.4); } }\n')
+print('round 55d ok')
+# round 56a: すべての質問を見る did nothing — since round 41 put it in .nd-faq__actions, "previous element" was no longer the list
+p = THEME / 'assets/core.js'; t = p.read_text()
+t = t.replace("    const list = btn.previousElementSibling;\n    const more = btn.textContent;", "    const list = btn.closest('section, .nd-faq, [data-faq-wrap]')?.querySelector('[data-faq]') || btn.previousElementSibling;\n    if (!list) return;\n    const more = btn.textContent;")
+p.write_text(t)
+print('round 56a ok')
+# round 56b (user): product heroes show the product facing front, not at an angle — front retail photo, trimmed; widths keep the
+#                   real size order (Gig Case ≥ Quad Cortex > mini > Nano)
+_FRONT = {'product.quad-cortex.json': ('qc-photo-1.webp', 600), 'product.quad-cortex-mini.json': ('mini-photo-2.webp', 460),
+          'product.nano-cortex.json': ('nano-photo-1.webp', 340), 'product.gig-case.json': ('gigcase-hq-front.webp', 600)}
+for name, (src, width) in _FRONT.items():
+    dst = src.replace('.webp', '-hero.webp')
+    if not (THEME / 'assets' / dst).exists(): _trim(THEME / 'assets' / src, THEME / 'assets' / dst)
+    p = THEME / 'templates' / name; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+    j = json.loads(t[len(head):]); ch = False
+    for sec in j['sections'].values():
+        if sec['type'] == 'nd-hero' and (sec['settings'].get('asset_image') != dst or sec['settings'].get('asset_width') != width):
+            sec['settings']['asset_image'] = dst; sec['settings']['asset_width'] = width; ch = True
+    if ch: p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+print('round 56b ok')
+# round 56c (user): manuals go back to the original white page — the manual section is a white band in every site colour, and
+#                   line drawings show the original (light) image. The dark copies (man-*-d.webp) stay unused for now.
+p = THEME / 'sections/nd-manual.liquid'; t = p.read_text()
+t = t.replace('<section class="man" data-manual>', '<section class="man nd-band--light" data-manual>')
+p.write_text(t)
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+if 'round 56c' not in t:
+    t += ('\n/* round 56c: manuals on white */\n.man.nd-band--light { padding-bottom: 1px; }\n'
+          'html .nd-band--light .man-fig--line .man-img--light { display: block; }\nhtml .nd-band--light .man-fig--line .man-img--dark { display: none; }\n'
+          '.man.nd-band--light .man-toc__box { background: #fff; }\n')
+    p.write_text(t)
+print('round 56c ok')
+# round 56d (user): plugin cards' セットを見る → 詳しく見る, opening the plugin page at its explanation (#details), not the buy box.
+#                   The plugin-set page's own 詳しく見る pointed at #BundleDetails-…, which did not exist — both now use #details,
+#                   an anchor at the end of the product section (= where the plugin explanation starts).
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+t = t.replace('href="#BundleDetails-{{ section.id }}" data-bundle-more', 'href="#details" data-bundle-more')
+if 'id="details"' not in t:
+    t = t.replace('<script type="module" src="{{ \'nd-product.js\' | asset_url }}"></script>', '{%- if s.hardware_choices.count > 1 and s.hardware_choices.first.handle contains \'plugin-bundle\' -%}<div id="details" class="pdp-details-anchor"></div>{%- endif -%}\n<script type="module" src="{{ \'nd-product.js\' | asset_url }}"></script>', 1)
+p.write_text(t)
+p = THEME / 'sections/nd-plugin-discovery.liquid'; t = p.read_text()
+t = t.replace('<a class="btn btn--primary" href="{{ bp.url }}">{{ s.details_label }}</a>', '<a class="btn btn--primary" href="{{ bp.url }}#details">{{ s.details_label }}</a>')
+t = t.replace('"default": "セットを見る", "info": "Plugins are sold with a Quad Cortex or Quad Cortex mini, so this opens the plugin page where the hardware is chosen."',
+              '"default": "詳しく見る", "info": "Opens the plugin page at its explanation (#details)."')
+p.write_text(t)
+for f in (THEME / 'templates').glob('*.json'):
+    t = f.read_text()
+    if '"details_label": "セットを見る"' in t: f.write_text(t.replace('"details_label": "セットを見る"', '"details_label": "詳しく見る"'))
+p = THEME / 'assets/nd-product.css'; t = p.read_text()
+if 'round 56d' not in t: p.write_text(t + '\n/* round 56d */\n.pdp-details-anchor { scroll-margin-top: 72px; height: 0; }\n')
+print('round 56d ok')
+# round 57 (user: "still looks AI-generated, find the problems yourself"): design-polish pass. Everything visual lives in one
+#   file, assets/nd-polish.css, rewritten whole on every run and loaded last, so it can be read (and removed) in one place.
+p = THEME / 'layout/theme.liquid'; t = p.read_text()
+if 'nd-polish.css' not in t:
+    t = t.replace("  <script type=\"importmap\">", "  {{ 'nd-polish.css' | asset_url | stylesheet_tag }}\n  <script type=\"importmap\">", 1)
+    p.write_text(t)
+# 57a homepage story: the model holds still at each chapter and turns only between them (middle half of each step), so a
+#     chapter's text is never read over a moving model — before, 04's price and awards sat on top of the turning unit.
+#     The text keeps its own timing (fully visible within 0.32 of its chapter), which the user asked for (round 55b).
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+if 'const hold = (x)' not in t:
+    t = t.replace("    const p = held ? n : raw; view?.setProgress(p);",
+                  "    const p = held ? n : raw; view?.setProgress(hold(p));", 1)
+    t = t.replace("  const update = () => {\n    const raw = progress()",
+                  "  const hold = (x) => { const i = Math.floor(x), f = x - i; return i + Math.max(0, Math.min(1, (f - 0.25) / 0.5)); };\n  const update = () => {\n    const raw = progress()", 1)
+# 57b the floating buy pill belongs to the 3D story only — further down it covered headings (top-right on phones)
+t = t.replace("const buyToggle = () => document.body.classList.toggle('show-buy', scrollY > innerHeight * 0.45 && cur.dataset.kind !== 'campaign');",
+              "const buyToggle = () => document.body.classList.toggle('show-buy', scrollY > innerHeight * 0.45 && sec.getBoundingClientRect().bottom > innerHeight * 0.75 && cur.dataset.kind !== 'campaign');")
+# 57c screen 03 (inputs/outputs list): camera a little further back and the unit further right, clear of the list
+for old, new in [("{ pos: [3.1, 1.8, -5.2], tgt: [0, 0.22, -0.6], ox: -0.21 }", "{ pos: [3.6, 2.1, -6.0], tgt: [0, 0.22, -0.6], ox: -0.27 }"),
+                 ("{ pos: [2.9, 1.8, -5.2], tgt: [0, 0.3, -0.3], ox: -0.22 }", "{ pos: [3.35, 2.1, -6.0], tgt: [0, 0.3, -0.3], ox: -0.27 }"),
+                 ("{ pos: [3.0, 2.2, -5.8], tgt: [0, 0.5, -0.3], ox: -0.22 }", "{ pos: [3.45, 2.5, -6.6], tgt: [0, 0.5, -0.3], ox: -0.27 }")]:
+    t = t.replace(old, new)
+p.write_text(t)
+# 57d plugin list: the same two-line compatibility note was printed under all 12 plugins — now once, under the intro
+p = THEME / 'sections/nd-plugin-discovery.liquid'; t = p.read_text()
+_note = "<p class=\"compat-note\">Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: '対応' }}{%- if s.bundle_only_label != blank -%}・{{ s.bundle_only_label }}{%- endif -%}<br>Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>"
+if '            ' + _note + '\n' in t:
+    t = t.replace('            ' + _note + '\n', '')
+    t = t.replace("      {%- if s.body != blank -%}<div class=\"nd-prose\">{{ s.body }}</div>{%- endif -%}\n    </header>",
+                  "      {%- if s.body != blank -%}<div class=\"nd-prose\">{{ s.body }}</div>{%- endif -%}\n      " + _note.replace('class="compat-note"', 'class="compat-note compat-note--once"') + "\n    </header>", 1)
+    p.write_text(t)
+print('round 57 ok')
+# round 57 css: tools/nd-polish.css → assets/nd-polish.css (whole file)
+_pol = (Path(__file__).parent / 'nd-polish.css').read_text()
+p = THEME / 'assets/nd-polish.css'
+if not p.exists() or p.read_text() != _pol: p.write_text(_pol)
+print('round 57 css ok')
+# round 57e Accessory page: three link tiles on white photos, no prices → the same product cards as the collection pages
+p = THEME / 'sections/nd-product-grid.liquid'; _pg = (Path(__file__).parent / 'nd-product-grid.liquid').read_text()
+if not p.exists() or p.read_text() != _pg: p.write_text(_pg)
+p = THEME / 'templates/page.accessory.json'; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+j = json.loads(t[len(head):])
+if 'multicolumn_lez77y' in j['sections']:
+    j['sections'] = {'main': j['sections']['main'], 'accessory_grid': {'type': 'nd-product-grid', 'settings': {'products': ['gig-case', 'quad-cortex-psu', 'quad-cortex-mini-psu']}}}
+    j['order'] = ['main', 'accessory_grid']
+    p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+# 57f contact form: 必須 sits on the label line (the label is a grid, so the mark had dropped onto its own row)
+p = THEME / 'sections/contact-form.liquid'; t = p.read_text()
+t = t.replace("<label>{{ 'contact.name' | t }}<input", "<label><span>{{ 'contact.name' | t }}</span><input")
+t = t.replace("<label>{{ 'contact.email' | t }} <span class=\"badge badge--req\">{{ 'general.required' | t }}</span><input", "<label><span>{{ 'contact.email' | t }}<span class=\"badge badge--req\">{{ 'general.required' | t }}</span></span><input")
+t = t.replace("<label>{{ 'contact.phone' | t }}<input", "<label><span>{{ 'contact.phone' | t }}</span><input")
+t = t.replace("<label>{{ 'contact.message' | t }} <span class=\"badge badge--req\">{{ 'general.required' | t }}</span><textarea", "<label><span>{{ 'contact.message' | t }}<span class=\"badge badge--req\">{{ 'general.required' | t }}</span></span><textarea")
+p.write_text(t)
+print('round 57e-f ok')
+# 57g support list: the three お買い物ガイド links all opened the top of the same page — each now lands on its own topic
+p = THEME / 'templates/page.shopping-guide.json'; t = p.read_text(); m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+j = json.loads(t[len(head):]); ch = False
+for key, anchor in (('collapsible_content_upwnpm', 'order'), ('collapsible_content_6h96qt', 'payment'), ('collapsible_content_nzb8tf', 'shipping')):
+    sec = j['sections'].get(key)
+    if sec and sec['settings'].get('anchor') != anchor: sec['settings']['anchor'] = anchor; ch = True
+if ch: p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+p = THEME / 'snippets/nd-support-index.liquid'; t = p.read_text()
+for label, anchor in (('配送・送料について', 'shipping'), ('ご注文について', 'order'), ('お支払い方法について', 'payment')):
+    t = t.replace(f'<a href="/pages/shopping-guide" data-sup-key="/pages/shopping-guide">{label}</a>', f'<a href="/pages/shopping-guide#{anchor}" data-sup-key="/pages/shopping-guide">{label}</a>')
+p.write_text(t)
+print('round 57g ok')
+# 57h layout shift: nd-media gave every linked image 1600×1000, so sections grew or shrank by up to 500px as images loaded
+#     (9 pages). snippets/nd-img-size.liquid holds the measured sizes; nd-media uses them when no size is passed.
+p = THEME / 'snippets/nd-img-size.liquid'; _is = (Path(__file__).parent / 'nd-img-size.liquid').read_text()
+if not p.exists() or p.read_text() != _is: p.write_text(_is)
+p = THEME / 'snippets/nd-media.liquid'; t = p.read_text()
+if "render 'nd-img-size'" not in t:
+    t = t.replace("  {%- assign _u = url | split: '?' | first -%}\n",
+                  "  {%- assign _u = url | split: '?' | first -%}\n"
+                  "  {%- assign _k = _u -%}{%- if _u contains '/assets/' -%}{%- assign _k = _u | split: '/' | last -%}{%- endif -%}\n"
+                  "  {%- if h == blank -%}{%- capture _dims -%}{%- render 'nd-img-size', u: _k -%}{%- endcapture -%}{%- assign _dims = _dims | strip -%}"
+                  "{%- if _dims != blank -%}{%- assign _d = _dims | split: ' ' -%}{%- assign _w = _d[0] -%}{%- assign _h = _d[1] -%}{%- endif -%}{%- endif -%}\n", 1)
+    p.write_text(t)
+print('round 57h ok')
+# 57i numbered diagrams (rear panel / top view with pins) had no size at all → the measured size from nd-img-size
+p = THEME / 'sections/nd-numbered.liquid'; t = p.read_text()
+_old = '<img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">'
+if _old in t:
+    t = t.replace(_old, "{%- capture _dims -%}{%- render 'nd-img-size', u: section.settings.image_asset -%}{%- endcapture -%}{%- assign _d = _dims | strip | split: ' ' -%}"
+                        '<img src="{{ section.settings.image_asset | asset_url }}" alt="{{ section.settings.heading | escape }}"{% if _d.size == 2 %} width="{{ _d[0] }}" height="{{ _d[1] }}"{% endif %} loading="lazy">')
+    p.write_text(t)
+print('round 57i ok')
+# 57j support article images: their ratio as --r, so CSS can give the width before the image loads (no jump while reading)
+def _ratio(m):
+    w, h = int(m.group(2)), int(m.group(3))
+    return f'{m.group(1)} width="{w}" height="{h}" style="--r: {w / h:.4f}"'
+for f in (THEME / 'snippets').glob('nd-support-*.liquid'):
+    t = f.read_text()
+    n = re.sub(r'(<figure class="sup-fig"><img src="\{\{ \'[^\']+\' \| asset_url \}\}") width="(\d+)" height="(\d+)"(?! style)', _ratio, t)
+    if n != t: f.write_text(n)
+print('round 57j ok')
+# 57k phone framing (portrait only; desktop untouched): screen 00 showed a small unit above a big empty gap and screen 03 cut the
+#     unit off at the top. Views can now carry pz (portrait size factor, <1 = bigger) and poy (portrait vertical offset, default .2).
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+if 'const pz =' not in t:
+    t = t.replace("    if (portrait) s.radius *= Math.max(1.2, 0.9 / aspect);",
+                  "    const pz = (a.pz ?? 1) + ((b.pz ?? 1) - (a.pz ?? 1)) * f;\n    if (portrait) s.radius *= Math.max(1.2, 0.9 / aspect) * (this.mode === 'scroll' ? pz : 1);", 1)
+    t = t.replace("    const oy = portrait && this.mode === 'scroll' ? 0.2 : 0;",
+                  "    const oy = portrait && this.mode === 'scroll' ? (a.poy ?? 0.2) + ((b.poy ?? 0.2) - (a.poy ?? 0.2)) * f : 0;", 1)
+    for old, new in [
+        ("{ pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15 }", "{ pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15, pz: 0.84, poy: 0.17 }"),
+        ("{ pos: [3.6, 2.1, -6.0], tgt: [0, 0.22, -0.6], ox: -0.27 }", "{ pos: [3.6, 2.1, -6.0], tgt: [0, 0.22, -0.6], ox: -0.27, pz: 1.3, poy: 0.25 }"),
+        ("{ pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15 }", "{ pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15, pz: 0.86, poy: 0.17 }"),
+        ("{ pos: [3.35, 2.1, -6.0], tgt: [0, 0.3, -0.3], ox: -0.27 }", "{ pos: [3.35, 2.1, -6.0], tgt: [0, 0.3, -0.3], ox: -0.27, pz: 1.4, poy: 0.31 }"),
+        ("{ pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15 }", "{ pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15, pz: 0.72, poy: 0.17 }"),
+        ("{ pos: [3.45, 2.5, -6.6], tgt: [0, 0.5, -0.3], ox: -0.27 }", "{ pos: [3.45, 2.5, -6.6], tgt: [0, 0.5, -0.3], ox: -0.27, pz: 1.05, poy: 0.15 }")]:
+        t = t.replace(old, new)
+    p.write_text(t)
+print('round 57k ok')

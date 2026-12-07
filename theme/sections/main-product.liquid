@@ -161,7 +161,7 @@
       {%- if s.hardware_choices.count > 1 and s.hardware_choices.first.handle contains 'plugin-bundle' -%}{%- assign info_only = true -%}{%- endif -%}
       {%- if info_only -%}
         {%- assign plug_code = s.hardware_choices.first.handle | split: '-' | last -%}
-        <a class="btn btn--outline btn--nochev bundle-more" href="#BundleDetails-{{ section.id }}" data-bundle-more>{{ s.details_label | default: '詳しく見る' }}</a>
+        <a class="btn btn--outline btn--nochev bundle-more" href="#details" data-bundle-more>{{ s.details_label | default: '詳しく見る' }}</a>
         <hr>
         <div class="bundle-info">
           <h2 class="buy__h">{{ s.bundle_info_heading | default: 'セット販売について' }}</h2>
@@ -356,6 +356,7 @@
   </script>
 </div>
 
+{%- if s.hardware_choices.count > 1 and s.hardware_choices.first.handle contains 'plugin-bundle' -%}<div id="details" class="pdp-details-anchor"></div>{%- endif -%}
 <script type="module" src="{{ 'nd-product.js' | asset_url }}"></script>
 {%- if section.settings.media_mode == '3d' -%}<script src="{{ 'nd-shots.js' | asset_url }}" defer></script>{%- endif -%}
 

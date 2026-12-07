@@ -40,17 +40,17 @@
         "accessories": [
           "quad-cortex-mini-psu"
         ],
-        "media_mode": "3d",
+        "media_mode": "gallery",
         "model": "mini",
         "view_labels": "全体,The Grid,フットスイッチ,入力と出力,正面",
         "view_titles": "妥協ゼロ。ただ、コンパクト。|リグ全体をひと目で把握。|タッチスクリーン &ロータリーフットスイッチ|シンプルな接続。自由なセットアップ。|小さなボディ。大きなサウンド。",
         "view_captions": "Quad Cortex mini は、Neural DSP が誇るフラッグシップ Quad Cortex の体験を、コンパクトで使いやすいフォーマットに凝縮した次世代フロア型アンプモデラー＆マルチエフェクターです。|The Grid は、Quad Cortex mini の中核となるビジュアル・ワークスペースです。複雑なセットアップでも読みやすく。シンプルなアイデアはそのままシンプルに。|7インチのマルチタッチ・ディスプレイと、4つのステンレス製ロータリーフットスイッチを組み合わせることで、指先でも足元でも、反応の良い直感的な操作が可能です。|INPUT 2 / CAPTURE INPUT 専用のレベルコントロールとファンタム電源を備えた、コンボXLR／1/4インチ TRS入力。 DUAL EFFECTS LOOPS SEND 1/2および RETURN 1/2は、それぞれ |",
         "film_url": "",
         "film_label": "▶ フル動画を見る",
-        "photo_assets": "mini-photo-2.webp",
+        "photo_assets": "mini-photo-2.webp,mini-photo-1.webp,mini-photo-3.webp,mini-photo-4.webp",
         "bundle_help_url": "/pages/quad-cortex-mini-plugin#plugins",
         "film_mp4": "",
-        "acc_note": "Quad Cortex mini 用の純正電源アダプターです。"
+        "acc_note": "本体には電源アダプターが1つ付属します。予備や追加用としてもご購入いただけます。"
       },
       "blocks": {},
       "block_order": []
@@ -1246,12 +1246,13 @@
       "settings": {
         "title": "Quad Cortex mini",
         "subtitle": "妥協ゼロ。ただ、コンパクト。\nQuad Cortex の体験を、コンパクトで使いやすいフォーマットに凝縮した次世代フロア型アンプモデラー＆マルチエフェクターです。",
-        "asset_image": "mini-three-quarter-hero.webp",
+        "asset_image": "mini-photo-2-hero.webp",
         "show_buy": true,
         "buy_label": "購入する",
         "overlay": 0,
         "button_label": "詳しく見る",
-        "button_url": "#buy"
+        "button_url": "#buy",
+        "asset_width": 460
       }
     }
   },

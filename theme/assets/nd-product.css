@@ -480,3 +480,12 @@ html[data-scheme="light"] .pdp-shot img { filter: drop-shadow(0 26px 26px rgba(0
 
 /* round 53b */
 .buy .chapter__eyebrow { text-wrap: balance; }
+
+/* round 55d */
+.gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 3px; margin: -3px; }
+.gallery__thumbs::-webkit-scrollbar { display: none; }
+.gallery__thumbs button { flex: 0 0 calc((100% - 32px) / 5); scroll-snap-align: start; }
+@media (max-width: 760px) { .gallery__thumbs button { flex-basis: calc((100% - 24px) / 4.4); } }
+
+/* round 56d */
+.pdp-details-anchor { scroll-margin-top: 72px; height: 0; }

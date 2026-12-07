@@ -1,6 +1,6 @@
 # Audit changelog: Neural DSP JP theme (Dec 2026)
 
-Covers everything since commit 38e8499. Every theme edit is a numbered round in `tools/apply_theme_extras.py` (rounds 42f–53), so it survives a re-run from the original theme.
+Covers everything since commit 38e8499. Every theme edit is a numbered round in `tools/apply_theme_extras.py` (rounds 42f–57), so it survives a re-run from the original theme.
 
 ## Bugs fixed
 - **The PSU pages had no cart.** Any product with two hardware choices was treated as a plugin set: no cart, and buttons to 「Quad Cortex のページで購入」 linking to `/products/quad-cortex?plugin=psu`. This went unnoticed while the mini PSU did not exist. Once Neural published it, both PSU pages broke, and the live store would have broken the same way. The plugin-set layout now applies only to plugin bundles. The PSU pages show the type picker and the cart again.
@@ -12,15 +12,39 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
   Both are fixed. The script now gives the same files on a second run, checked by hashing the theme before and after.
 - **Manual pages crashed** ("Cannot set properties of null"). The jump buttons' script sat between the manual and its own script. The manual script now finds its section directly.
 - **Long hero titles overlapped.** 「Quad Cortex 用電源アダプター（PSU）」 wrapped to two lines, and the Japanese line ran into the English one. Titles over 16 characters are now set smaller with normal line spacing.
+- **すべての質問を見る did nothing.** Since the button was moved into a button row, its script looked for the question list in the wrong place. Fixed and checked with real mouse clicks on the Quad Cortex, mini and Nano pages at phone and desktop widths.
+- **The homepage 00–04 buttons could not be clicked.** The text layer above the 3D story blocked clicks. Fixed and checked with real clicks.
+- **Pages jumped while scrolling.** Images linked from the CDN all reserved a 1600×1000 space, so sections grew or shrank by up to 500px as each image loaded. This affected 9 pages, including all hardware pages, the Gig Case and Cortex Cloud pages, and the support articles. Every image now reserves its real size (`snippets/nd-img-size.liquid`, measured from the images). A scroll test now finds no section changing height on any page.
+- **Product photos were stamp-sized on the collection pages.** A rule meant for small menu thumbnails (64px) also applied to product cards. Cards now show the Quad Cortex, mini and Nano at real relative size (1 : 0.79 : 0.5).
+- **Plugin cards' セットを見る linked to a section that did not exist.** It is now 詳しく見る and opens the plugin explanation (`#details`).
+- **The お買い物ガイド links on the support page** all opened the top of the same page. Each now opens its own topic (ご注文, お支払い方法, 配送・送料).
 - **The homepage flashed a still image** before the 3D loaded, and the Quad Cortex sat off-centre. The still image now only appears if the 3D has not loaded after 4 seconds, and the model is centred.
 
 ## Wording that went beyond the live store (corrected)
 - **PSU type picker:** it said 「どちらの電源アダプターも Quad Cortex・Quad Cortex mini・Nano Cortex でご使用いただけます」. The live store says that only for the Quad Cortex PSU (12V/3A). The mini PSU is 12V/1.25A. The picker now repeats the live wording.
 - **Mini PSU subtitle:** it was copied from the Quad Cortex PSU page and claimed to power a Quad Cortex and Nano Cortex. It now uses the live mini PSU description.
 - **Nano add-on note:** it said 「電源アダプターは付属しません」, which has no source. It now says only what the Nano F.A.Q. says: USB-C power (5V-1.5A) through the included cable, and that the Quad Cortex PSU is compatible.
-- **Mini add-on note and default note:** both said a PSU comes in the box, which the live store does not say. The mini note now uses the live product line, and the setting has no default text.
+- **Mini box contents:** confirmed on 2026-12-08 that the mini ships with one PSU. The mini note and the mini PSU page now say the PSU sold here is a spare or extra. The note setting no longer has default text.
 
 ## Improvements
+- **Design pass (round 57):**
+  - Homepage story: the model now holds still at each screen and turns only between screens, so text is never read over a moving unit. Screen 03 (inputs and outputs) frames the unit clear of the list. On phones, screen 00 shows a larger unit and screen 03 no longer cuts it off.
+  - The floating 「購入する」 pill appears only during the 3D story. Further down it covered headings on phones.
+  - Award captions on screen 04 are set in two columns, so they read as lines instead of five-word stacks.
+  - The plugin list printed the same two-line compatibility note under all 12 plugins. It now appears once, under the intro (hidden on the plugin page, whose header already says it).
+  - Pill badges are gone: 必須 / 任意 on forms and 「MAJOR UPDATE」 are plain text.
+  - Accessory page: product cards with photo, title and price, the same as the collection pages, instead of three white-photo tiles without prices.
+  - Product cards sit on one quiet tile background.
+  - Inputs and outputs on product pages: three wide columns instead of four narrow ones.
+  - The contact form's 必須 mark sits on the label line.
+  - The floating メルマガに登録する button hides while the product buy bar is showing. It covered body text on phones.
+  - The support page groups flow as balanced columns.
+  - Product grids show two products per row on phones, instead of one screen-tall tile each.
+  - The Nano 主な特徴 list runs in two wide columns instead of four narrow ones.
+  - The manual header buttons are equal full-width buttons on phones.
+- **Product photos:** galleries on every hardware page use the retail photo sets (Quad Cortex 5, mini 4, Nano 5, Gig Case), with the front photo first. Heroes show the product facing front.
+- **Manuals are back on white** with the original line drawings.
+- **Mini PSU in the box:** the mini page and the mini PSU page say one PSU comes with the mini and the one sold here is a spare.
 - **New product: Quad Cortex mini PSU.** It is now in the theme, using the live title, text, price and photos. It was added to the アクセサリー menu and the Accessory page, with the PSU titles matched to the live store.
 - **Product pages:** the Quad Cortex, mini and Nano pages now open with the same hero as the Gig Case page, so all hardware pages line up.
 - **資料とサポート:** the lone マニュアル button became a row of outlined links with a short note each. The F.A.Q. link was left out because the F.A.Q. section directly above already links there.
@@ -39,25 +63,38 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 
 ## How it was checked
 - Every built page was rendered by `render.mjs`, and `check.mjs` reported 0 Liquid or JSON errors.
-- `audit.mjs` was run on every page at 390, 900 and 1440px: console errors, failed requests and horizontal overflow.
+- `audit.mjs` was run on all 83 pages at 390, 900 and 1440px: console errors, failed requests and horizontal overflow.
 - `qa.mjs` was run on the main pages in dark and light: text cut off, overlapping or off-screen.
 - `qa.mjs` was also run with each of the 6 seasonal campaigns (初売り, Sakura, Hanabi, Black Friday, 年末, Custom). It covered 14 key pages (home, all product types, plugin set, accessory, support, manual, collection, cart) at 390 and 1440px. Each campaign homepage banner and the PSU cart under Black Friday were also screenshotted. Only known test-timing flags remained: reveal animations caught mid-way, and inline bold text wrapping.
 - Headless Chrome screenshots were taken of:
   - the product heroes and the PSU pages (desktop and phone)
   - the Accessory page
   - the 資料とサポート tiles (desktop, tablet and phone)
-  - the manuals in dark mode
+  - the manuals (white)
   - the support pages
   - the homepage load sequence
+- `tools/preview/itest.mjs` checks interactions with real mouse clicks at 390 and 1440px:
+  - plugin picker, accessory, quantity and total
+  - the cart request sent by カートに追加する
+  - gallery arrows and thumbnails
+  - F.A.Q. expand
+  - PSU type switch
+  - plugin-set links preselecting the plugin
+  - homepage dock, plugin filter, trial dialog and video
+  - mega menu and phone menu
+  - support anchors and manual contents
+  The cart itself cannot run on the static preview, so the test records the request instead.
+- A scroll test (`tools/preview/cls.mjs`) loads every page and compares section heights before and after all images load (no changes over 40px).
 - Product text was compared against the live store's product data (`fetch-live.mjs`, read-only).
 - The script was run twice and the theme compared after each run, to confirm it is repeatable.
 - The theme zip was checked for preview-only files (banners, video, .glb, .hdr): none.
 
 ## Remaining limitations and decisions for you
-- **Mini box contents:** the live store does not say whether a PSU comes with the Quad Cortex mini. The note now avoids the claim. Please confirm with Neural.
 - **Assign template `product.mini-psu`** to the new product in Shopify admin.
 - **Support pages** must be created in Shopify (handles listed in the install guide, section 16) before the footer links work on the live site.
 - **The 3D models** are still served from the GitHub preview until they are uploaded to Shopify, either as product media or as Theme settings → 3D models.
 - **The John Mayer X background video** still comes from the live store's theme files (videos cannot ship inside a theme). Upload `jmx-bg-video.mp4` to Content → Files and paste the link into that section before launch, or it will break the next time the live theme is replaced.
 - **Live checkout, accounts and the Shopify search** cannot be tested on the static preview.
+- **Preview-only stand-ins:** card logos, the sort menu options and the cart are drawn by Shopify on the live store. The preview shows placeholders for them.
+- **Quad Cortex mini D cards** (artist-only products) show the store's own angled photo, so they look larger than the mini. Put the front photo first in that product's media in Shopify admin, or confirm it is the same unit as the mini and the theme can use the mini's front photo.
 - **Real-device testing** (iOS Safari, Android Chrome) was not done. Phone checks used Chrome's phone emulation.

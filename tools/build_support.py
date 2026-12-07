@@ -24,9 +24,9 @@ GROUPS = [
         ('ソフトウェアのダウンロード', '/a/support/getting-started/software-downloads', 'software-downloads'),
     ]),
     ('お買い物ガイド', [
-        ('配送・送料について', '/a/support/shopping-guide/配送・送料について', '/pages/shopping-guide'),
-        ('ご注文について', '/a/support/shopping-guide/about-order', '/pages/shopping-guide'),
-        ('お支払い方法について', '/a/support/shopping-guide/about-payment-methods', '/pages/shopping-guide'),
+        ('配送・送料について', '/a/support/shopping-guide/配送・送料について', '/pages/shopping-guide#shipping'),
+        ('ご注文について', '/a/support/shopping-guide/about-order', '/pages/shopping-guide#order'),
+        ('お支払い方法について', '/a/support/shopping-guide/about-payment-methods', '/pages/shopping-guide#payment'),
     ]),
     ('Quad Cortex®', [
         ('ユーザー・マニュアル', '/a/support/quad-cortex/usermanual', '/pages/quad-cortex-manual'),

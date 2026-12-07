@@ -77,7 +77,8 @@ const probe = `(async () => {
 for (const pg of pages) for (const w of widths) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: w < 600 ? 812 : 900, deviceScaleFactor: 1, mobile: w < 600 });
   await send('Page.navigate', { url: base + pg }); await sleep(3200);
-  const r = await send('Runtime.evaluate', { expression: probe, awaitPromise: true, returnByValue: true });
+  process.stderr.write(`${pg} @${w}\n`);
+  const r = await Promise.race([send('Runtime.evaluate', { expression: probe, awaitPromise: true, returnByValue: true }), sleep(90000).then(() => ({ result: { timeout: true } }))]); /* a page that never answers must not stall the sweep */
   let o; try { o = JSON.parse(r.result.result.value); } catch { console.log(pg, w, 'ERROR', JSON.stringify(r.result).slice(0, 200)); continue; }
   const issues = Object.entries(o).filter(([k, v]) => v && (Array.isArray(v) ? v.length : true));
   if (issues.length) console.log(`## ${pg || '/'} @${w}\n` + issues.map(([k, v]) => `  ${k}: ${Array.isArray(v) ? v.join('\n      ') : v}`).join('\n'));

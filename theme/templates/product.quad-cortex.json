@@ -87,14 +87,14 @@
           "gig-case",
           "quad-cortex-psu"
         ],
-        "media_mode": "3d",
+        "media_mode": "gallery",
         "model": "qc",
         "view_labels": "全体,タッチスクリーン,フットスイッチ,入力と出力,正面",
         "view_titles": "世界最高峰のフロア型アンプモデラー|モデラーの新たな可能性を切り拓く|11基のステンレス製ストンプ＋ロータリーアクチュエーター|入力と出力|7インチのタッチディスプレイと圧倒的な処理能力により、自由かつ直感的なトーン設計を実現します。",
         "view_captions": "Quad Cortex® は、Neural DSP が開発した最先端のフロア型アンプモデラー & マルチエフェクターです。|巨大な7インチタッチスクリーンを搭載した Quad Cortex は、驚くほど直感的に操作できます。どれほど複雑なシグナルパスも、手間なく構築可能です。|スイッチ操作と回転制御が可能。従来のフットスイッチ＆ノブのような操作感ながら、壊れにくい設計。|デュアルコンボ入力 TS、TRS、XLR対応、可変インピーダンス＆レベルコントロール内蔵、マイクプリアンプ搭載、ファンタム電源対応。 デュアルエフェクトループ 外部のモノラル/ステレオエフェクトをシグナルチェーンに組み込むのに最適。 XLR|",
         "film_url": "",
         "film_label": "▶ フル動画を見る",
-        "photo_assets": "qc-photo-1.webp",
+        "photo_assets": "qc-photo-1.webp,qc-photo-2.webp,qc-photo-3.webp,qc-photo-4.webp,qc-photo-5.webp",
         "film_mp4": "",
         "bundle_help_url": "/pages/quad-cortex-and-plugin-bundle#plugins",
         "acc_note": "本体には電源アダプターが1つ付属します。予備や追加用としてもご購入いただけます。"
@@ -1206,7 +1206,7 @@
       "settings": {
         "title": "Quad Cortex",
         "subtitle": "世界最高峰のフロア型アンプモデラー\nQuad Cortex® は、Neural DSP が開発した最先端のフロア型アンプモデラー & マルチエフェクターです。",
-        "asset_image": "qc-three-quarter-hero.webp",
+        "asset_image": "qc-photo-1-hero.webp",
         "asset_width": 600,
         "show_buy": true,
         "buy_label": "購入する",
