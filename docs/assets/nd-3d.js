@@ -26,7 +26,7 @@ const MODELS = {
     knobs: [{ u: 0.104, v: 0.294, r: 0.165, h: 0.13, mark: 0.82 }],
     leds: [[0.059, 0.634, '#f2f2f2'], [0.279, 0.634, '#ff9a1a'], [0.5, 0.634, '#ffc02e'], [0.72, 0.634, '#2f7bff'], [0.059, 0.875, '#ff3b2f'], [0.279, 0.875, '#ffe600'], [0.5, 0.875, '#e24cff'], [0.72, 0.875, '#3dffc0'], [0.941, 0.875, '#6dff4a']],
     views: [
-      { pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.22 },
+      { pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.18 }, // centred in the free space right of the opening text
       { pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.24 },
       { pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.15 },
       { pos: [3.1, 1.8, -5.2], tgt: [0, 0.22, -0.6], ox: -0.21 },
@@ -43,7 +43,7 @@ const MODELS = {
     viewerScale: 1.3,
     scrollScale: 1.25,
     scrollViews: [
-      { pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.22 },
+      { pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.18 },
       { pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.24 },
       { pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.2 },
       { pos: [2.9, 1.8, -5.2], tgt: [0, 0.3, -0.3], ox: -0.22 },
@@ -70,7 +70,7 @@ const MODELS = {
     buttons: [[0.309, 0.196], [0.486, 0.196], [0.664, 0.196], [0.091, 0.411], [0.882, 0.411]],
     leds: [],
     scrollViews: [
-      { pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.22 },
+      { pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.18 },
       { pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.24 },
       { pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.2 },
       { pos: [3.0, 2.2, -5.8], tgt: [0, 0.5, -0.3], ox: -0.22 },
@@ -543,21 +543,21 @@ function initScroll(sec) {
   // the story finishes at HOLD of the scroll length; the rest keeps the last screen (04, awards) on screen before the page moves on
   const HOLD = 0.8;
   const progress = () => { if (!n) return 0; const r = sec.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, (r.height - innerHeight) * HOLD))) * n; };
-  // scrolling back up never replays the story in reverse (04 → 03 → 02 → 01): it goes straight to the opening screen (00);
-  // scrolling down again resumes the story from where the page is. Button jumps (00–04, dock) are not counted as scrolling up.
-  let lastY = scrollY, rewound = false, jumpUntil = 0;
-  const rewind = () => {
-    rewound = true;
+  // scrolling back up never replays the story in reverse (04 → 03 → 02 → 01): the ending screen (04) stays while scrolling up,
+  // and the opening screen (00) comes back only at the very top, so scrolling down from there plays the story again.
+  // Button jumps (00–04, dock) are not counted as scrolling up.
+  let lastY = scrollY, held = false, jumpUntil = 0;
+  const snap = (to) => {
     if (!view) return;
     stage.classList.add('is-swapping');
-    view.progress = view.shown = 0; view.spin = view.spinVel = 0; view.tiltTo = 0;
+    view.progress = view.shown = to; view.spin = view.spinVel = 0; view.tiltTo = 0;
     setTimeout(() => stage.classList.remove('is-swapping'), 180);
   };
   const update = () => {
     const raw = progress(), dy = scrollY - lastY; lastY = scrollY;
-    if (performance.now() > jumpUntil) { if (dy < -1 && raw > 0.02 && !rewound) rewind(); else if (dy > 1) rewound = false; }
-    if (raw <= 0.001) rewound = false;
-    const p = rewound ? 0 : raw; view?.setProgress(p);
+    if (performance.now() > jumpUntil && dy < -1 && raw > 0.02 && !held) { held = true; if (raw < n - 0.02) snap(n); }
+    if (held && raw <= 0.001) { held = false; snap(0); }
+    const p = held ? n : raw; view?.setProgress(p);
     const active = Math.round(p);
     chapters.forEach((c, i) => {
       c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(p - i) * 2.4));
@@ -568,7 +568,7 @@ function initScroll(sec) {
     sec.dataset.chapter = active;
     sec.style.setProperty('--p', n ? p / n : 0);
   };
-  const goto = (i, behavior) => { jumpUntil = performance.now() + 1500; rewound = false; const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n ? (i / n) * (r.height - innerHeight) * HOLD : 0) + (i ? 2 : 0), behavior }); };
+  const goto = (i, behavior) => { jumpUntil = performance.now() + 1500; held = false; const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n ? (i / n) * (r.height - innerHeight) * HOLD : 0) + (i ? 2 : 0), behavior }); };
   sec.addEventListener('click', (e) => { const b = e.target.closest('[data-goto]'); if (b) goto(+b.dataset.goto, reduced ? 'auto' : 'smooth'); });
 
   const showMedia = (id) => {

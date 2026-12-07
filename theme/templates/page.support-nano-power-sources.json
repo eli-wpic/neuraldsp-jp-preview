@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-nano-power-sources and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "nano-power-sources",
+        "group": "Nano Cortex®",
+        "title": "電源について"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

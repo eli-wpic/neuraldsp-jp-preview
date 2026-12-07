@@ -34,7 +34,24 @@
       <a class="man-top" href="#MainContent">{{ s.top_label | default: 'ページの先頭へ' }}</a>
     </article>
   </div>
+  <div class="man-jump" data-man-jump hidden>
+    <button type="button" class="man-jump__btn" data-jump="top" aria-label="{{ s.top_label | default: 'ページの先頭へ' | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" class="man-jump__btn" data-jump="end" aria-label="最後へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
 </section>
+<script>
+  (function () { /* ↑ / ↓ : jump to the top or the end of the manual; appears once the reader has scrolled into it */
+    var sec = document.currentScript.previousElementSibling, box = sec.querySelector('[data-man-jump]'), body = sec.querySelector('.man-body');
+    if (!box || !body) return;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-jump]'); if (!b) return;
+      var y = b.dataset.jump === 'top' ? 0 : body.getBoundingClientRect().bottom + scrollY - innerHeight + 40;
+      scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+    var on = function () { box.hidden = scrollY < 500; };
+    addEventListener('scroll', on, { passive: true }); on();
+  })();
+</script>
 <script>
   (() => {
     const root = document.currentScript.previousElementSibling;
@@ -48,6 +65,27 @@
       es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => a.classList.remove('is-on')); links.get(e.target.id)?.classList.add('is-on'); } });
     }, { rootMargin: '-30% 0px -65% 0px' });
     root.querySelectorAll('[data-ch]').forEach((c) => io.observe(c));
+  })();
+</script>
+<script>
+  /* line drawing = mostly white, almost no colour → mark it so dark mode can draw it as white lines (images are theme assets, same origin) */
+  (function () {
+    function test(img) {
+      try {
+        var c = document.createElement('canvas'), w = c.width = 48, h = c.height = Math.max(1, Math.round(48 * img.naturalHeight / img.naturalWidth));
+        var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h).data, white = 0, colour = 0, n = d.length / 4;
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          if (a < 24 || mn > 225) { white++; continue; } /* transparent counts as paper */
+          if (mx - mn > 40) colour++;
+        }
+        if (white / n > 0.55 && colour / n < 0.08) img.closest('.man-fig').classList.add('man-fig--line');
+      } catch (e) {}
+    }
+    document.querySelectorAll('.man-fig img').forEach(function (img) {
+      if (img.complete && img.naturalWidth) test(img); else img.addEventListener('load', function () { test(img); }, { once: true });
+    });
   })();
 </script>
 {% schema %}

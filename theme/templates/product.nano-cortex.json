@@ -526,7 +526,8 @@
         "eyebrow": "FAQs",
         "heading": "よくあるご質問",
         "anchor": "faq",
-        "band": "light"
+        "band": "light",
+        "more_url": "/pages/support-nano-faq"
       },
       "blocks": {
         "qa_0": {
@@ -866,7 +867,7 @@
           "type": "card",
           "settings": {
             "label": "詳細を見る",
-            "url": "/a/support/nano-cortex/nano-cortex-faq"
+            "url": "/pages/support-nano-faq"
           }
         },
         "card_1": {

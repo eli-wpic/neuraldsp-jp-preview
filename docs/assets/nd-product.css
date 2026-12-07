@@ -444,3 +444,22 @@ html[data-scheme="light"], html[data-scheme="campaign"][data-ctone="light"], .nd
 .plug-drop.plug-thumb--none .plug :is(.plug__name) { grid-column: 1; } .plug-drop.plug-thumb--none .plug .plug__price { grid-column: 2; } .plug-drop.plug-thumb--none .plug input { grid-column: 3; }
 .plug-fields:has(~ .plug-thumb--none) .plug-field { grid-template-columns: 22px 1fr auto 32px; }
 @media (max-width: 600px) { .plug-field { grid-template-columns: 18px auto 1fr auto 32px; gap: 10px; padding-left: 12px; } }
+
+/* product photo per view button (no 3D renders on product pages): crossfade + rise on change, gentle drift while scrolling */
+.pdp-shots { --sp: 0; }
+.pdp-shot { position: absolute; inset: 110px var(--gutter) 110px; margin: 0; display: grid; place-items: center; opacity: 0; transition: opacity .6s var(--ease-out); pointer-events: none; }
+.pdp-shot.is-on { opacity: 1; }
+.pdp-shot img { width: auto; height: auto; max-width: min(80%, 920px); max-height: 100%; object-fit: contain; filter: drop-shadow(0 34px 34px rgba(0, 0, 0, .55));
+  translate: 0 calc((.5 - var(--sp)) * 40px); scale: calc(1.03 - var(--sp) * .06); transition: translate .5s var(--ease-out), scale .5s var(--ease-out); }
+.pdp-shot.is-on img { animation: nd-shot-in .8s var(--ease-out) both; }
+@keyframes nd-shot-in { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+@media (max-width: 1000px) { .pdp-shot { inset: 64px var(--gutter) 84px; } .pdp-shot img { max-width: 92%; } }
+@media (prefers-reduced-motion: reduce) { .pdp-shot img { translate: none; scale: none; animation: none !important; } }
+html[data-scheme="light"] .pdp-shot img { filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .22)); }
+
+/* plugin bundle pages: information only — explanation + buttons to buy on the hardware page */
+.bundle-more { justify-self: start; }
+.bundle-go { display: grid; gap: 10px; }
+.bundle-go__btn { width: 100%; justify-content: space-between; gap: 16px; }
+.bundle-go__btn .yen { font-weight: 600; opacity: .85; }
+.bundle-anchor { display: block; height: 0; scroll-margin-top: 80px; }

@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-qc-faq and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "qc-faq",
+        "group": "Quad Cortex®",
+        "title": "よくある質問（F.A.Q.）"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -209,6 +209,7 @@ for (const url of Object.keys(INV).filter((u) => u.startsWith('/pages/'))) {
 }
 for (const [k, n] of [['quad-cortex', 'Quad Cortex'], ['quad-cortex-mini', 'Quad Cortex mini'], ['nano-cortex', 'Nano Cortex']]) pages.push([`page.${k}-manual`, `pages/${k}-manual.html`, { page: { title: `${n} ユーザー・マニュアル`, content: '' }, title: `${n} ユーザー・マニュアル` }]);
 pages.push(['page.user-manuals', 'pages/user-manuals.html', { page: { title: 'ユーザー・マニュアル', content: '' }, title: 'ユーザー・マニュアル' }]);
+for (const f of fs.readdirSync(path.join(THEME, 'templates')).filter((f) => /^page\.support(-[a-z0-9-]+)?\.json$/.test(f))) { const k = f.slice(5, -5), j = JSON.parse(fs.readFileSync(path.join(THEME, 'templates', f), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, '')); const st = Object.values(j.sections)[0].settings || {}; const ti = st.title || 'サポート'; pages.push([`page.${k}`, `pages/${k}.html`, { page: { title: ti, content: '' }, title: ti }]); }
 pages.push(['page.trial-guide', 'pages/trial-guide.html', { page: { title: 'プラグイン無料体験の始め方', content: '' }, title: 'プラグイン無料体験の始め方' }]);
 pages.push(['list-collections', 'collections.html', { title: 'コレクション' }]);
 for (const c of Object.values(collections)) pages.push(['collection', `collections/${c.handle}.html`, { collection: c, title: c.title }]);

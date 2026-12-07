@@ -34,6 +34,11 @@ document.querySelectorAll('[data-plugins]').forEach((root) => {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   bar.innerHTML = cfg.tones.map((t, k) => `<button type="button" role="tab" aria-selected="${k === 0}" tabindex="${k === 0 ? 0 : -1}" data-tone="${esc(t.id)}">${esc(t.label)}</button>`).join('');
   const tabs = [...bar.querySelectorAll('[role="tab"]')];
+  // phones: the same genres as a dropdown (the tab row would run off the screen)
+  const pick = document.createElement('select');
+  pick.className = 'tone__select'; pick.setAttribute('aria-label', bar.getAttribute('aria-label') || '');
+  pick.innerHTML = cfg.tones.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
+  bar.after(pick);
   const ink = document.createElement('i'); ink.className = 'tone__ink'; bar.appendChild(ink);
   const moveInk = (t) => { ink.style.width = `${t.offsetWidth}px`; ink.style.transform = `translateX(${t.offsetLeft}px)`; };
 
@@ -48,6 +53,7 @@ document.querySelectorAll('[data-plugins]').forEach((root) => {
     if (moreHead) moreHead.hidden = !nMini;
     if (empty) empty.hidden = n > 0;
     tabs.forEach((t) => { const on = t.dataset.tone === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on) moveInk(t); });
+    pick.value = id;
     // the matching plugins rise in one after another
     // only rows that were not showing before ease in (rows that stay don't blink); same motion tokens as the rest of the site
     if (!reducedMotion()) rows.filter((r) => !r.hidden && !was.has(r)).forEach((r, k) => r.animate([{ opacity: 0.35, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: Math.min(k, 4) * 70, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
@@ -58,6 +64,7 @@ document.querySelectorAll('[data-plugins]').forEach((root) => {
     t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); const nx = tabs[(i + k + tabs.length) % tabs.length]; nx.focus(); apply(nx.dataset.tone); } });
   });
   
+  pick.addEventListener('change', () => apply(pick.value));
   count.textContent = fmt(cfg.countAll, total);
 
   requestAnimationFrame(() => moveInk(tabs[0])); addEventListener('resize', () => moveInk(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]));

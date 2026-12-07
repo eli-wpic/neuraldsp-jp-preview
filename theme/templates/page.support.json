@@ -1,0 +1,17 @@
+/*
+ * Support hub (all help articles). Create a page with handle support and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "hub",
+        "title": "サポート"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

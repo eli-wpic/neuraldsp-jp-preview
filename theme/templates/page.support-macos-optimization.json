@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-macos-optimization and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "macos-optimization",
+        "group": "トラブルシューティング",
+        "title": "macOS® 最適化ガイド"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

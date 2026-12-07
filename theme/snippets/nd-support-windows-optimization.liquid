@@ -1,0 +1,68 @@
+{%- comment -%} Imported from /a/support/troubleshooting/windows®-最適化ガイド by tools/build_support.py — edit the source article and re-run. {%- endcomment -%}
+<p>このガイドを使用して、録音セッション中の問題発生リスクを減らしたり、問題発生時の初期対応としてWindowsコンピュータを最適化してください。<br />レイテンシーを低減し、プラグインのパフォーマンスを向上させるために、変更できる設定や導入できるツールがいくつかあります。<br /><br /></p>
+<p><strong>最新のオーディオおよびビデオドライバーがインストールされていることを確認してください</strong></p>
+<p>ドライバーの更新は簡単なプロセスです。多くのハードウェアには、アップデートを自動で確認・インストールするソフトウェアが付属しています。<br />ご使用のハードウェアメーカーの公式サイトを確認し、最新のドライバーがインストールされていることをご確認ください。</p>
+<h4>電源オプションを「高パフォーマンス」に変更してください</h4>
+<ul>
+<li>Start &gt; Type &ldquo;Control Panel&rdquo; and click it &gt; Hardware and Sound &gt; Power Options &gt; Select &ldquo;High Performance&rdquo;.</li>
+</ul>
+<p>いずれの場合も、確認の際には省電力プランがデバイスを自動的にスリープしないようになっているかを確認してください。「プラン設定の変更」をクリックし、「詳細な電源設定の変更」をクリックして、以下の項目を確認してください：</p>
+<ul>
+<li>Expand &ldquo;USB Settings&rdquo; and &ldquo;USB Selective suspend settings&rdquo; &gt; Change it from &ldquo;Enabled&rdquo; to &ldquo;Disabled&rdquo;.</li>
+<li>Expand "Processor Power Management" and make sure that both "Minimum processor state" and "Maximum processor state" are set to 100%.</li>
+<li>Expand "Hard Disk" &gt; "Turn off hard disk after" &gt; Change it to "Never".</li>
+<li>Expand "Sleep" &gt; "Sleep after" &gt; Change it to "Never".</li>
+<li>Expand "Display" &gt; "Turn off display after" &gt; Change it to "Never".</li>
+<li>Apply and OK.<br /><br /></li>
+</ul>
+<h4>正しいオーディオデバイスが有効になっていることを確認してください</h4>
+<ul>
+<li>Start &gt; Type &ldquo;Control panel&rdquo; and click it &gt; Hardware and Sound &gt; Sound.</li>
+</ul>
+<p>どちらの場合でも、「再生」タブと「録音」タブの両方で、使用するオーディオデバイスに緑のチェックマークが付いていることを確認してください。<br />Windows 10を使用している場合は、スタート &gt; 設定 &gt; システム &gt; サウンド の順にクリックすることで、同様の設定画面にアクセスできます。<br />再生タブと録音タブの両方で、同時に動作しているオーディオデバイスが1つだけであることを確認してください。</p>
+<figure class="sup-fig"><img src="{{ 'sup-878a915c32.webp' | asset_url }}" width="1400" height="1594" alt="" loading="lazy" decoding="async"></figure>
+<h4>USB電源管理を無効にする</h4>
+<ul>
+<li>Start &gt; Type &ldquo;Control panel&rdquo; and click it &gt; Hardware and Sound &gt; Devices and Printers &gt; Device Manager.</li>
+</ul>
+<p>デバイスマネージャーを開いた後、「ユニバーサル シリアル バス コントローラー」を展開し、すべてのUSB項目をダブルクリックしてください。<br />[電源の管理] タブにある「電力節約のためにコンピューターがこのデバイスの電源をオフにすることを許可する」のチェックを外してください。</p>
+<figure class="sup-fig"><img src="{{ 'sup-1bc4e4f6a1.webp' | asset_url }}" width="1400" height="1587" alt="" loading="lazy" decoding="async"></figure>
+<h4>不要なスタートアッププログラムとバックグラウンドプログラムを無効にする</h4>
+<p>タスクマネージャー（Ctrl+Shift+Esc）を開き、「パフォーマンス」タブを確認してください。<br />アイドル状態でもCPU使用率が常に1～3%以上ある場合は、パフォーマンスに影響を与える可能性のあるバックグラウンドプロセスを無効にするのがおすすめです。<br />まずは、不要なサードパーティ製ソフトウェアを無効にすることから始めましょう。</p>
+<p>ほとんどのコンピューターには、システムパフォーマンスに大きな影響を与える可能性のあるプリインストールソフトウェアが含まれています。<br />以下の手順で不要なスタートアッププログラムを無効にすることができます：</p>
+<ul>
+<li>Press Ctrl+Shift+Esc on your keyboard to open the Task Manager.</li>
+<li>Go to the &ldquo;Startup&rdquo; tab.</li>
+<li>Right-click any unwanted process and select "Disable".</li>
+<li>Alternatively, you can go to Start &gt; Settings &gt; Apps &gt; Startup and do the same.</li>
+</ul>
+<p>これらのプロセスが何かわからない場合は、Google検索で詳細を確認できます。</p>
+<p>普段の作業に関係のないサードパーティ製プログラムのみを無効にしてください。<br />主要デバイスに関連するスタートアッププログラムは無効にしないようにしましょう。</p>
+<p>スタート &gt; 設定 &gt; アプリと機能 / 既定のアプリ に移動して、不要なアプリケーションを無効化またはアンインストールすることもできます。<br /><br /></p>
+<h4>スケジュールされたタスク</h4>
+<p>突然のパフォーマンス低下がしばらくすると消える場合、バックグラウンドで実行されているスケジュールされたタスクが原因かもしれません。<br />作業に支障をきたしていると思われるタスクは、手動で無効にすることができます：</p>
+<ul>
+<li>Type "Task Scheduler" in the Start Menu search or go to Control Panel &gt; Administrative Tools &gt; Task Scheduler.</li>
+<li>In the Task Scheduler library, you can find common programmed tasks, such as browser updaters, system analysis conducted by third-party software, and maintenance processes (like Disk Defragmentation). Disable the ones that you think are affecting your performance while not disabling essential tasks.</li>
+</ul>
+<p>特定のタスクを無効にしても安全かどうか不明な場合は、Googleで検索すればすぐに確認できます。<br /><br /></p>
+<h4>Measure your system stability</h4>
+<p>システムのレイテンシーをチェックして、ドロップアウトなしでリアルタイムオーディオアプリケーションを処理できるか確認しましょう。</p>
+<p><a href="https://www.thesycon.de/eng/latency_check.shtml" target="_blank" rel="noopener"><strong>DPC Latency Checker</strong></a>（Windows 7のみ）や <a href="https://resplendence.com/latencymon" target="_blank" rel="noopener"><strong>LatencyMon</strong></a> などのツールを使用できます。</p>
+<p>CPUのベンチマークや温度測定には、<a href="https://www.cpuid.com/softwares/cpu-z.html" target="_blank" rel="noopener"><strong>CPU-Z</strong></a> や <a href="https://www.alcpu.com/CoreTemp/" target="_blank" rel="noopener"><strong>CoreTemp</strong></a> を使用してください。</p>
+<figure class="sup-fig"><img src="{{ 'sup-883c3b06db.webp' | asset_url }}" width="1400" height="641" alt="" loading="lazy" decoding="async"></figure>
+<p>これらのプログラムを監視中に、レイテンシーの急上昇、CPU使用率の異常、高温などの不規則な動作がないか確認してください。</p>
+<h4>BIOS設定</h4>
+<p>オーディオインターフェースを既定のデバイスとして使用している場合は、オンボードオーディオを無効にすることをおすすめします。</p>
+<p>多くのCPUの電源管理機能は、システムのリアルタイムパフォーマンスに影響を与える可能性があります。これらを無効にすることで改善されるかは試行錯誤が必要ですが、「Turbo Boost」「Cool&rsquo;n&rsquo;Quiet」「C-States」などの省電力モードは確認する価値があります。</p>
+<p>BIOSにある多くのオプションはシステムに大きな影響を与える可能性があるため、内容を理解した上で設定を変更してください。わからない項目があれば、Googleで調べて確認しましょう。</p>
+<h4>Additional Actions</h4>
+<p>使用していないソフトウェアを削除するのは良い習慣です。<br />一部のユーザーは、Windowsの視覚効果やシステムサウンドの無効化、プロセッサのスケジュールをバックグラウンドサービスに設定することで、パフォーマンスが向上したと報告しています。</p>
+<ul>
+<li><strong>Disable Windows Visual Effects</strong>: Open Control Panel &gt; Enable "Icon View" and click on &ldquo;System&rdquo; &gt; Select &ldquo;Advanced System Settings&rdquo; &gt; Under the &ldquo;Advanced Options&rdquo; tab, locate &ldquo;Performance&rdquo; and click on &ldquo;Settings&rdquo; &gt; Under the &ldquo;Visual Effects&rdquo; tab, check &ldquo;Adjust for best performance&rdquo;. Click &ldquo;Apply&rdquo; and &ldquo;OK&rdquo;.</li>
+<li><strong>Disable system sounds</strong>: Open Control Panel &gt; Enable "Icon View" and click on &ldquo;Sound&rdquo; &gt; Under the &ldquo;Sounds&rdquo; tab, locate &ldquo;Sound Scheme&rdquo; &gt; Select &ldquo;No sounds&rdquo;. Click &ldquo;Apply&rdquo; and &ldquo;OK&rdquo;.</li>
+<li><strong>Set processor scheduling to background services</strong>: Open Control Panel &gt; Enable "Icon View" and click on &ldquo;System&rdquo; &gt; Select &ldquo;Advanced System Settings&rdquo; &gt; Under the &ldquo;Advanced Options&rdquo; tab, locate &ldquo;Performance&rdquo; and click on &ldquo;Settings&rdquo; &gt; Under the &ldquo;Advanced&rdquo; tab, set the processor to &ldquo;Background services&rdquo;. Click &ldquo;Apply&rdquo; and &ldquo;OK&rdquo;.</li>
+<li><strong>Disable Game Mode</strong>: Start &gt; Settings &gt; Gaming &gt; Game Mode &gt; Move the switch to "Off".</li>
+<li><strong>Adjust the power mode of your video card (NVIDIA)</strong>: Right-click on the desktop &gt; Open the NVIDIA Control Panel &gt; Manage 3D settings &gt; Set the Power management mode to "Prefer maximum performance".</li>
+<li><strong>Uninstall power management-related software (common on laptops)</strong>: These are common sources of real-time performance drops.</li>
+</ul>

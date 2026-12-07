@@ -51,9 +51,9 @@
               {{ link.title }} {% render 'icon', name: 'chev' %}
             </button>
             <div class="mega mega--list" id="Mega-{{ forloop.index }}">
-              <a class="mega__all" href="{{ link.url }}">{{ link.title }} {% render 'icon', name: 'arrow' %}</a>
+              <a class="mega__all" href="{% render 'nd-support-linkmap', url: link.url %}">{{ link.title }} {% render 'icon', name: 'arrow' %}</a>
               {%- for child in link.links -%}
-                <a href="{{ child.url }}">
+                <a href="{% render 'nd-support-linkmap', url: child.url %}">
                   {%- if child.type == 'product_link' and child.object.featured_media -%}
                     {{ child.object.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
                   {%- endif -%}
@@ -64,7 +64,7 @@
             </div>
           </div>
         {%- else -%}
-          <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a href="{% render 'nd-support-linkmap', url: link.url %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
         {%- endif -%}
       {%- endfor -%}
       {%- endif -%}
@@ -114,11 +114,11 @@
     {%- if link.links.size > 0 -%}
       <details class="mobile-nav__group">
         <summary>{{ link.title }}</summary>
-        <a href="{{ link.url }}">{{ link.title }} <span>→</span></a>
-        {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title }} <span>→</span></a>{%- endfor -%}
+        <a href="{% render 'nd-support-linkmap', url: link.url %}">{{ link.title }} <span>→</span></a>
+        {%- for child in link.links -%}<a href="{% render 'nd-support-linkmap', url: child.url %}">{{ child.title }} <span>→</span></a>{%- endfor -%}
       </details>
     {%- else -%}
-      <a href="{{ link.url }}">{{ link.title }} <span>→</span></a>
+      <a href="{% render 'nd-support-linkmap', url: link.url %}">{{ link.title }} <span>→</span></a>
     {%- endif -%}
   {%- endfor -%}
   {%- endif -%}

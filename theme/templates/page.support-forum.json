@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-forum and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "forum",
+        "group": "トラブルシューティング",
+        "title": "Neural DSP 公式フォーラム"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

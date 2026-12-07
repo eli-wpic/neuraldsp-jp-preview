@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-qc-serial-number and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "qc-serial-number",
+        "group": "Quad Cortex®",
+        "title": "シリアル番号"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

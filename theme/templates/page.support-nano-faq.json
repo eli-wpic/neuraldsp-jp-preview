@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-nano-faq and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "nano-faq",
+        "group": "Nano Cortex®",
+        "title": "よくある質問（F.A.Q.）"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

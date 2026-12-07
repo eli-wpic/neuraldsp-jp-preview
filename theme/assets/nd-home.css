@@ -110,7 +110,7 @@
 .compare__col + .compare__col { border-left: 1px solid var(--line); }
 .compare__col:first-child { padding-left: 0; }
 .compare__col.is-rec::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); }
-.compare__badge { position: absolute; top: 10px; right: 0; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #04121f; font-size: var(--fs-xs); font-weight: 700; opacity: 0; transform: translateY(4px); transition: opacity var(--t-tone), transform var(--t-tone) var(--ease-out); }
+.compare__badge { position: absolute; top: 10px; right: 0; padding: 2px 10px; border-radius: 6px; background: var(--text-hi); color: var(--bg, #0b0c0e); font-size: var(--fs-xs); font-weight: 700; opacity: 0; transform: translateY(4px); transition: opacity var(--t-tone), transform var(--t-tone) var(--ease-out); }
 .compare__col.is-rec .compare__badge { opacity: 1; transform: none; }
 .compare__col img { height: 120px; width: 100%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0,0,0,0.6)); }
 .compare__col h3 { font-size: var(--fs-l); }
@@ -226,7 +226,7 @@
 .tone__tabs button { position: relative; padding: 12px 0 14px; border: 0; background: none; color: var(--text-3); font: 600 var(--fs-m)/1 var(--font); cursor: pointer; transition: color .2s; }
 .tone__tabs button:hover { color: var(--text-2); }
 .tone__tabs button[aria-selected="true"] { color: var(--text); }
-.tone__tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s var(--ease-out); }
+.tone__tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--text-hi); transform: scaleX(0); transition: transform .3s var(--ease-out); }
 .tone__tabs button[aria-selected="true"]::after { transform: scaleX(1); }
 .tone { align-items: end; }
 @media (max-width: 760px) { .tone__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 22px; } .tone__tabs button { white-space: nowrap; font-size: var(--fs-s); } }
@@ -234,7 +234,7 @@
 /* genre tabs: one underline that slides to the chosen tab */
 .tone__tabs { position: relative; }
 .tone__tabs button::after { display: none; }
-.tone__ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent); transition: transform .4s var(--ease-out), width .4s var(--ease-out); pointer-events: none; }
+.tone__ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--text-hi); transition: transform .4s var(--ease-out), width .4s var(--ease-out); pointer-events: none; }
 
 /* genre filter: on desktop a side list that stays beside the plugin list while you scroll it; on phones the tabs scroll with the page (nothing floats) */
 .tone { position: static; background: none; }
@@ -243,13 +243,29 @@
   .plug-layout > .tone { position: sticky; top: 96px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 36px 0 0; border-bottom: 0; }
   .plug-layout .tone__tabs { flex-direction: column; flex-wrap: nowrap; gap: 0; border-bottom: 0; border-left: 1px solid var(--line); }
   .plug-layout .tone__tabs button { text-align: left; padding: 10px 0 10px 16px; font-size: var(--fs-s); line-height: 1.3; }
-  .plug-layout .tone__tabs button[aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; background: var(--accent); }
+  .plug-layout .tone__tabs button[aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; background: var(--text-hi); }
   .plug-layout .tone__ink { display: none; }
   .plug-layout .tone__count { text-align: left; min-width: 0; font-size: var(--fs-xs); }
 }
 
 /* plugin rows: compatibility + bundle-only tags (lined boxes, no fill — never coloured) */
 .plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
-.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; background: none; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags li { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px; background: none; border: 1px solid rgba(var(--ink-rgb), .32); color: var(--text-hi); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .02em; line-height: 1.3; } /* same outline as the 14日間無料体験 button */
+html[data-scheme="light"] .plug-tags li { color: var(--text); border-color: rgba(17, 18, 20, .3); }
 .plug-tags svg { width: 12px; height: 12px; flex: none; }
 .plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }
+
+/* genre filter on phones: a dropdown instead of the tab row */
+.tone__select { display: none; }
+@media (max-width: 760px) {
+  .tone__tabs { display: none; }
+  .tone__select { display: block; width: 100%; appearance: none; -webkit-appearance: none; padding: 13px 44px 13px 14px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); font: 600 var(--fs-s)/1.3 var(--font); cursor: pointer;
+    background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center; }
+  .tone__select:focus-visible { outline: 2px solid var(--text-hi); outline-offset: 2px; }
+  .tone { gap: 10px; padding-bottom: 22px; }
+}
+
+html[data-scheme="light"] .plug-layout .tone__tabs button[aria-selected="true"]::before, html[data-scheme="light"] .tone__ink { background: var(--text); } /* active genre marker: white on dark, black on light — never the blue accent */
+html[data-scheme="light"] .tone__tabs button::after { background: var(--text); }
+html[data-scheme="light"] .compare__badge { background: var(--text); color: #fff; }
+@media (min-width: 761px) and (max-width: 1023px) { /* tone tablet */ .tone { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; } .tone__label { grid-column: 1 / -1; } .tone__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tone__tabs button { white-space: nowrap; } }

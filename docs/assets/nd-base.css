@@ -11,9 +11,9 @@
   --text: #f3f2ef;
   --text-2: #b9bcc0;
   --text-3: #868b91;
-  --accent: #4ea3ff;
-  --accent-soft: rgba(78, 163, 255, 0.14);
-  --accent-glow: rgba(78, 163, 255, 0.45);
+  --accent: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --accent-glow: rgba(255, 255, 255, 0.22);
   --ok: #6fd39a;
   --no: #8b9096;
   --metal-1: #d9dcdf;
@@ -298,7 +298,7 @@ html[data-scheme="light"] {
   --bg: #ffffff; --bg-raised: #f6f6f7; --bg-panel: #f1f2f4; --bg-inset: #f6f7f8;
   --line: #e2e4e7; --line-strong: #c9ccd1; --line-2: rgba(17, 18, 20, 0.14);
   --text: #111214; --text-2: #484c53; --text-3: #73787f; --text-hi: #000;
-  --accent: #1d6fd8; --accent-soft: rgba(29, 111, 216, 0.1); --accent-glow: rgba(29, 111, 216, 0.3);
+  --accent: #111214; --accent-soft: rgba(17, 18, 20, 0.08); --accent-glow: rgba(17, 18, 20, 0.18);
   --paper: #111214; --on-paper: #fff; --ink-rgb: 17, 18, 20; --bg-rgb: 255, 255, 255;
   --btn1-bg: #111214; --btn1-fg: #fff; --btn1-hover: #000;
   --btn2-bg: #e7e8ea; --btn2-fg: #111214; --btn2-hover: #dadbde;
@@ -390,3 +390,4 @@ html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--
 html[data-season] .shopify-section:has(> .nd-sban) + .shopify-section > .qc3d { margin-top: 0; } /* the 3D hero normally tucks under the header */
 .nd-season-pick { position: fixed; left: 12px; bottom: 12px; z-index: 90; background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; font-size: var(--fs-xs); color: var(--text-2); }
 .nd-season-pick select { margin-left: 6px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 6px; }
+.nd-prose a:not(.btn), .faq a, .picker-note a, .specs a, .plugin-info a { text-decoration: underline; text-underline-offset: 3px; } /* links are white/black now, so the underline marks them */

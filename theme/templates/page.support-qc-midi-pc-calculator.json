@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-qc-midi-pc-calculator and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "qc-midi-pc-calculator",
+        "group": "Quad Cortex®",
+        "title": "MIDI PC Calculator"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -393,7 +393,8 @@
         "eyebrow": "FAQs",
         "heading": "よくあるご質問",
         "anchor": "faq",
-        "band": "light"
+        "band": "light",
+        "more_url": "/pages/support-qc-faq"
       },
       "blocks": {
         "qa_0": {

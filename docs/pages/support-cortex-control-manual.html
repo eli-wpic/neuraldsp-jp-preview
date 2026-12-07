@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-scheme="dark" data-ctone="dark">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="canonical" href="/neuraldsp-jp-preview/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>ユーザー・マニュアル &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script><style>
+  html[data-season="hatsuuri"] { --s-bg: #0c0b09; --s-bg-rgb: 12, 11, 9; --s-accent: #c9a55a; --s-ink: #2a2008; }
+  html[data-season="sakura"] { --s-bg: #120a0e; --s-bg-rgb: 18, 10, 14; --s-accent: #d98fa6; --s-ink: #3a1220; }
+  html[data-season="hanabi"] { --s-bg: #070b1a; --s-bg-rgb: 7, 11, 26; --s-accent: #ffb547; --s-ink: #2a1a00; }
+  html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
+  html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
+  html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --dk-040405: color-mix(in srgb, #040405 55%, var(--s-bg)); --dk-050506: color-mix(in srgb, #050506 55%, var(--s-bg)); --dk-070708: color-mix(in srgb, #070708 55%, var(--s-bg)); --dk-0a0b0c: color-mix(in srgb, #0a0b0c 55%, var(--s-bg)); --dk-0c0d0f: color-mix(in srgb, #0c0d0f 55%, var(--s-bg)); --dk-0d0e10: color-mix(in srgb, #0d0e10 55%, var(--s-bg)); --dk-0e0f11: color-mix(in srgb, #0e0f11 55%, var(--s-bg)); --dk-121316: color-mix(in srgb, #121316 55%, var(--s-bg)); --dk-141517: color-mix(in srgb, #141517 55%, var(--s-bg)); --dk-15171a: color-mix(in srgb, #15171a 55%, var(--s-bg)); --dk-16181b: color-mix(in srgb, #16181b 55%, var(--s-bg)); --dk-1d1e20: color-mix(in srgb, #1d1e20 55%, var(--s-bg)); --dk-24282d: color-mix(in srgb, #24282d 55%, var(--s-bg)); --dk-303030: color-mix(in srgb, #303030 55%, var(--s-bg)); } /* dark panels pick up the same tint */
+  html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }
+  html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
+  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }
+  html:not([data-season]) .nd-season-only { display: none !important; }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement, c = false, th = "hanabi";
+    var st = null, en = null;
+    var ok = ['hatsuuri', 'sakura', 'hanabi', 'blackfriday', 'yearend', 'custom'], s = null;
+    var q = new URLSearchParams(location.search).get('theme');
+    try {
+      if (q === 'off') sessionStorage.removeItem('nd-season');
+      else if (q) sessionStorage.setItem('nd-season', q);
+      s = sessionStorage.getItem('nd-season');
+    } catch (e) { s = q && q !== 'off' ? q : null; }
+    if (s === 'on') s = th;
+    if (!s && c) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); /* Japan date */
+      if ((!st || today >= st) && (!en || today <= en)) s = th;
+    }
+    if (ok.indexOf(s) > -1) h.dataset.season = s;
+  })();
+</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png"};</script>
+<script>
+    window.ndTheme = {
+      routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
+      strings: { addError: "カートに追加できませんでした。時間をおいて再度お試しください。" }
+    };
+  </script>
+  
+</head>
+<body class="template-object-object"><div class="nd-strip nd-season-only" data-strip><div><b class="nd-strip__name" data-pv="label"></b>
+    <span class="nd-strip__text" data-pv="strip"></span></div></div><div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <style>.nd-sban__sample{position:absolute;top:12px;right:14px;z-index:2;padding:3px 8px;border-radius:4px;background:#fff;color:#0b0b0b;font-size:11px;font-weight:600;pointer-events:none}</style>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+        /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
+        var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
+        if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
+        var base = css.href.replace(/neuraldsp-jp-preview/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        media.innerHTML = ['d', 'm'].map(function (k) {
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
+          return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
+        }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script><div class="nd-colorbar" role="group" aria-label="サイトの色">
+      <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
+      <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button>
+    </div>
+    <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
+  <div id="shopify-section-header" class="shopify-section"><header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"><span class="logo__region">JAPAN</span></a>
+
+    <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+            </div><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 2"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"><strong>電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+            </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
+
+    <div class="header-icons">
+      <a class="icon-btn hide-sm" href="/neuraldsp-jp-preview/search" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><a class="icon-btn hide-sm header-login" href="https://neuraldsp.jp/account"><span class="header-login__label">ログイン</span></a><a class="icon-btn header-cart" href="/neuraldsp-jp-preview/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="header-cart__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="MobileNav" data-menu-toggle><span class="menu-toggle__open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-toggle__close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
+          <p class="mobile-nav__label">ハードウェア</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
+        </div><div class="mobile-nav__section">
+          <p class="mobile-nav__label">アクセサリー</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
+        </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
+
+
+</div>
+  <main id="MainContent" role="main" tabindex="-1">
+    <div id="shopify-section-main" class="shopify-section"><section class="man sup" data-support>
+  <header class="man-hero container">
+    <p class="eyebrow"><a href="/neuraldsp-jp-preview/pages/support">サポート</a> ／ Cortex Control™</p>
+    <h1 class="man-hero__title">ユーザー・マニュアル</h1></header><div class="man-layout container">
+      <nav class="man-toc sup-nav" aria-label="サポート">
+        <details class="man-toc__box" open data-toc-box>
+          <summary class="man-toc__head">サポート</summary><div class="sup-group" id="getting-started"><h3 class="sup-group__h">はじめに</h3><ul><li><a href="/neuraldsp-jp-preview/pages/user-manuals" data-sup-key="/neuraldsp-jp-preview/pages/user-manuals">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-knowledge-base" data-sup-key="knowledge-base">ナレッジベース</a></li><li><a href="/neuraldsp-jp-preview/pages/support-software-downloads" data-sup-key="software-downloads">ソフトウェアのダウンロード</a></li></ul></div>
+<div class="sup-group" id="shopping-guide"><h3 class="sup-group__h">お買い物ガイド</h3><ul><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">配送・送料について</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">ご注文について</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">お支払い方法について</a></li></ul></div>
+<div class="sup-group" id="quad-cortex"><h3 class="sup-group__h">Quad Cortex®</h3><ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual" data-sup-key="/neuraldsp-jp-preview/pages/quad-cortex-manual">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-device-list" data-sup-key="qc-device-list">デバイス一覧</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-serial-number" data-sup-key="qc-serial-number">シリアル番号</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-midi-pc-calculator" data-sup-key="qc-midi-pc-calculator">MIDI PC Calculator</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-faq" data-sup-key="qc-faq">よくある質問（F.A.Q.）</a></li></ul></div>
+<div class="sup-group" id="quad-cortex-mini"><h3 class="sup-group__h">Quad Cortex mini</h3><ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual" data-sup-key="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">ユーザー・マニュアル</a></li></ul></div>
+<div class="sup-group" id="cortex-control"><h3 class="sup-group__h">Cortex Control™</h3><ul><li><a href="/neuraldsp-jp-preview/pages/support-cortex-control-manual" data-sup-key="cortex-control-manual">ユーザー・マニュアル</a></li></ul></div>
+<div class="sup-group" id="nano-cortex"><h3 class="sup-group__h">Nano Cortex®</h3><ul><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual" data-sup-key="/neuraldsp-jp-preview/pages/nano-cortex-manual">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-power-sources" data-sup-key="nano-power-sources">電源について</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-device-list" data-sup-key="nano-device-list">デバイス一覧</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-serial-number" data-sup-key="nano-serial-number">シリアル番号</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-faq" data-sup-key="nano-faq">よくある質問（F.A.Q.）</a></li></ul></div>
+<div class="sup-group" id="troubleshooting"><h3 class="sup-group__h">トラブルシューティング</h3><ul><li><a href="/neuraldsp-jp-preview/pages/support-windows-optimization" data-sup-key="windows-optimization">Windows® 最適化ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-macos-optimization" data-sup-key="macos-optimization">macOS® 最適化ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-forum" data-sup-key="forum">Neural DSP 公式フォーラム</a></li></ul></div>
+</details>
+      </nav>
+      <article class="man-body sup-body"><div>
+<section>
+<div>
+<h3>Cortex Control App</h3>
+<img src="/neuraldsp-jp-preview/assets/sup-d8cf0c59a7.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<p>Cortex Control is a fully integrated desktop application that allows you to manage every feature and setting of your Quad Cortex via USB.</p>
+<p>It provides a clear, intuitive interface for organizing Presets, Neural Captures, Impulse Responses, and device settings, making management faster and more efficient.</p>
+</div>
+</section>
+</div>
+<div>
+<div>
+<div>
+<h3>App Setup</h3>
+<img src="/neuraldsp-jp-preview/assets/sup-c228d7793e.webp" width="1400" height="676" alt="" loading="lazy" decoding="async">
+<h4><strong>INSTALLATION</strong></h4>
+<p>Download the latest version of Cortex Control from our&nbsp;<a href="https://neuraldsp.com/downloads" target="_blank" rel="noopener"><u><strong>official website</strong></u></a>&nbsp;and run the installer to complete the installation process. Cortex Control is available for both macOS&reg; and Windows&reg;.</p>
+<hr />
+<h4><strong>UPDATES</strong></h4>
+<p>To update Cortex Control, download the latest version from the official website and run the installer. There is no need to uninstall the previous version, as your existing files will be automatically overwritten during the installation process.</p>
+<hr />
+<h4><strong>UNINSTALLATION</strong></h4>
+<ul>
+<li>
+<p>On macOS&reg;, uninstall Cortex Control by manually deleting its files from their respective folders.</p>
+</li>
+<li>
+<p>On Windows&reg;, you can uninstall Cortex Control via the Control Panel or by selecting the&nbsp;<em>Remove</em>&nbsp;option in the installer.</p>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<h3>System Requirements</h3>
+<p>Cortex Control requires a Quad Cortex connected to your computer via USB. Standalone operation is not supported.</p>
+<p>Any Windows&reg; or Apple&reg; computer capable of audio processing is supported. On Windows&reg; computers, the Quad Cortex ASIO&reg; audio driver must be installed before using Cortex Control.</p>
+<hr />
+<h4><strong>MACOS&reg; MINIMUM REQUIREMENTS</strong></h4>
+<ul>
+<li>
+<p>Intel Core&reg; i5 (4th generation or higher).</p>
+</li>
+<li>
+<p>Apple&reg; Silicon (M1 or higher).</p>
+</li>
+<li>
+<p>8 GB RAM or more.</p>
+</li>
+<li>
+<p>macOS&reg; 13 Ventura (or higher).</p>
+</li>
+</ul>
+<h4><strong>WINDOWS&reg; MINIMUM REQUIREMENTS</strong></h4>
+<ul>
+<li>
+<p>Intel Core&reg; i5 (4th generation or higher).</p>
+</li>
+<li>
+<p>8 GB RAM or more.</p>
+</li>
+<li>
+<p>Windows&reg; 10 (or higher).</p>
+</li>
+<li>
+<p>Latest Quad Cortex&reg; ASIO&reg; audio driver.</p>
+</li>
+</ul>
+<p>Cortex Control&trade; requires&nbsp;<strong>100 MB</strong>&nbsp;of free storage space.</p>
+</div>
+</div>
+<div>
+<div>
+<h3>File Locations</h3>
+<p>Cortex Control is installed in the default directories unless a custom installation location is selected during setup.</p>
+<hr />
+<h4><strong>MACOS&reg; DEFAULT DIRECTORIES</strong></h4>
+<ul>
+<li>
+<p><strong>Standalone App</strong>: Macintosh HD/Applications/Neural DSP/</p>
+</li>
+<li>
+<p><strong>Settings Files</strong>: &lt;User Folder&gt;/Library/Application Support/Neural DSP/Cortex Control</p>
+</li>
+<li>
+<p><strong>Local Backups</strong>: &lt;User Folder&gt;/Library/Application Support/Neural DSP/Backups</p>
+</li>
+</ul>
+<hr />
+<h4><strong>WINDOWS&reg; DEFAULT DIRECTORIES</strong></h4>
+<ul>
+<li>
+<p><strong>Standalone App</strong>: C:\Program Files\Neural DSP\Cortex Control</p>
+</li>
+<li>
+<p><strong>Settings File</strong>: C:\Users\&lt;Your Profile&gt;\AppData\Roaming\Neural DSP\Cortex Control</p>
+</li>
+<li>
+<p><strong>Local Backups</strong>: C:\Users\&lt;Your Profile&gt;\AppData\Neural DSP\Backups</p>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<h3>App Startup</h3>
+<p>When you first launch Cortex Control, the application checks if a device is connected to your computer via USB.</p>
+<img src="/neuraldsp-jp-preview/assets/sup-44ce44cba6.svg" width="809" height="242" alt="" loading="lazy" decoding="async">
+<p>Connect your device via USB and wait for the application to complete startup.</p>
+<hr />
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Automatic Version Check</h3>
+<p>Cortex Control automatically checks for firmware compatibility upon startup.</p>
+<p>If a version mismatch is detected, a pop-up window will appear with the option to download and install the latest available version.</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<h3>User Interface</h3>
+<p>The Cortex Control user interface provides a streamlined, desktop-based experience for managing every aspect of your Quad Cortex.</p>
+<p>From the main window, you can access The Grid, browse and organize content via the Directory, and adjust device settings.</p>
+<hr />
+<h4><strong>GRID</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-6c810b4ff6.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<p>Cortex Control features an intuitive and&nbsp;<strong>expanded version of The Grid</strong>, giving you a clear overview of the current active Preset. The Grid displays your virtual devices, signal routing, parameter values, active Scene, Tempo, and CPU usage.</p>
+<img src="/neuraldsp-jp-preview/assets/sup-3b102b9d90.svg" width="805" height="108" alt="" loading="lazy" decoding="async">
+<p>You can start building a Preset by&nbsp;<strong>clicking an empty slot</strong>&nbsp;on The Grid to add your first device block from the&nbsp;<strong>Virtual</strong>&nbsp;<strong>Device List</strong>. Additionally, you can&nbsp;<strong>drag-and-drop</strong>&nbsp;devices directly from the Virtual Device List onto The Grid.</p>
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Parameter Editors</h3>
+<p>The Parameter Editors expand or collapse depending on the selected item. The Grid always remains visible to ensure an uninterrupted editing experience.</p>
+</div>
+</div>
+<hr />
+<h4><strong>DIRECTORY</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-870c35aca7.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<p>The Directory provides a complete overview of all your content, including Presets, Neural Captures, Impulse Responses, and Plugin Presets. The Directory is designed for fast navigation, allowing you to browse, search, and manage all factory and user content on your device.</p>
+<img src="/neuraldsp-jp-preview/assets/sup-9ab6917630.svg" width="805" height="145" alt="" loading="lazy" decoding="async">
+<p>From the Directory, you can load items, upload or download content to and from Cortex Cloud, and organize your library using folders, setlists, and subfolders. You can also favorite, rename, duplicate, or delete content directly from the Directory interface.</p>
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Contextual Menus</h3>
+<p>Right-click items on the Directory to quickly access relevant actions while keeping the Directory view visible for seamless content management.</p>
+</div>
+</div>
+<hr />
+<h4><strong>BOTTOM UTILITY BAR</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-5ea930adb6.webp" width="1400" height="39" alt="" loading="lazy" decoding="async">
+<p>The bottom utility bar in Cortex Control provides quick access to essential tools, making it easy to switch between views and adjust settings without leaving The Grid or Directory.</p>
+<ul>
+<li>
+<p><strong>TUNER</strong>: Click to open the Tuner menu.</p>
+</li>
+<li>
+<p><strong>TEMPO</strong>: Click to access the Tempo and Metronome menu. You can set tempo values per Scene, Preset, or globally.</p>
+</li>
+<li>
+<p><strong>BPM</strong>: Displays the current tempo value. Click to enter a custom BPM with your keyboard, or click and drag vertically to adjust it.</p>
+</li>
+<li>
+<p><strong>TAP</strong>: Sets the tempo value by clicking. The BPM is based on the interval between your last two clicks.</p>
+</li>
+<li>
+<p><strong>MIDI</strong>: Click to open the Preset MIDI Out menu.</p>
+</li>
+<li>
+<p><strong>GIG VIEW</strong>: Click to toggle the Gig View on both the device and Cortex Control.</p>
+</li>
+<li>
+<p><strong>CPU</strong>: Toggles the CPU Monitor. When enabled, it displays overall CPU usage per device block and the current bypass state of GLOBAL EQ and INPUT GATES.</p>
+</li>
+<li>
+<p><strong>WINDOW SIZE</strong>: Resizes the Cortex Control window to different window sizes. The app will remember your selection when reopened. Additionally, you can also drag the edges of the window for continuous resizing.</p>
+</li>
+</ul>
+<hr />
+<h4><strong>MASTER VOLUME BEHAVIOR</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-8c9a0d67dc.webp" width="1400" height="275" alt="" loading="lazy" decoding="async">
+<p>The Master Volume Knob in Cortex Control adjusts the overall output level of the connected device.&nbsp;<strong>Click and drag</strong>&nbsp;the knob upward to rotate it clockwise and increase the volume, or drag downward to rotate it counterclockwise and lower the volume.</p>
+<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Master Volume Mismatch</h3>
+<p>The volume level displayed in Cortex Control may not always match the physical Master Volume on your device. When this occurs, the hardware volume wheel is temporarily deactivated to prevent sudden volume changes.</p>
+<p>To re-sync the Master Volume, adjust the volume on your device until it matches the level shown in Cortex Control.</p>
+</div>
+</div>
+<hr />
+<h4><strong>QUAD CORTEX DEVICE NAME</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-046df87f52.svg" width="1005" height="106" alt="" loading="lazy" decoding="async">
+<p>The selected name and hardware type are displayed in the upper-left corner of the Cortex Control app. Click this area to customize the Quad Cortex device name. Press&nbsp;<strong>ENTER</strong>&nbsp;or click anywhere else in the app window to save your changes.</p>
+</div>
+</div>
+<div>
+<div>
+<h3>Neural Capture Version 2</h3>
+<p>Neural Capture is a powerful tool that can learn and replicate the sonic characteristics of any amplifier, cabinet, or overdrive pedal with accuracy and realism.</p>
+<img src="/neuraldsp-jp-preview/assets/sup-45bbd751ac.svg" width="616" height="72" alt="" loading="lazy" decoding="async">
+<p>Neural Capture Version 2 is an advanced evolution of Neural Capture trained via Cortex Cloud. This option provides even higher-resolution Captures, making it especially powerful for touch-sensitive devices like fuzzes, compressors, and certain styles of amps, while still excelling at everything that Neural Capture Version 1 does.</p>
+<p>To create a Neural Capture, you will need to connect an overdrive pedal, mic a cabinet, or connect an amplifier through a reactive load box to your Quad Cortex. Once created, it can be inserted and used as a block on The Grid.</p>
+<hr />
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Tube Amplifier Warning</h3>
+<p>Connecting the&nbsp;<strong>speaker output</strong>&nbsp;of a tube amplifier directly to the Quad Cortex can cause serious damage to both devices. To ensure safe operation:</p>
+<ul>
+<li>
+<p>Use the&nbsp;<strong>D.I. output</strong>&nbsp;of the captured amplifier while keeping it connected to a<strong>&nbsp;</strong>speaker cabinet, or&hellip;</p>
+</li>
+<li>
+<p>Connect a&nbsp;<strong>reactive load box</strong>&nbsp;between the amplifier&rsquo;s speaker output and the Quad Cortex.</p>
+</li>
+</ul>
+</div>
+</div>
+<hr />
+<h4><strong>FEATURE ACCESS</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-a8e02539a5.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<ol>
+<li>
+<p>Open the Cortex Control app and log in to your Neural DSP account.</p>
+</li>
+<li>
+<p>Open the app&rsquo;s contextual menu and select&nbsp;<strong>New Neural Capture</strong>.</p>
+</li>
+<li>
+<p>When prompted, choose&nbsp;<strong>Neural Capture Version 2</strong>&nbsp;to begin the process.</p>
+</li>
+</ol>
+<hr />
+<h4><strong>CAPTURE PROCESS</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-b04a2aa809.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<p>When performing a Neural Capture Version 2 for the first time, Cortex Control may request&nbsp;<strong>permission to access your microphone</strong>. This is required because Cortex Control acts as the bridge between the Cortex Cloud and your connected device. Additionally, Windows&reg; users must install the latest public audio driver for proper functionality.</p>
+<ol>
+<li>
+<p>Connect your devices by following the on-screen instructions. Once in the Neural Capture Calibration menu, set the levels and click&nbsp;<strong>FILL METADATA</strong>.</p>
+</li>
+<li>
+<p>For Neural Capture Version 2, filling in the metadata of your target device in advance helps optimize the training process.</p>
+</li>
+<li>
+<p>Click&nbsp;<strong>START CAPTURE</strong>&nbsp;and wait a few minutes for the process to complete.</p>
+</li>
+<li>
+<p>Once completed, review the results in the A/B TEST menu, then click&nbsp;<strong>SAVE NEURAL CAPTURE</strong>&nbsp;to store it on your device.</p>
+</li>
+</ol>
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Cloud Auto-Save</h3>
+<p>By default, all Neural Capture Version 2 files are automatically saved to the user&rsquo;s Cortex Cloud profile as private items. Neural Capture V2 training is performed in the Cloud, and the user&rsquo;s profile serves as the default storage location so that Quad Cortex can download the captures afterward.</p>
+</div>
+</div>
+<hr />
+<h4><strong>Neural Capture Version 2 F.A.Q.</strong></h4>
+<p>This section addresses the most common questions about Neural Capture Version 2.</p>
+<ul>
+<li>
+<p><strong>Do Neural Capture Version 2 blocks look different on The Grid?</strong></p>
+</li>
+</ul>
+<p>Version 2 blocks feature a distinct double-layered contour, making them easier to identify on The Grid compared to Version 1. Both versions of Neural Capture&trade; blocks share the same parameter editor layout.</p>
+<ul>
+<li>
+<p><strong>How many Captures V2 sessions can be performed daily?</strong></p>
+</li>
+</ul>
+<p>Each user can currently perform up to 40 Neural Capture Version 2 sessions per day.</p>
+<ul>
+<li>
+<p><strong>How long do Neural Capture Version 2 sessions take to complete?</strong></p>
+</li>
+</ul>
+<p>Each session typically takes around 10 minutes to complete.</p>
+<ul>
+<li>
+<p><strong>Where is the &ldquo;Auto-Set&rdquo; switch?</strong></p>
+</li>
+</ul>
+<p>The &ldquo;Auto-Set&rdquo; switch has been removed from both Neural Capture Version 1 and Version 2 workflows. Tooltips have been added to the IN 1 and IN 2 parameters in the Neural Capture calibration menu, guiding how to configure optimal settings before starting the capture process.</p>
+<ul>
+<li>
+<p><strong>I keep getting the message &ldquo;</strong><em><strong>There was an issue with the recorded audio</strong></em><strong>&rdquo;. What can I do?</strong></p>
+</li>
+</ul>
+<p>First, ensure that all cables are connected correctly as shown in the Connection Diagram and that Cortex Control has the necessary microphone permissions. You should also confirm that the macOS Voice Isolation feature is disabled in the Control Center. Additionally, remember that third-party applications using your audio devices in the background may interfere with Neural Capture Version 2. If the issue persists, please contact Support for further assistance.</p>
+<ul>
+<li>
+<p><strong>Does Neural Capture Version 2 support Compressor Devices?</strong></p>
+</li>
+</ul>
+<p>Yes. Neural Capture Version 2 can successfully capture compressor devices. However, based on our internal tests, captures made on compressors with aggressive threshold settings and long release times may start producing results that differ from the original hardware signal. Users are encouraged to experiment with different settings to achieve the most accurate results.</p>
+<ul>
+<li>
+<p><strong>How does gain metadata work with Compressor Devices?</strong></p>
+</li>
+</ul>
+<p>Gain estimation is based on the device&rsquo;s dynamic range and the amount of harmonic content it produces. This method applies to compressors as well. However, since compressors typically generate less harmonic content than high-gain amplifiers or fuzz pedals, their estimated gain values will appear lower.</p>
+<ul>
+<li>
+<p><strong>My recently made Capture does not sound as expected. Is there any way to improve it?</strong></p>
+</li>
+</ul>
+<p>Neural Capture Version 2 achieves greater accuracy compared to Neural Capture Version 1, especially in reproducing dynamic nuances and subtle tonal details.</p>
+<p>If you find that a Capture does not have as much gain as you would like, it is best to create a new Capture with higher gain settings on the original device rather than boosting the block parameters (for example, setting its GAIN to +24dB). This approach ensures more authentic results.</p>
+<p>If you experience issues with your Neural Capture Version 2 devices, we recommend performing the capture again to ensure optimal results.</p>
+</div>
+</div>
+<div>
+<div>
+<h3>User Content Transfer</h3>
+<p>You can quickly import and organize your plugin Presets on the Quad Cortex via Cortex Control.</p>
+<hr />
+<h4><strong>PLUGIN PRESETS TRANSFER</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-48fe6248e6.svg" width="1005" height="239" alt="" loading="lazy" decoding="async">
+<p>To import user plugin Presets, simply&nbsp;<strong>drag-and-drop</strong>&nbsp;the corresponding XML files directly into the User Presets area of the Cortex Control interface. Third-party Impulse Responses (IRs) used in plugin presets are&nbsp;<strong>automatically imported</strong>&nbsp;during the transfer.</p>
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Legacy Plugin Presets Importing</h3>
+<p>Legacy user Presets must be resaved in their respective Plugin&nbsp;<strong>X</strong>&nbsp;<strong>versions</strong>&nbsp;before they can be imported.</p>
+</div>
+</div>
+<hr />
+<h4><strong>IMPULSE RESPONSES TRANSFER</strong></h4>
+<img src="/neuraldsp-jp-preview/assets/sup-cd3839ab3b.svg" width="1005" height="239" alt="" loading="lazy" decoding="async">
+<p>To import Impulse Responses (IRs), simply&nbsp;<strong>drag-and-drop</strong>&nbsp;the corresponding WAV files directly into the IRs Library in the Cortex Control interface.</p>
+<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>Impulse Response Truncation</h3>
+<p>Any compatible Impulse Response file (WAV) can be uploaded to Cortex Cloud regardless of its original length. Once uploaded, files are automatically resized to 1024 samples (approximately 21 ms).</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<h3>Local Backups</h3>
+<p>Local backups in Cortex Control are complete snapshots of your device content and settings stored on your computer. A backup includes all Presets, Neural Captures, impulse responses, Setlists, and device configurations, allowing you to restore your Quad Cortex to a previous state at any time.</p>
+<img src="/neuraldsp-jp-preview/assets/sup-7509772b96.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<p>Local backups are saved directly to your computer&rsquo;s storage, so they do not require an internet connection. You can create as many backups as your available storage allows.</p>
+<hr />
+<h4><strong>BACKUP OPTIONS</strong></h4>
+<ul>
+<li>
+<p><strong>SEARCH BACKUP</strong>: Opens the folder on your computer where local backups are stored.</p>
+</li>
+<li>
+<p><strong>EDIT BACKUP</strong>: Renames the selected backup.</p>
+</li>
+<li>
+<p><strong>UPDATE BACKUP</strong>: Updates an existing backup with the current content and settings from your device.</p>
+</li>
+<li>
+<p><strong>DOWNLOAD BACKUP</strong>: Restores the selected backup to your device, replacing its current content.</p>
+</li>
+<li>
+<p><strong>DELETE BACKUP</strong>: Permanently removes the selected backup from your computer.</p>
+</li>
+</ul>
+<hr />
+<h4><strong>LOCAL BACKUP DIRECTORIES</strong></h4>
+<ul>
+<li>
+<p><strong>MACOS&reg;</strong>: &lt;User Folder&gt;/Library/Application Support/Neural DSP/Backups</p>
+</li>
+<li>
+<p><strong>WINDOWS&reg;</strong>: C:\Users\&lt;Your Profile&gt;\AppData\Neural DSP\Backups</p>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<h3>CorOS Updates via USB</h3>
+<p>Keeping Cortex Control and Quad Cortex up to date ensures optimal functionality. To update your Quad Cortex via USB:</p>
+<ol>
+<li>
+<p>Go to&nbsp;<strong>Device Settings &gt; Device Updates</strong>&nbsp;and click&nbsp;<strong>Check for Updates</strong>.</p>
+</li>
+<li>
+<p>If an update is available, Cortex Control will automatically transfer the CorOS update to your device via USB.</p>
+</li>
+<li>
+<p>For faster installation, we recommend updating over<strong>&nbsp;Wi-Fi</strong>. To switch methods, cancel the USB transfer, disconnect your device from the computer, and restart the update directly on your device.</p>
+</li>
+</ol>
+<hr />
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div>
+<h3>During a CorOS Update...</h3>
+<ul>
+<li>
+<p>The touchscreen and footswitches will be temporarily disabled.</p>
+</li>
+<li>
+<p>Audio processing will be unavailable.</p>
+</li>
+<li>
+<p>Do not remove the power cable or turn off your device.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div>
+<h3>Keyboard Shortcuts</h3>
+<p>Cortex Control has a range of keyboard shortcuts designed to speed up navigation and streamline editing.</p>
+<hr />
+<h4><strong>GLOBAL SHORTCUTS</strong></h4>
+<p><strong>SHOW GRID<br />&bull; MacOS&reg;</strong>: CMD + 1<br /><strong>&bull; Windows&reg;</strong>: CTRL + 1</p>
+<p><strong>SHOW DIRECTORY<br />&bull; MacOS&reg;</strong>: CMD + 2<br /><strong>&bull; Windows&reg;</strong>: CTRL + 2</p>
+<p><strong>RESIZE APP WINDOW<br />&bull; MacOS&reg;</strong>: CMD + 7/8/9<br /><strong>&bull; Windows&reg;</strong>: CTRL + 7/8/9</p>
+<p><strong>UNDO ACTION<br />&bull; MacOS&reg;</strong>: CMD + Z<br /><strong>&bull; Windows&reg;</strong>: CTRL + Z</p>
+<p><strong>REDO ACTION<br />&bull; MacOS&reg;</strong>: SHIFT + CMD + Z<br /><strong>&bull; Windows&reg;</strong>: SHIFT + CTRL + Z</p>
+<p><strong>COPY<br />&bull; MacOS&reg;</strong>: CMD + C<br /><strong>&bull; Windows&reg;</strong>: CTRL + C</p>
+<p><strong>PASTE<br />&bull; MacOS&reg;</strong>: CMD + V<br /><strong>&bull; Windows&reg;</strong>: CTRL + V</p>
+<hr />
+<h4><strong>GRID SHORTCUTS</strong></h4>
+<p><strong>GRID SLOT NAVIGATION<br />&bull; MacOS&reg;</strong>: LEFT, UP, RIGHT, DOWN ARROWS<br /><strong>&bull; Windows&reg;</strong>: LEFT, UP, RIGHT, DOWN ARROWS</p>
+<p><strong>NEW PRESET<br />&bull; MacOS&reg;</strong>: CMD + N<br /><strong>&bull; Windows&reg;</strong>: CTRL + N</p>
+<p><strong>SAVE PRESET<br />&bull; MacOS&reg;</strong>: CMD + S<br /><strong>&bull; Windows&reg;</strong>: CTRL + S</p>
+<p><strong>SAVE AS&hellip;<br />&bull; MacOS&reg;</strong>: SHIFT + CMD + S<br /><strong>&bull; Windows&reg;</strong>: SHIFT + CTRL + S</p>
+<p><strong>SCENE RECALL<br />&bull; MacOS&reg;</strong>: OPTION + 1, 2, 3&hellip; 8.<br /><strong>&bull; Windows&reg;</strong>: ALT + 1, 2, 3&hellip; 8.</p>
+<p><strong>EDIT USER PRESET DETAILS<br />&bull; MacOS&reg;</strong>: CMD + E<br /><strong>&bull; Windows&reg;</strong>: CTRL + E</p>
+<p><strong>TOGGLE GIG VIEW<br />&bull; MacOS&reg;</strong>: CMD + G<br /><strong>&bull; Windows&reg;</strong>: CTRL + G</p>
+<p><strong>PRESET MIDI OUT<br />&bull; MacOS&reg;</strong>: SHIFT + CMD + M<br /><strong>&bull; Windows&reg;</strong>: SHIFT + CTRL + M</p>
+<p><strong>SELECTED BLOCK BYPASS TOGGLE<br />&bull; MacOS&reg;</strong>: B<br /><strong>&bull; Windows&reg;</strong>: B</p>
+<p><strong>BLOCK HOVER BYPASS<br />&bull; MacOS&reg;</strong>: MOUSE HOVER + B<br /><strong>&bull; Windows&reg;</strong>: MOUSE HOVER + B</p>
+<p><strong>REMOVE SELECTED BLOCK<br />&bull; MacOS&reg;</strong>: BACKSPACE<br /><strong>&bull; Windows&reg;</strong>: BACKSPACE</p>
+<hr />
+<h4><strong>VIRTUAL DEVICE LIST SHORTCUTS</strong></h4>
+<p><strong>TOGGLE DEVICE LIST<br />&bull; MacOS&reg;</strong>: CMD + DOT<br /><strong>&bull; Windows&reg;</strong>: CTRL + DOT</p>
+<p><strong>PREVIOUS VIRTUAL DEVICE<br />&bull; MacOS&reg;</strong>: CMD + ARROW UP<br /><strong>&bull; Windows&reg;</strong>: CTRL + ARROW UP</p>
+<p><strong>NEXT VIRTUAL DEVICE<br />&bull; MacOS&reg;</strong>: CMD + ARROW DOWN<br /><strong>&bull; Windows&reg;</strong>: CTRL + ARROW DOWN</p>
+<hr />
+<h4><strong>DIRECTORY SHORTCUTS</strong></h4>
+<p><strong>SEARCH ITEM<br />&bull; MacOS&reg;</strong>: CMD + F<br /><strong>&bull; Windows&reg;</strong>: CTRL + F</p>
+<p><strong>LOAD SELECTED ITEM ON THE GRID<br />&bull; MacOS&reg;</strong>: ENTER<br /><strong>&bull; Windows&reg;</strong>: ENTER</p>
+<hr />
+<h4><strong>LOOPER X SHORTCUTS</strong></h4>
+<p><strong>RECORD<br />&bull; MacOS&reg;</strong>: OPTION + 1<br /><strong>&bull; Windows&reg;</strong>: ALT + 1</p>
+<p><strong>PLAY/STOP<br />&bull; MacOS&reg;</strong>: OPTION + 2<br /><strong>&bull; Windows&reg;</strong>: ALT + 2</p>
+<p><strong>REVERSE<br />&bull; MacOS&reg;</strong>: OPTION + 3<br /><strong>&bull; Windows&reg;</strong>: ALT + 3</p>
+<p><strong>UNDO<br />&bull; MacOS&reg;</strong>: OPTION + 4<br /><strong>&bull; Windows&reg;</strong>: ALT + 4</p>
+<p><strong>DUPLICATE<br />&bull; MacOS&reg;</strong>: OPTION + 5<br /><strong>&bull; Windows&reg;</strong>: ALT + 5</p>
+<p><strong>ONE SHOT<br />&bull; MacOS&reg;</strong>: OPTION + 6<br /><strong>&bull; Windows&reg;</strong>: ALT + 6</p>
+<p><strong>HALF SPEED<br />&bull; MacOS&reg;</strong>: OPTION + 7<br /><strong>&bull; Windows&reg;</strong>: ALT + 7</p>
+<p><strong>PUNCH IN/OUT<br />&bull; MacOS&reg;</strong>: OPTION + 8<br /><strong>&bull; Windows&reg;</strong>: ALT + 8</p>
+</div>
+</div>
+</div>
+</article>
+    </div><div class="container">
+    <div class="sup-help">
+      <div><h2 class="sup-help__h">解決しない場合は</h2><p>お問い合わせフォームからご連絡ください。担当者よりご案内いたします。</p></div>
+      <a class="btn btn--primary" href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling, key = "cortex-control-manual";
+    root.querySelectorAll('[data-sup-key]').forEach(function (a) { if (a.dataset.supKey === key) a.setAttribute('aria-current', 'page'); });
+    var box = root.querySelector('[data-toc-box]');
+    if (box && matchMedia('(max-width: 1000px)').matches) box.open = false; /* phones: the support list folds away above the article */
+  })();
+</script>
+
+</div>
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="/neuraldsp-jp-preview/">
+          <img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26" loading="lazy">
+          <span class="logo__region">JAPAN</span>
+        </a></div><div >
+          <h4>製品</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/products/nano-cortex">Nano Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex">Quad Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">Quad Cortex mini</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Quad Cortex + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-plugin">Quad Cortex mini + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/accessory">Accessory</a></li></ul>
+        </div><div >
+          <h4>サポート</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual">Quad Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">Quad Cortex mini マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual">Nano Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide">お買い物ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-faq">Quad Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-faq">Nano Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support#troubleshooting">トラブルシューティング</a></li><li><a href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a></li></ul>
+        </div><div >
+          <h4>法的事項</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/terms-of-service">利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/hardware-warranty-policy">保証ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/refund-policy">返金ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/terms-of-use-cortex-cloud">Cortex Cloud 利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/privacy-policy">プライバシーポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/legal-notice">特定商取引法に基づく表記</a></li></ul>
+        </div></div>
+
+    <div class="site-footer__bottom">
+      <div class="social"><a class="icon-btn" href="https://x.com/NeuraldspJapan" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="icon-btn" href="https://www.youtube.com/channel/UCjLErxPQl71bralJAH8K_9w" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a class="icon-btn" href="https://lin.ee/Ayk4amH7" aria-label="LINE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.5 14.2 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2 -.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a></div><ul class="payment-icons" aria-label="お支払い方法"><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">visa</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">master</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">american_express</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">jcb</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">apple_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">google_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">shopify_pay</text></svg></li></ul><span class="site-footer__copy">© 2026 Neural DSP 日本公式オンラインストア, All rights reserved.</span>
+    </div><p class="site-footer__legal">Neural DSP®, Neural Capture®, Capture®, Quad Cortex®, Archetype®, Algorithmically Perfect®, and Nameless® are registered trademarks of Neural DSP Technologies Oy.</p></div>
+</footer>
+
+
+</div>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js"></script>
+</body>
+</html>

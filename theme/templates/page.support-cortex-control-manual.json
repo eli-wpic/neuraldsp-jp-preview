@@ -1,0 +1,18 @@
+/*
+ * Support article page (imported from the help centre). Create a page with handle support-cortex-control-manual and this template.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nd-support",
+      "settings": {
+        "article": "cortex-control-manual",
+        "group": "Cortex Control™",
+        "title": "ユーザー・マニュアル"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

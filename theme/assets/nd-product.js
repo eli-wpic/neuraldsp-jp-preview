@@ -102,6 +102,7 @@ function initCollapse(root) {
 }
 
 function init(root) {
+  if (!$('[data-buy-form]', root)) { initGallery(root); initFilm(root); initCollapse(root); return; } // no cart on bundle info pages (photos, film, description only)
   const data = JSON.parse($('[data-product-json]', root).textContent);
   const S = data.strings;
   const state = {
@@ -213,7 +214,7 @@ function init(root) {
       btn.disabled = false;
     }
   };
-  $('[data-buy-form]', root).addEventListener('submit', (e) => { e.preventDefault(); go(false, $('[data-add]', root)); });
+  $('[data-buy-form]', root)?.addEventListener('submit', (e) => { e.preventDefault(); go(false, $('[data-add]', root)); });
   $$('[data-buy-now]', root).forEach((b) => b.addEventListener('click', () => go(true, b)));
 
   function render() {

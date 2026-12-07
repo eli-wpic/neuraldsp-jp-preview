@@ -990,7 +990,7 @@ t = p.read_text()
 if 'plug-tags' not in t:
     t = t.replace('<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>', '{%- if s.heading != blank -%}<h2 id="PluginsTitle-{{ section.id }}">{{ s.heading }}</h2>{%- endif -%}')
     t = t.replace('<p class="compat">{{ s.compat_label }}：Quad Cortex ／ Quad Cortex mini <span>（Nano Cortex {{ s.not_supported }}）</span></p>',
-        '<ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: \'対応\' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>\n'
+        '<ul class="plug-tags" aria-label="{{ s.compat_label | escape }}"><li>Quad Cortex ／ Quad Cortex mini {{ s.compat_word | default: \'対応\' }}</li>{%- if s.bundle_only_label != blank -%}<li class="is-bundle">{{ s.bundle_only_label }}</li>{%- endif -%}</ul>\n'
         '            <p class="compat-note">Nano Cortex {{ s.not_supported }}{%- if s.bundle_only_note != blank -%}・{{ s.bundle_only_note }}{%- endif -%}</p>')
     # category mode (A/B): genre tabs or Archetype / Non-Archetype / Bass; ?cat=type|genre overrides for testing
     t = t.replace('''        "tones": [''', '''        "mode": {{ s.category_mode | default: 'genre' | json }},
@@ -1044,7 +1044,8 @@ for tpl in ('page.quadcortex-plugin-bundle', 'page.quadcortex-mini-plugin-bundle
 css = '''
 /* plugin rows: compatibility + bundle-only tags (lined boxes, no fill — never coloured) */
 .plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
-.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; background: none; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags li { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px; background: none; border: 1px solid rgba(var(--ink-rgb), .32); color: var(--text-hi); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .02em; line-height: 1.3; } /* same outline as the 14日間無料体験 button */
+html[data-scheme="light"] .plug-tags li { color: var(--text); border-color: rgba(17, 18, 20, .3); }
 .plug-tags svg { width: 12px; height: 12px; flex: none; }
 .plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }
 '''
@@ -1295,3 +1296,443 @@ assert (THEME / 'snippets/nd-3d-models.liquid').exists()
 bad = [f.name for f in (THEME / 'assets').iterdir() if f.suffix.lower() in ('.glb', '.gltf', '.hdr', '.usdz')]
 assert not bad, f'Shopify refuses these in a theme: {bad}'
 print('round 36 ok')
+
+# ---- round 37: product pages show the real product photos, not 3D renders (Eli, Dec 8 2026). Each view button shows its photo;
+#      the photo drifts gently while the page scrolls. The homepage 3D story is unchanged. ----
+p = THEME / 'sections/main-product.liquid'
+t = p.read_text()
+a = t.find('          <div class="pdp-3d__stage nd-viewer__stage" data-3d-stage')
+if a != -1:
+    b = t.index('          {%- liquid\n            assign film_id', a)
+    t = t[:a] + '''          {%- case s.model -%}
+            {%- when 'mini' -%}{%- assign shots = 'mini-photo-2.webp,mini-top.webp,mini-photo-1.webp,mini-photo-4.webp,mini-three-quarter-1600.webp' -%}
+            {%- when 'nano' -%}{%- assign shots = 'nano-photo-1.webp,nano-top.webp,nano-photo-3.webp,nano-photo-2.webp,nano-three-quarter-1600.webp' -%}
+            {%- else -%}{%- assign shots = 'qc-photo-1.webp,qc-screen.webp,qc-photo-3.webp,qc-photo-5.webp,qc-three-quarter-1600.webp' -%}
+          {%- endcase -%}
+          {%- if s.view_photos != blank -%}{%- assign shots = s.view_photos -%}{%- endif -%}
+          {%- assign shot_list = shots | remove: ' ' | split: ',' -%}
+          <div class="pdp-3d__stage pdp-shots" data-shots-stage>
+            {%- for f in shot_list -%}
+              <figure class="pdp-shot{% if forloop.first %} is-on{% endif %}" data-shot="{{ forloop.index0 }}"><img src="{{ f | asset_url }}" alt="{{ product.title | escape }}" width="1800" height="1200"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></figure>
+            {%- endfor -%}
+          </div>
+''' + t[b:]
+    t = t.replace('''{%- if section.settings.media_mode == '3d' -%}<script type="module" src="{{ 'nd-3d.js' | asset_url }}"></script>{%- endif -%}''',
+                  '''{%- if section.settings.media_mode == '3d' -%}<script src="{{ 'nd-shots.js' | asset_url }}" defer></script>{%- endif -%}''')
+    t = t.replace('{ "value": "gallery", "label": "Photo gallery" }, { "value": "3d", "label": "3D model + photos" }',
+                  '{ "value": "gallery", "label": "Photo gallery" }, { "value": "3d", "label": "Photo per view button + photos" }')
+    t = t.replace('    { "type": "text", "id": "view_labels",',
+                  '    { "type": "text", "id": "view_photos", "label": "Photo for each view button (theme asset file names, comma separated, same order as the buttons)", "info": "Leave empty for the default product photos." },\n    { "type": "text", "id": "view_labels",', 1)
+    p.write_text(t)
+assert 'data-shots-stage' in t and 'data-3d-stage' not in t and 'nd-shots.js' in t
+css = '''
+/* product photo per view button (no 3D renders on product pages): crossfade + rise on change, gentle drift while scrolling */
+.pdp-shots { --sp: 0; }
+.pdp-shot { position: absolute; inset: 110px var(--gutter) 110px; margin: 0; display: grid; place-items: center; opacity: 0; transition: opacity .6s var(--ease-out); pointer-events: none; }
+.pdp-shot.is-on { opacity: 1; }
+.pdp-shot img { width: auto; height: auto; max-width: min(80%, 920px); max-height: 100%; object-fit: contain; filter: drop-shadow(0 34px 34px rgba(0, 0, 0, .55));
+  translate: 0 calc((.5 - var(--sp)) * 40px); scale: calc(1.03 - var(--sp) * .06); transition: translate .5s var(--ease-out), scale .5s var(--ease-out); }
+.pdp-shot.is-on img { animation: nd-shot-in .8s var(--ease-out) both; }
+@keyframes nd-shot-in { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+@media (max-width: 1000px) { .pdp-shot { inset: 64px var(--gutter) 84px; } .pdp-shot img { max-width: 92%; } }
+@media (prefers-reduced-motion: reduce) { .pdp-shot img { translate: none; scale: none; animation: none !important; } }
+html[data-scheme="light"] .pdp-shot img { filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .22)); }
+'''
+p = THEME / 'assets/nd-product.css'
+t = p.read_text()
+if '.pdp-shots' not in t: p.write_text(t + css)
+js = '''/* Product pages: one real product photo per view button (no 3D renders). The caption follows the button;
+   while the page scrolls the photo drifts and settles a little (none for reduced motion). */
+(function () {
+  document.querySelectorAll('[data-shots-stage]').forEach(function (stage) {
+    var sec = stage.closest('[data-3d="viewer"]') || stage.parentNode;
+    var shots = [].slice.call(stage.querySelectorAll('[data-shot]'));
+    var btns = [].slice.call(sec.querySelectorAll('[data-view]'));
+    var cap = sec.querySelector('[data-view-caption]');
+    function set(i) {
+      var k = Math.min(i, shots.length - 1);
+      shots.forEach(function (s, j) { s.classList.toggle('is-on', j === k); });
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+      if (cap) {
+        var t = cap.querySelector('[data-view-title]'), x = cap.querySelector('[data-view-text]');
+        if (t) t.textContent = (btns[i] && btns[i].dataset.title) || '';
+        if (x) x.textContent = (btns[i] && btns[i].dataset.caption) || '';
+      }
+    }
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { set(i); }); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var wrap = stage.closest('.pdp-wrap') || sec, raf = 0;
+    function upd() {
+      raf = 0;
+      var r = wrap.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+      stage.style.setProperty('--sp', p.toFixed(4));
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  });
+})();
+'''
+(THEME / 'assets/nd-shots.js').write_text(js)
+print('round 37 ok')
+
+# ---- round 38: plugin bundle product pages (QC/mini + plugin) are information only: no 本体を選ぶ selector, no cart.
+#      Bundle explanation + 詳しく見る (scrolls to the details below), then buttons to buy on the Quad Cortex / mini page
+#      with this plugin pre-selected (?plugin=<code>) (Eli, Dec 8 2026). ----
+p = THEME / 'sections/main-product.liquid'
+t = p.read_text()
+if 'bundle-info' not in t:
+    a = t.index("      {%- if s.hardware_choices.count > 1 or s.hardware_choices.count == 1 and s.soon_label != blank -%}")
+    b = t.index("      {%- if s.show_bundles and s.bundles.count > 0 -%}", a)
+    old_hw = t[a:b]
+    new = '''      {%- assign info_only = false -%}
+      {%- if s.hardware_choices.count > 1 -%}{%- assign info_only = true -%}{%- endif -%}
+      {%- if info_only -%}
+        {%- assign plug_code = s.hardware_choices.first.handle | split: '-' | last -%}
+        <a class="btn btn--outline btn--nochev bundle-more" href="#BundleDetails-{{ section.id }}" data-bundle-more>{{ s.details_label | default: '詳しく見る' }}</a>
+        <hr>
+        <div class="bundle-info">
+          <h2 class="buy__h">{{ s.bundle_info_heading | default: 'セット販売について' }}</h2>
+          <p class="buy__sub">{{ s.bundle_info_text | default: 'このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。' }}</p>
+        </div>
+        <div class="bundle-go">
+          {%- for h in s.hardware_choices -%}
+            {%- liquid
+              if h.handle contains 'mini'
+                assign hw_name = 'Quad Cortex mini'
+                assign hw_url = all_products['quad-cortex-mini'].url | default: '/products/quad-cortex-mini'
+              else
+                assign hw_name = 'Quad Cortex'
+                assign hw_url = all_products['quad-cortex'].url | default: '/products/quad-cortex'
+              endif
+            -%}
+            <a class="btn {% if forloop.first %}btn--primary{% else %}btn--outline{% endif %} btn--nochev bundle-go__btn" href="{{ hw_url }}?plugin={{ plug_code }}">
+              <span>{{ hw_name }} {{ s.bundle_go_label | default: 'のページで購入' }}</span>
+              <span class="yen">{% render 'nd-price', price: h.price, compare: h.compare_at_price %}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+''' + old_hw.replace('      {%- if s.hardware_choices.count > 1 or s.hardware_choices.count == 1 and s.soon_label != blank -%}', '      {%- if s.hardware_choices.count == 1 and s.soon_label != blank -%}', 1) + '''      {%- endif -%}
+
+'''
+    t = t[:a] + new + t[b:]
+    # no total / cart / sticky bar on information-only bundle pages
+    a = t.index('      <hr>\n      <div class="total">')
+    b = t.index('      {%- endform -%}', a) + len('      {%- endform -%}')
+    t = t[:a] + '      {%- unless info_only -%}\n' + t[a:b] + '\n      {%- endunless -%}' + t[b:]
+    t = t.replace('  <div class="sticky-buy" data-sticky inert>', '  {%- unless info_only -%}\n  <div class="sticky-buy" data-sticky inert>', 1)
+    a = t.index('  {%- unless info_only -%}\n  <div class="sticky-buy"')
+    b = t.index('  </div>\n  </div>\n', a) + len('  </div>\n  </div>\n')
+    t = t[:b] + '  {%- endunless -%}\n' + t[b:]
+    t = t.replace('</div>\n{%- if section.settings.media_mode == \'3d\' -%}', '</div>\n<span id="BundleDetails-{{ section.id }}" class="bundle-anchor" aria-hidden="true"></span>\n{%- if section.settings.media_mode == \'3d\' -%}', 1)
+    t = t.replace('    { "type": "text", "id": "hardware_heading", "label": "Heading", "default": "本体を選ぶ" },',
+        '    { "type": "text", "id": "hardware_heading", "label": "Heading", "default": "本体を選ぶ" },\n'
+        '    { "type": "paragraph", "content": "Plugin bundle pages (2 hardware choices) show no selector or cart: the bundle explanation and buttons to buy on the Quad Cortex / mini page with the plugin pre-selected." },\n'
+        '    { "type": "text", "id": "details_label", "label": "Bundle page: details button", "default": "詳しく見る" },\n'
+        '    { "type": "text", "id": "bundle_info_heading", "label": "Bundle page: heading", "default": "セット販売について" },\n'
+        '    { "type": "textarea", "id": "bundle_info_text", "label": "Bundle page: explanation", "default": "このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。" },\n'
+        '    { "type": "text", "id": "bundle_go_label", "label": "Bundle page: buy button (after the hardware name)", "default": "のページで購入" },', 1)
+    p.write_text(t)
+assert 'bundle-info' in t and t.count('{%- unless info_only -%}') == 2
+css = '''
+/* plugin bundle pages: information only — explanation + buttons to buy on the hardware page */
+.bundle-more { justify-self: start; }
+.bundle-go { display: grid; gap: 10px; }
+.bundle-go__btn { width: 100%; justify-content: space-between; gap: 16px; }
+.bundle-go__btn .yen { font-weight: 600; opacity: .85; }
+.bundle-anchor { display: block; height: 0; scroll-margin-top: 80px; }
+'''
+p = THEME / 'assets/nd-product.css'
+t = p.read_text()
+if '.bundle-go' not in t: p.write_text(t + css)
+p = THEME / 'assets/nd-product.js'
+t = p.read_text()
+if 'no cart on bundle info pages' not in t:
+    t = t.replace('''function init(root) {
+  const data = JSON.parse($('[data-product-json]', root).textContent);
+  const S = data.strings;
+  const state = {
+    variant: data.variants.find((v) => String(v.id) === $('[data-variant-input]', root).value) || data.variants[0],''', '''function init(root) {
+  if (!$('[data-buy-form]', root)) { initGallery(root); initFilm(root); initCollapse(root); return; } // no cart on bundle info pages (photos, film, description only)
+  const data = JSON.parse($('[data-product-json]', root).textContent);
+  const S = data.strings;
+  const state = {
+    variant: data.variants.find((v) => String(v.id) === $('[data-variant-input]', root).value) || data.variants[0],''', 1)
+    assert 'no cart on bundle info pages' in t
+    p.write_text(t)
+print('round 38 ok')
+
+# ---- round 39: manual drawings on the dark site: no white boxes. Line drawings (black lines on white) turn into white lines
+#      on the page colour inside an outlined frame; colour screenshots keep their colours in the same frame (Eli, Dec 8 2026). ----
+p = THEME / 'sections/nd-manual.liquid'
+t = p.read_text()
+if 'man-fig--line' not in t:
+    t = t.replace('{% schema %}', '''<script>
+  /* line drawing = mostly white, almost no colour → mark it so dark mode can draw it as white lines (images are theme assets, same origin) */
+  (function () {
+    function test(img) {
+      try {
+        var c = document.createElement('canvas'), w = c.width = 48, h = c.height = Math.max(1, Math.round(48 * img.naturalHeight / img.naturalWidth));
+        var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h).data, white = 0, colour = 0, n = d.length / 4;
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          if (a < 24 || mn > 225) { white++; continue; } /* transparent counts as paper */
+          if (mx - mn > 40) colour++;
+        }
+        if (white / n > 0.55 && colour / n < 0.08) img.closest('.man-fig').classList.add('man-fig--line');
+      } catch (e) {}
+    }
+    document.querySelectorAll('.man-fig img').forEach(function (img) {
+      if (img.complete && img.naturalWidth) test(img); else img.addEventListener('load', function () { test(img); }, { once: true });
+    });
+  })();
+</script>
+{% schema %}''', 1)
+    p.write_text(t)
+css = '''
+/* manual figures: outlined frame instead of a white box on the dark site; line drawings become white lines */
+html:not([data-scheme="light"]) .man-fig { background: none; border: 1px solid rgba(var(--ink-rgb), .18); }
+html:not([data-scheme="light"]) .man-fig:not(.man-fig--line) img { border-radius: 6px; }
+html:not([data-scheme="light"]) .man-fig--line img { filter: invert(1) hue-rotate(180deg) brightness(1.35); }
+html[data-scheme="light"] .man-fig { border: 1px solid rgba(17, 18, 20, .14); }
+'''
+p = THEME / 'assets/nd-sections.css'
+t = p.read_text()
+if 'man-fig--line' not in t: p.write_text(t + css)
+print('round 39 ok')
+
+# ---- round 40: support centre in the theme (articles imported from the old help-centre app by tools/build_support.py),
+#      menu links to the app (/a/support/...) mapped to our pages, and links to the live store made relative (Eli, Dec 8 2026) ----
+for f in ('sections/nd-support.liquid', 'snippets/nd-support-index.liquid', 'snippets/nd-support-linkmap.liquid', 'templates/page.support.json'):
+    assert (THEME / f).exists(), f'missing {f}: run tools/build_support.py <theme>'
+for f in ('sections/footer.liquid', 'sections/header.liquid'):
+    p = THEME / f
+    t = p.read_text()
+    for v in ('link.url', 'child.url', 'grandchild.url', 'href'):
+        t = t.replace('href="{{ ' + v + ' }}"', 'href="{% render \'nd-support-linkmap\', url: ' + v + ' %}"')
+    p.write_text(t)
+live = re.compile(r'https?://(?:www\.)?neuraldsp\.jp(?![\w.-]|/cdn/)(/[^"\'\s<>\\)]*)?')
+for d in ('templates', 'sections', 'snippets'):
+    for p in (THEME / d).iterdir():
+        if p.suffix not in ('.json', '.liquid') or p.name == 'nd-support-linkmap.liquid': continue
+        t = p.read_text()
+        n = live.sub(lambda m: m.group(1) or '/', t)
+        n = n.replace('href="/a/support/support-category/troubleshooting', 'href="/pages/support#troubleshooting').replace('href="/a/support/support-category/shopping-guide', 'href="/pages/shopping-guide')
+        if n != t: p.write_text(n)
+css = '''
+/* support centre (imported help articles) — same layout as the manuals */
+.sup .eyebrow a { color: inherit; text-decoration: none; }
+.sup .eyebrow a:hover { color: var(--text); }
+.sup-group + .sup-group { margin-top: 18px; }
+.sup-group__h { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; color: var(--text-3); }
+.sup-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sup-group a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text-2); font-size: var(--fs-s); text-decoration: none; }
+.sup-group a:hover { color: var(--text); background: rgba(var(--ink-rgb), .05); }
+.sup-group a[aria-current="page"] { color: var(--text-hi); background: rgba(var(--ink-rgb), .08); font-weight: 600; }
+.sup-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-bottom: 24px; }
+.sup-hub .sup-group { margin: 0; padding: 22px 20px; border: 1px solid rgba(var(--ink-rgb), .16); border-radius: 14px; scroll-margin-top: 90px; }
+.sup-hub .sup-group__h { font-size: var(--fs-m); color: var(--text-hi); letter-spacing: 0; margin-bottom: 12px; }
+.sup-hub .sup-group a { padding: 8px 0; border-radius: 0; border-top: 1px solid var(--line); font-size: var(--fs-s); }
+.sup-hub .sup-group a::after { content: "→"; float: right; color: var(--text-3); }
+.sup-hub .sup-group a:hover { background: none; }
+.sup-body { font-size: var(--fs-m); line-height: 1.9; color: var(--text-2); }
+.sup-body h3 { margin: 1.8em 0 .5em; font-size: var(--fs-l); color: var(--text-hi); line-height: 1.4; }
+.sup-body h4 { margin: 1.6em 0 .4em; font-size: var(--fs-m); color: var(--text-hi); }
+.sup-body > :first-child { margin-top: 0; }
+.sup-body strong { color: var(--text); }
+.sup-body a { color: var(--text-hi); text-decoration: underline; text-underline-offset: 3px; }
+.sup-body ul, .sup-body ol { padding-left: 1.4em; }
+.sup-body li + li { margin-top: .3em; }
+.sup-body table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); margin: 1em 0; display: block; overflow-x: auto; }
+.sup-body th, .sup-body td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.sup-body th { color: var(--text-hi); }
+.sup-fig { margin: 1.2em 0; padding: clamp(10px, 2vw, 18px); border: 1px solid rgba(var(--ink-rgb), .16); border-radius: 12px; }
+.sup-fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
+.sup-cta { margin: 1em 0; }
+.sup-cta .btn { text-decoration: none; }
+.sup-faq { border-top: 1px solid var(--line); }
+.sup-faq:last-of-type { border-bottom: 1px solid var(--line); }
+.sup-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; color: var(--text-hi); font-weight: 600; line-height: 1.5; }
+.sup-faq summary::-webkit-details-marker { display: none; }
+.sup-faq summary::after { content: "+"; flex: none; font-weight: 400; font-size: 1.3em; line-height: 1; color: var(--text-2); transition: transform .3s var(--ease-out); }
+.sup-faq[open] summary::after { transform: rotate(45deg); }
+.sup-faq__a { padding: 0 0 18px; }
+.sup-faq__a > :first-child { margin-top: 0; }
+.sup-help { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 48px 0 72px; padding: 28px 32px; border: 1px solid rgba(var(--ink-rgb), .16); border-radius: 16px; }
+.sup-help__h { margin: 0 0 4px; font-size: var(--fs-l); }
+.sup-help p { margin: 0; color: var(--text-2); font-size: var(--fs-s); }
+.sup--hub .man-hero { padding-bottom: 32px; }
+html[data-scheme="light"] :is(.sup-hub .sup-group, .sup-fig, .sup-help) { border-color: rgba(17, 18, 20, .14); }
+@media (max-width: 1000px) { .sup-help { padding: 22px; } }
+'''
+p = THEME / 'assets/nd-sections.css'
+t = p.read_text()
+if '.sup-hub' not in t: p.write_text(t + css)
+print('round 40 ok')
+
+# ---- round 41: product FAQs stay complete on the page (good for search / AI answers: every question is in the HTML,
+#      plus FAQPage structured data). A 詳しく見る button links to the full F.A.Q. support page (Eli, Dec 8 2026) ----
+p = THEME / 'sections/nd-faq.liquid'
+t = p.read_text()
+if 'nd-faq__go' not in t:
+    old_btn = '    {%- if section.blocks.size > visible -%}\n      <button type="button" class="btn btn--down nd-faq__more"'
+    assert old_btn in t, 'nd-faq button not found'
+    t = t.replace(old_btn, '    {%- if section.blocks.size > visible or section.settings.more_url != blank -%}<div class="nd-faq__actions">{%- endif -%}\n' + old_btn, 1)
+    end = t.index('{%- endif -%}', t.index('data-faq-toggle')) + len('{%- endif -%}')
+    t = t[:end] + ("\n    {%- if section.settings.more_url != blank -%}<a class=\"btn btn--outline btn--nochev nd-faq__go\" href=\"{{ section.settings.more_url }}\">{{ section.settings.more_url_label | default: '詳しく見る' }}</a>{%- endif -%}"
+                   "\n    {%- if section.blocks.size > visible or section.settings.more_url != blank -%}</div>{%- endif -%}") + t[end:]
+    ld = ('</section>\n{%- if section.settings.faq_schema and section.blocks.size > 0 -%}\n'
+          '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}'
+          '{"@type":"Question","name":{{ block.settings.question | strip_html | strip | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}'
+          '{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>\n{%- endif -%}\n{% schema %}')
+    t = t.replace('</section>\n{% schema %}', ld, 1)
+    anchor = '    {\n      "type": "text",\n      "id": "less_label",'
+    assert anchor in t
+    t = t.replace(anchor, '    {\n      "type": "url",\n      "id": "more_url",\n      "label": "Full FAQ page (adds a 詳しく見る button)"\n    },\n'
+                  '    {\n      "type": "text",\n      "id": "more_url_label",\n      "label": "Full FAQ button text",\n      "default": "詳しく見る"\n    },\n'
+                  '    {\n      "type": "checkbox",\n      "id": "faq_schema",\n      "label": "Add FAQ structured data (helps Google and AI answers)",\n      "default": true\n    },\n' + anchor, 1)
+    assert t.count('more_url') >= 4 and 'FAQPage' in t and 'faq_schema' in t, 'nd-faq patch failed'
+    p.write_text(t)
+for tpl_name, url in (('product.nano-cortex.json', '/pages/support-nano-faq'), ('product.quad-cortex.json', '/pages/support-qc-faq'), ('product.quad-cortex-mini.json', '/pages/support-qc-faq')):
+    p = THEME / 'templates' / tpl_name
+    t = p.read_text()
+    m = re.match(r'\s*/\*[\s\S]*?\*/', t); head = m.group(0) if m else ''
+    j = json.loads(t[len(head):])
+    for sec in j['sections'].values():
+        if sec['type'] == 'nd-faq':
+            sec.setdefault('settings', {})['more_url'] = url
+    p.write_text(head + ('\n' if head else '') + json.dumps(j, ensure_ascii=False, indent=2))
+p = THEME / 'assets/nd-sections.css'
+t = p.read_text()
+if '.nd-faq__actions' not in t:
+    p.write_text(t + '.nd-faq__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }\n.nd-faq__actions .nd-faq__more { margin: 0; }\n')
+print('round 41 ok')
+p = THEME / 'assets/nd-sections.css'
+t = p.read_text()
+if '.sup-fig img { max-height' not in t:
+    p.write_text(t + '.sup-fig img { max-height: min(600px, 75vh); width: auto; } /* tall screenshots (Windows dialogs) stay a sensible size */\n')
+print('round 41b ok')
+
+# ---- round 42: manuals. (a) line drawings are marked when the theme is built (man-fig--line), not only in the browser,
+#      so dark mode shows white lines even when Shopify serves the pictures from its CDN. (b) ↑/↓ jump buttons (Eli, Dec 8 2026) ----
+import subprocess as _sp, tempfile as _tf
+def _is_line(asset):
+    with _tf.NamedTemporaryFile(suffix='.pam') as tmp:
+        r = _sp.run(['dwebp', str(asset), '-pam', '-scale', '48', '0', '-o', tmp.name], capture_output=True)
+        if r.returncode:
+            r = _sp.run(['dwebp', str(asset), '-pam', '-o', tmp.name], capture_output=True)
+            if r.returncode: return False
+        data = open(tmp.name, 'rb').read()
+    hdr_end = data.index(b'ENDHDR\n') + 7
+    hdr = dict(l.split(b' ', 1) for l in data[:hdr_end].split(b'\n')[1:-2])
+    w, h, depth = int(hdr[b'WIDTH']), int(hdr[b'HEIGHT']), int(hdr[b'DEPTH'])
+    px = data[hdr_end:]
+    step = max(1, (w * h) // 2500)   # ~2500 samples is plenty
+    white = colour = n = 0
+    for i in range(0, w * h, step):
+        o = i * depth; r, g, b = px[o], px[o + 1], px[o + 2]; a = px[o + 3] if depth > 3 else 255
+        n += 1; mx, mn = max(r, g, b), min(r, g, b)
+        if a < 24 or mn > 225: white += 1; continue
+        if mx - mn > 40: colour += 1
+    return n and white / n > 0.55 and colour / n < 0.08
+for f in sorted((THEME / 'snippets').glob('nd-manual-*.liquid')):
+    t = f.read_text()
+    def _mark(m):
+        src = re.search(r"\{\{ '([^']+)' \| asset_url \}\}", m.group(0))
+        if not src or 'man-fig--line' in m.group(1): return m.group(0)
+        a = THEME / 'assets' / src.group(1)
+        return m.group(0).replace('class="man-fig', 'class="man-fig man-fig--line', 1) if a.exists() and _is_line(a) else m.group(0)
+    n = re.sub(r'<figure (class="man-fig[^"]*")>\s*<img[^>]*>', _mark, t)
+    if n != t: f.write_text(n)
+    print(' ', f.name, n.count('man-fig--line'), 'line drawings of', n.count('<figure class="man-fig'))
+p = THEME / 'sections/nd-manual.liquid'
+t = p.read_text()
+if 'man-jump' not in t:
+    t = t.replace('</section>\n<script>', '''  <div class="man-jump" data-man-jump hidden>
+    <button type="button" class="man-jump__btn" data-jump="top" aria-label="{{ s.top_label | default: 'ページの先頭へ' | escape }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button type="button" class="man-jump__btn" data-jump="end" aria-label="最後へ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+<script>
+  (function () { /* ↑ / ↓ : jump to the top or the end of the manual; appears once the reader has scrolled into it */
+    var sec = document.currentScript.previousElementSibling, box = sec.querySelector('[data-man-jump]'), body = sec.querySelector('.man-body');
+    if (!box || !body) return;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-jump]'); if (!b) return;
+      var y = b.dataset.jump === 'top' ? 0 : body.getBoundingClientRect().bottom + scrollY - innerHeight + 40;
+      scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+    var on = function () { box.hidden = scrollY < 500; };
+    addEventListener('scroll', on, { passive: true }); on();
+  })();
+</script>
+<script>''', 1)
+    assert 'man-jump' in t, 'manual jump patch failed'
+    p.write_text(t)
+p = THEME / 'assets/nd-sections.css'
+t = p.read_text()
+if '.man-jump' not in t:
+    p.write_text(t + '''.man-jump { position: fixed; right: 16px; bottom: 16px; z-index: 44; display: grid; gap: 8px; }
+.man-jump[hidden] { display: none; }
+.man-jump__btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb), .22); background: rgba(12, 13, 15, .82); color: var(--text-hi); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; transition: transform .15s var(--ease-out), border-color .2s; }
+.man-jump__btn:hover { border-color: rgba(var(--ink-rgb), .5); }
+.man-jump__btn:active { transform: scale(.94); }
+html[data-scheme="light"] .man-jump__btn { background: rgba(255, 255, 255, .9); border-color: rgba(17, 18, 20, .2); color: var(--text); }
+@media (max-width: 760px) { .man-jump { right: 12px; bottom: 12px; } .man-jump__btn { width: 40px; height: 40px; } }
+''')
+print('round 42 ok')
+# round 42b: no blue accent on genre tabs or compare badges (white on dark, black on light)
+p = THEME / 'assets/nd-home.css'
+t = p.read_text()
+t = t.replace('bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0);', 'bottom: -1px; height: 2px; background: var(--text-hi); transform: scaleX(0);')
+t = t.replace('border-radius: 999px; background: var(--accent); color: #04121f; font-size: var(--fs-xs); font-weight: 700;', 'border-radius: 6px; background: var(--text-hi); color: var(--bg, #0b0c0e); font-size: var(--fs-xs); font-weight: 700;')
+if 'html[data-scheme="light"] .tone__tabs button::after' not in t:
+    t += 'html[data-scheme="light"] .tone__tabs button::after { background: var(--text); }\nhtml[data-scheme="light"] .compare__badge { background: var(--text); color: #fff; }\n'
+p.write_text(t)
+print('round 42b ok')
+# round 42c: default accent is white on dark / black on light (follows neuraldsp.com; the user rejected blue markers twice).
+#            Seasonal campaigns still set their own --accent.
+p = THEME / 'assets/nd-base.css'
+t = p.read_text()
+t = t.replace('  --accent: #4ea3ff;\n  --accent-soft: rgba(78, 163, 255, 0.14);\n  --accent-glow: rgba(78, 163, 255, 0.45);',
+              '  --accent: #ffffff;\n  --accent-soft: rgba(255, 255, 255, 0.1);\n  --accent-glow: rgba(255, 255, 255, 0.22);')
+t = t.replace('--accent: #1d6fd8; --accent-soft: rgba(29, 111, 216, 0.1); --accent-glow: rgba(29, 111, 216, 0.3);',
+              '--accent: #111214; --accent-soft: rgba(17, 18, 20, 0.08); --accent-glow: rgba(17, 18, 20, 0.18);')
+assert '#4ea3ff' not in t and '#1d6fd8' not in t, 'accent swap failed'
+p.write_text(t)
+for f in ('assets/nd-sections.css', 'assets/nd-home.css', 'assets/nd-product.css'):
+    p = THEME / f; t = p.read_text()
+    t = t.replace('background: var(--accent); color: #04121f;', 'background: var(--accent); color: var(--bg, #0b0c0e);')
+    p.write_text(t)
+print('round 42c ok')
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+t = t.replace('--badge-bg: #111214; --badge-fg: #fff; --accent-text: #1d6fd8;', '--badge-bg: #111214; --badge-fg: #fff; --accent-text: #111214;')
+t = t.replace('--badge-bg: #fff; --badge-fg: #0b0b0b; --accent-text: #4ea3ff;', '--badge-bg: #fff; --badge-fg: #0b0b0b; --accent-text: #fff;')
+p.write_text(t)
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+if '.nd-prose a:not(.btn) { text-decoration: underline' not in t:
+    t += '.nd-prose a:not(.btn), .faq a, .picker-note a, .specs a, .plugin-info a { text-decoration: underline; text-underline-offset: 3px; } /* links are white/black now, so the underline marks them */\n'
+p.write_text(t)
+print('round 42d ok')
+# round 42e: tablet widths (761–1023): genre label on top, tabs in one scrollable row (they wrapped into two rows)
+p = THEME / 'assets/nd-home.css'; t = p.read_text()
+if '/* tone tablet */' not in t:
+    t += '@media (min-width: 761px) and (max-width: 1023px) { /* tone tablet */ .tone { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; } .tone__label { grid-column: 1 / -1; } .tone__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tone__tabs button { white-space: nowrap; } }\n'
+    p.write_text(t)
+print('round 42e ok')
+# round 42f: any old help-centre link stored in a setting (button URL fields, not only href="…") → our support pages,
+#            using the same table as snippets/nd-support-linkmap.liquid
+_lm = (THEME / 'snippets/nd-support-linkmap.liquid').read_text()
+_pairs = re.findall(r"if u == '(/a/support[^']*)'.*?\n\s*assign out = '([^']+)'", _lm)
+_map = dict(_pairs)
+def _sup(m):
+    import urllib.parse as _u
+    raw = m.group(1); dec = _u.unquote(raw)
+    return '"' + _map.get(dec, _map.get(raw, '/pages/support')) + '"'
+for p in (THEME / 'templates').glob('*.json'):
+    t = p.read_text()
+    n = re.sub(r'"(/a/support(?:/[^"]*)?)"', _sup, t)
+    if n != t: p.write_text(n); print('  support link fixed in', p.name)
+print('round 42f ok')

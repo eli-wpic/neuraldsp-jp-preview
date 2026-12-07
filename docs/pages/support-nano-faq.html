@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-scheme="dark" data-ctone="dark">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="canonical" href="/neuraldsp-jp-preview/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>よくある質問（F.A.Q.） &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script><style>
+  html[data-season="hatsuuri"] { --s-bg: #0c0b09; --s-bg-rgb: 12, 11, 9; --s-accent: #c9a55a; --s-ink: #2a2008; }
+  html[data-season="sakura"] { --s-bg: #120a0e; --s-bg-rgb: 18, 10, 14; --s-accent: #d98fa6; --s-ink: #3a1220; }
+  html[data-season="hanabi"] { --s-bg: #070b1a; --s-bg-rgb: 7, 11, 26; --s-accent: #ffb547; --s-ink: #2a1a00; }
+  html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
+  html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
+  html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --dk-040405: color-mix(in srgb, #040405 55%, var(--s-bg)); --dk-050506: color-mix(in srgb, #050506 55%, var(--s-bg)); --dk-070708: color-mix(in srgb, #070708 55%, var(--s-bg)); --dk-0a0b0c: color-mix(in srgb, #0a0b0c 55%, var(--s-bg)); --dk-0c0d0f: color-mix(in srgb, #0c0d0f 55%, var(--s-bg)); --dk-0d0e10: color-mix(in srgb, #0d0e10 55%, var(--s-bg)); --dk-0e0f11: color-mix(in srgb, #0e0f11 55%, var(--s-bg)); --dk-121316: color-mix(in srgb, #121316 55%, var(--s-bg)); --dk-141517: color-mix(in srgb, #141517 55%, var(--s-bg)); --dk-15171a: color-mix(in srgb, #15171a 55%, var(--s-bg)); --dk-16181b: color-mix(in srgb, #16181b 55%, var(--s-bg)); --dk-1d1e20: color-mix(in srgb, #1d1e20 55%, var(--s-bg)); --dk-24282d: color-mix(in srgb, #24282d 55%, var(--s-bg)); --dk-303030: color-mix(in srgb, #303030 55%, var(--s-bg)); } /* dark panels pick up the same tint */
+  html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }
+  html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
+  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }
+  html:not([data-season]) .nd-season-only { display: none !important; }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement, c = false, th = "hanabi";
+    var st = null, en = null;
+    var ok = ['hatsuuri', 'sakura', 'hanabi', 'blackfriday', 'yearend', 'custom'], s = null;
+    var q = new URLSearchParams(location.search).get('theme');
+    try {
+      if (q === 'off') sessionStorage.removeItem('nd-season');
+      else if (q) sessionStorage.setItem('nd-season', q);
+      s = sessionStorage.getItem('nd-season');
+    } catch (e) { s = q && q !== 'off' ? q : null; }
+    if (s === 'on') s = th;
+    if (!s && c) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); /* Japan date */
+      if ((!st || today >= st) && (!en || today <= en)) s = th;
+    }
+    if (ok.indexOf(s) > -1) h.dataset.season = s;
+  })();
+</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png"};</script>
+<script>
+    window.ndTheme = {
+      routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
+      strings: { addError: "カートに追加できませんでした。時間をおいて再度お試しください。" }
+    };
+  </script>
+  
+</head>
+<body class="template-object-object"><div class="nd-strip nd-season-only" data-strip><div><b class="nd-strip__name" data-pv="label"></b>
+    <span class="nd-strip__text" data-pv="strip"></span></div></div><div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <style>.nd-sban__sample{position:absolute;top:12px;right:14px;z-index:2;padding:3px 8px;border-radius:4px;background:#fff;color:#0b0b0b;font-size:11px;font-weight:600;pointer-events:none}</style>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+        /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
+        var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
+        if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
+        var base = css.href.replace(/neuraldsp-jp-preview/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        media.innerHTML = ['d', 'm'].map(function (k) {
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
+          return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
+        }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script><div class="nd-colorbar" role="group" aria-label="サイトの色">
+      <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
+      <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button>
+    </div>
+    <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
+  <div id="shopify-section-header" class="shopify-section"><header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"><span class="logo__region">JAPAN</span></a>
+
+    <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+            </div><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 2"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"><strong>電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+            </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
+
+    <div class="header-icons">
+      <a class="icon-btn hide-sm" href="/neuraldsp-jp-preview/search" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><a class="icon-btn hide-sm header-login" href="https://neuraldsp.jp/account"><span class="header-login__label">ログイン</span></a><a class="icon-btn header-cart" href="/neuraldsp-jp-preview/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="header-cart__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="MobileNav" data-menu-toggle><span class="menu-toggle__open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-toggle__close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
+          <p class="mobile-nav__label">ハードウェア</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
+        </div><div class="mobile-nav__section">
+          <p class="mobile-nav__label">アクセサリー</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
+        </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
+
+
+</div>
+  <main id="MainContent" role="main" tabindex="-1">
+    <div id="shopify-section-main" class="shopify-section"><section class="man sup" data-support>
+  <header class="man-hero container">
+    <p class="eyebrow"><a href="/neuraldsp-jp-preview/pages/support">サポート</a> ／ Nano Cortex®</p>
+    <h1 class="man-hero__title">よくある質問（F.A.Q.）</h1></header><div class="man-layout container">
+      <nav class="man-toc sup-nav" aria-label="サポート">
+        <details class="man-toc__box" open data-toc-box>
+          <summary class="man-toc__head">サポート</summary><div class="sup-group" id="getting-started"><h3 class="sup-group__h">はじめに</h3><ul><li><a href="/neuraldsp-jp-preview/pages/user-manuals" data-sup-key="/neuraldsp-jp-preview/pages/user-manuals">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-knowledge-base" data-sup-key="knowledge-base">ナレッジベース</a></li><li><a href="/neuraldsp-jp-preview/pages/support-software-downloads" data-sup-key="software-downloads">ソフトウェアのダウンロード</a></li></ul></div>
+<div class="sup-group" id="shopping-guide"><h3 class="sup-group__h">お買い物ガイド</h3><ul><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">配送・送料について</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">ご注文について</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide" data-sup-key="/neuraldsp-jp-preview/pages/shopping-guide">お支払い方法について</a></li></ul></div>
+<div class="sup-group" id="quad-cortex"><h3 class="sup-group__h">Quad Cortex®</h3><ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual" data-sup-key="/neuraldsp-jp-preview/pages/quad-cortex-manual">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-device-list" data-sup-key="qc-device-list">デバイス一覧</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-serial-number" data-sup-key="qc-serial-number">シリアル番号</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-midi-pc-calculator" data-sup-key="qc-midi-pc-calculator">MIDI PC Calculator</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-faq" data-sup-key="qc-faq">よくある質問（F.A.Q.）</a></li></ul></div>
+<div class="sup-group" id="quad-cortex-mini"><h3 class="sup-group__h">Quad Cortex mini</h3><ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual" data-sup-key="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">ユーザー・マニュアル</a></li></ul></div>
+<div class="sup-group" id="cortex-control"><h3 class="sup-group__h">Cortex Control™</h3><ul><li><a href="/neuraldsp-jp-preview/pages/support-cortex-control-manual" data-sup-key="cortex-control-manual">ユーザー・マニュアル</a></li></ul></div>
+<div class="sup-group" id="nano-cortex"><h3 class="sup-group__h">Nano Cortex®</h3><ul><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual" data-sup-key="/neuraldsp-jp-preview/pages/nano-cortex-manual">ユーザー・マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-power-sources" data-sup-key="nano-power-sources">電源について</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-device-list" data-sup-key="nano-device-list">デバイス一覧</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-serial-number" data-sup-key="nano-serial-number">シリアル番号</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-faq" data-sup-key="nano-faq">よくある質問（F.A.Q.）</a></li></ul></div>
+<div class="sup-group" id="troubleshooting"><h3 class="sup-group__h">トラブルシューティング</h3><ul><li><a href="/neuraldsp-jp-preview/pages/support-windows-optimization" data-sup-key="windows-optimization">Windows® 最適化ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-macos-optimization" data-sup-key="macos-optimization">macOS® 最適化ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-forum" data-sup-key="forum">Neural DSP 公式フォーラム</a></li></ul></div>
+</details>
+      </nav>
+      <article class="man-body sup-body"><h3>一般情報</h3>
+
+<details class="sup-faq"><summary>Neural Captureとは？</summary><div class="sup-faq__a"><p>Neural DSPの高評価技術「Neural Capture」は、アンプ、キャビネット、ドライブペダルの音を極めて正確にデジタルで再現できる機能です。<br />プロセスは非常に簡単で、機材を接続してCaptureボタンを押すだけ。数分以内に、実機とほとんど区別できないデジタルバージョンを得ることができます。<br />PC、インターネット、Cortex Cloudアプリに接続する必要はありません。高速・簡単・完全自立型のシステムです。</p>
+<p>Nano Cortexで作成されたNeural Captureは、フラッグシップモデルのQuad Cortexと同等の解像度・品質を誇り、両デバイス間でシームレスに共有できます。</p>
+<p>さらに、Cortex Cloudへの無料アクセスも可能で、作成したCaptureを共有したり、他のユーザーによる数千ものCaptureを利用できます。<br />これらのCaptureは、Cortex Cloudアプリを通じてNano Cortexにワイヤレスでダウンロード可能です。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexは他の類似製品とどう違うのですか？</summary><div class="sup-faq__a"><p>Nano Cortexは、優れた音質、簡単な操作性、PCやインターネット不要でのNeural Capture作成という点で際立っています。<br />Captureプロセスはわずか5分程度で完了。他社製品では数時間かかることもあります。</p>
+<p>Neural Captureは、市場で最もリアルで自然なトーンキャプチャ手法として広く評価されています。<br />また、Cortex Cloudを通じて、他のユーザーが作成したCaptureを自由に探索・使用することができます。</p>
+<p>加えて、Nano Cortexには高品質なエフェクトを含む包括的なシグナルチェーンが搭載されており、コンパクトなペダルで完全なリグを構築可能です。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexはギターにもベースにも対応していますか？</summary><div class="sup-faq__a"><p>はい、Nano Cortexはギターとベースの両方に対応しており、それぞれに幅広いトーンを提供します。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexは初心者にも向いていますか？</summary><div class="sup-faq__a"><p>はい、Nano Cortexは直感的で初心者に優しい設計となっています。<br />シンプルな操作画面で、箱から出してすぐに理想のトーンを作り始められます。<br />高度な機能を備えつつも、すべてのプレイヤーが気軽に使用できるインターフェースとなっており、初心者でも安心して様々なサウンドを試せます。</p></div></details>
+<details class="sup-faq"><summary>Nano CortexはCortex Cloudアプリなしでも使えますか？</summary><div class="sup-faq__a"><p>はい、Nano CortexはCortex Cloudアプリなしでも完全にスタンドアロンで使用可能です。<br />アプリは主に、Captureのダウンロード、プリセットや設定の管理、ファームウェアの更新に使いますが、通常の使用には必須ではありません。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexにプラグイン互換機能（PCOM）は実装されますか？</summary><div class="sup-faq__a"><p>いいえ、プラグイン互換機能（PCOM）はNano Cortexには実装されません。<br />これは、Neural DSPのプラグインがアンプモデリング技術を使用しており、Nano Cortexが採用しているNeural Capture技術とは大きく異なるためです。<br />また、Nano Cortexは固定されたシグナルチェーンを採用しており、Neural DSPプラグインを実行することができません。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexの使い方に関するガイドはありますか？</summary><div class="sup-faq__a"><p>はい、ユーザーマニュアルに加えて、ナレッジベースの「Getting Started」セクションにて教育用の資料や動画も用意しています。<br />これらを活用することで、Nano Cortexを最大限に活用することができます。</p>
+<h3>Neural Capture</h3></div></details>
+<details class="sup-faq"><summary>アンプモデルとNeural Captureの違いは？</summary><div class="sup-faq__a"><p>アンプモデル（プラグインやQuad Cortexに搭載されているもの）は、アンプ全体の挙動をさまざまな設定で詳細に分析・モデリングすることで作成されます。これは、アンプの各コントロール位置でのデータを収集し、機械学習を用いて全体のサウンドや感触を再現する仕組みです。</p>
+<p>一方、Neural Captureは、特定のアンプ、キャビネット、ペダルの&ldquo;現在の設定&rdquo;における正確なサウンドと感触をそのまま再現するもので、その個体ならではのニュアンスを含めてデジタル化します。</p>
+<p>Nano CortexとQuad Cortexの両方で、自分自身の機材をNeural Captureとして高精度でキャプチャ可能です。</p></div></details>
+<details class="sup-faq"><summary>シグナルチェーン内のNeural Captureスロットには何を読み込めますか？</summary><div class="sup-faq__a"><p>Nano CortexのNeural Captureスロットには、**キャプチャ済みのNeural Capture（アンプ、キャビ、ドライブペダルのデジタルコピー）**を読み込むことができます。<br />Cortex Cloudには数千もの無料Neural Captureがあり、Cortex Cloudアプリを通じてワイヤレスでNano Cortexに読み込むことができます。</p>
+<p>Nano Cortexにはあらかじめ25個のNeural Captureが搭載されており、さらに最大256個まで保存することができます。これらの管理はCortex Cloudアプリで行えます。</p>
+<p><strong>Nano CortexにはNeural Captureを何個まで保存できますか？</strong></p>
+<p>Nano Cortexには最大256個のNeural Captureを保存できます。</p></div></details>
+<details class="sup-faq"><summary>Neural Captureを作成する際に必要な機材は？</summary><div class="sup-faq__a"><p>キャプチャする対象によって異なります：</p>
+<ul>
+<li>
+<p><strong>ドライブペダル：</strong> インストゥルメントケーブルのみ必要です。</p>
+</li>
+<li>
+<p><strong>アンプ＋キャビ or コンボアンプ：</strong> 音を収音するマイクが必要です。ダイナミックマイクはNano Cortexに<strong>直接接続可能</strong>です。コンデンサーマイクを使う場合は<strong>外部プリアンプ</strong>が必要です。</p>
+</li>
+<li>
+<p><strong>スピーカーなしのアンプヘッド：</strong> <strong>リアクティブロードボックス</strong>に接続し、そこからNano Cortexに信号を送ります。</p>
+</li>
+</ul>
+<p>キャプチャ作業はすべてNano Cortex本体で完結します。PCやインターネット、Cortex Cloudアプリへの接続は不要です。</p></div></details>
+<details class="sup-faq"><summary>Capture Inputはコンデンサーマイク用のファンタム電源を供給しますか？</summary><div class="sup-faq__a"><p>いいえ、Capture Inputは48Vのファンタム電源を供給しません。<br />コンデンサーマイクを使用する場合は外部プリアンプをご使用ください。</p></div></details>
+<details class="sup-faq"><summary>Nano CortexとQuad Cortexで作成されたNeural Captureの違いはありますか？</summary><div class="sup-faq__a"><p>Nano CortexとQuad Cortexで作成されたNeural Captureは解像度・品質ともに同一です。<br />どちらのデバイスも、アンプやキャビネット、ペダルのリアルなサウンドと感触を同じ技術でキャプチャします。<br />Nano Cortexで作成されたNeural CaptureはQuad Cortexに、またその逆にも自由に転送可能です。</p></div></details>
+<details class="sup-faq"><summary>Neural Captureを作成するのにインターネット接続やPCは必要ですか？</summary><div class="sup-faq__a"><p>いいえ、インターネット、PC、Cortex Cloudアプリのいずれも不要です。<br />キャプチャ作業はペダル単体で完結します。</p></div></details>
+<details class="sup-faq"><summary>Neural Captureのプロセスにはどれくらい時間がかかりますか？</summary><div class="sup-faq__a"><p>Neural Captureのプロセスには約5分かかります。</p></div></details>
+<details class="sup-faq"><summary>どのような機材をNeural Captureできますか？</summary><div class="sup-faq__a"><p>アンプ、キャビネット、ドライブペダルであれば、どの機材でもNeural Captureの作成が可能です。</p>
+<h3>シグナルチェーン、プリセット、バーチャルデバイス</h3></div></details>
+<details class="sup-faq"><summary>Nano Cortexにはどのようなデバイスがプリインストールされていますか？</summary><div class="sup-faq__a"><p>Nano Cortexには以下のデバイスが搭載されています：</p>
+<p><strong>Neural Captures:</strong></p>
+<ul>
+<li>
+<div>ギターアンプ：20種類</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>ベースアンプ：5種類</div>
+</li>
+</ul>
+<p><strong>キャビネット:</strong></p>
+<ul>
+<li>
+<div>ギターキャビ：8種類</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>ベースキャビ：2種類</div>
+</li>
+</ul>
+<p><strong>エフェクト：</strong></p>
+<ul>
+<li>
+<p><strong>Adaptive Gate：</strong> ノイズを除去してクリーンな信号を提供</p>
+</li>
+<li>
+<p><strong>Transpose：</strong> レイテンシーなしでチューニングを変更可能</p>
+</li>
+<li>
+<p><strong>Chorus：</strong> Boss&reg; DC-2W&reg; コーラスを高品質にエミュレート。豊かで滑らかなモジュレーション効果</p>
+</li>
+<li>
+<p><strong>Analog Delay：</strong> BBDスタイルのエコーを再現した暖かいヴィンテージ系ディレイ</p>
+</li>
+<li>
+<p><strong>Mind Hall Reverb：</strong> Lexicon&reg; 224&reg; を再現した高品質リバーブ。小さなルーム感から広がりあるホールサウンドまで対応</p>
+</li>
+</ul>
+<p>さらに、<strong>Cortex Cloudへの無料アクセス</strong>が付属し、数千のアンプ・キャビ・ドライブペダルのCaptureを探索・ワイヤレスで読み込み可能です。</p>
+<p>プリインストールされた全デバイスの一覧は<a href="#">こちら</a>。</p>
+<p><strong>プリセットとは何ですか？</strong></p>
+<p>Nano Cortexにおける<strong>プリセット</strong>は、<strong>シグナルチェーン全体の設定を保存</strong>する機能です。お気に入りの音を簡単・迅速に呼び出すことができます。</p>
+<p>最大64個まで保存可能です。デフォルトの<strong>4プリセットモード</strong>では、フットスイッチIおよびIIで4つのプリセットにすばやくアクセスできます。</p>
+<p><strong>Quad CortexのプリセットをNano Cortexで読み込めますか？</strong></p>
+<p>いいえ、Nano Cortexは固定されたシグナルチェーン構造を採用しているため、Quad Cortexのプリセットとは互換性がありません。</p></div></details>
+<details class="sup-faq"><summary>Nano CortexのIRローダーはなぜ市場で最も優れたもののひとつとされているのですか？</summary><div class="sup-faq__a"><p>Nano CortexのIRローダーは、スタジオクオリティの高音質IRと豊富なカスタマイズオプションにより、非常に高性能です。</p>
+<p>Nano Cortexには10種類のキャビネットモデルがあり、それぞれに5種類のマイク &times; 6つのマイクセッティングが用意されています。<br />つまり、1つのキャビネットモデルにつき30種類、合計で300種類のIRが搭載されており、無限のトーンシェイプが可能です。</p>
+<p>さらに、Nano Cortexは最大256個のカスタムIRを保存可能で、リアルかつ柔軟なキャビネットシミュレーションが行えます。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexでギターやベースのチューニングをデジタルで変更できますか？</summary><div class="sup-faq__a"><p>はい、内蔵のTransposeエフェクトを使えば、レイテンシーなしで即座にチューニングを変更できます。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexでサードパーティ製IRを使用できますか？</summary><div class="sup-faq__a"><p>はい、プリインストールされている300のIRに加え、最大256個のカスタムIRをアップロードして使用できます。</p></div></details>
+<details class="sup-faq"><summary>プリセット切り替え時に音が途切れますか？</summary><div class="sup-faq__a"><p>いいえ、Nano Cortexはギャップレスなプリセット切り替えに対応しており、ライブや録音中に音の途切れや遅延が発生しません。</p></div></details>
+<details class="sup-faq"><summary>Nano Cortexでノブやスイッチが反応しないのはなぜですか？</summary><div class="sup-faq__a"><p>Nano Cortexがコントロール操作に反応しない場合は、「パラメーターロック」機能が有効になっている可能性があります。<br />これは、ライブ中に誤って設定が変わるのを防ぐために、ノブやフットスイッチの操作を無効にする機能です。</p>
+<p>「パラメーターロック」のオン/オフ切り替え：<br />EXITボタンを3秒間長押しすると、切り替えが可能です。<br />ロックが有効なときは、EXITのLEDリングが点灯します。</p>
+<h3>接続性と互換性</h3></div></details>
+<details class="sup-faq"><summary>Nano Cortexをオーディオインターフェースとして使用できますか？</summary><div class="sup-faq__a"><p>はい、Nano Cortexは24bit / 48kHz対応・低レイテンシーの本格的なオーディオインターフェースとして使用できます。<br />USBチャンネルは**合計7ch（入力4 / 出力3）**です。</p></div></details>
+<details class="sup-faq"><summary>Nano CortexはどのDAWに対応していますか？</summary><div class="sup-faq__a"><p>Nano Cortexは、以下の主要DAWに対応しています：</p>
+<ul>
+<li>
+<div>Ableton Live（バージョン10以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Cakewalk（バージョン2018以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Cubase（バージョン6以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>GarageBand（バージョン10以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Logic Pro（バージョン10以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Pro Tools（バージョン12以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>REAPER（バージョン6以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Studio One Artist（バージョン5以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>Studio One Professional（バージョン2以降）</div>
+<div>&nbsp;</div>
+</li>
+<li>
+<div>FL Studio（バージョン21以降）</div>
+</li>
+</ul></div></details>
+<details class="sup-faq"><summary>Nano Cortexにはどのようなモニター機器を接続できますか？</summary><div class="sup-faq__a"><p>Nano Cortexは、スタジオモニター、FRFRキャビネット、アンプ、ペダルボードなど、あらゆる構成に統合可能です。</p>
+<ul>
+<li>
+<p><strong>スタジオモニター / FRFR / PAシステム：</strong> OUTPUT 1L / OUTPUT 2R に接続</p>
+</li>
+<li>
+<p><strong>ギター / ベースアンプ：</strong> OUTPUT 1L をアンプのインプットまたはエフェクトループのリターンに接続</p>
+</li>
+<li>
+<p><strong>ギター / ベースキャビネット：</strong> 外部パワーアンプを経由して接続</p>
+</li>
+<li>
+<p><strong>ペダルボード：</strong> 1/4インチ入力およびOUTPUT 1L / 2R を使用して組み込む</p>
+</li>
+</ul>
+<p>※詳細は「Nano Cortexへの機材接続ガイド」をご参照ください。</p>
+<p><strong>Nano CortexにXLRケーブルは使えますか？</strong></p>
+<p>はい、Nano Cortexは**バランス出力（TRS）**を備えており、<strong>TRS-XLRケーブル</strong>での接続が可能です。</p>
+<p>XLR出力が必要な場合は、市販のTRS-XLRケーブルをご利用ください。</p>
+<hr />
+<p><strong>Nano Cortexをペダルボードに組み込めますか？</strong></p>
+<p>はい、Nano Cortexは<strong>アンプやキャビの代用</strong>として、または<strong>マルチエフェクトペダル</strong>として、自由にシグナルチェーンに組み込めます。</p>
+<p>1/4インチ入力およびOUTPUT 1L / 2R を使用してお好みの場所に配置できます。</p>
+<hr />
+<p><strong>Nano Cortexにはエフェクトループがありますか？</strong></p>
+<p>いいえ、専用のエフェクトループは搭載されていませんが、**1/4インチ入力と出力（1L / 2R）**を使って、他のエフェクトペダルとの連携は可能です。</p>
+<hr />
+<p><strong>Nano Cortexはステレオ対応ですか？</strong></p>
+<p>はい、Nano Cortexは<strong>モノラル入力&rarr;ステレオ出力</strong>に対応しており、<strong>デュアルTRS出力</strong>により、スタジオモニターやPA、FRFRキャビネットなど<strong>ステレオ構成</strong>に接続できます。</p>
+<hr />
+<p><strong>Nano CortexはUSB-C給電に対応していますか？</strong></p>
+<p>はい、**USB-C（5V-1.5A）**経由で給電可能です。</p>
+<p>付属のUSB-CケーブルでパソコンまたはUSB-C対応電源に接続してください。</p>
+<hr />
+<p><strong>Quad Cortexの電源でNano Cortexを動作できますか？</strong></p>
+<p>はい、<strong>Quad Cortex用電源アダプターはNano Cortexと互換性があります。</strong></p>
+<hr />
+<p><strong>Nano Cortexはワイヤレスで操作できますか？</strong></p>
+<p>はい、<strong>Cortex Cloudアプリ</strong>を使えばワイヤレスで操作可能です。</p>
+<p>アプリでは、シグナルチェーン内の仮想デバイスの調整や、Neural Capture / プリセット / IR / デバイス設定の管理ができます。</p>
+<hr />
+<p><strong>Nano CortexでBluetoothオーディオやワイヤレスヘッドフォンは使えますか？</strong></p>
+<p>いいえ、Bluetoothは<strong>Cortex Cloudアプリとのペアリング用</strong>のみで、オーディオストリーミングには対応していません。</p>
+<hr />
+<p><strong>Nano CortexはMIDIデバイスやエクスプレッションペダルに対応していますか？</strong></p>
+<p>はい、<strong>MIDI TRS入力</strong>により、MIDIフットスイッチやエクスプレッションペダルが接続可能です。</p>
+<hr />
+<p><strong>Nano CortexはMIDI出力に対応していますか？</strong></p>
+<p>Nano Cortexは<strong>USB-C経由でMIDIの入出力に対応</strong>していますが、<strong>EXP/MIDI TRSポートはMIDI入力専用</strong>です。</p>
+<hr />
+<p><strong>Nano Cortexのファームウェア更新方法は？</strong></p>
+<p>ファームウェアは<strong>Cortex Cloudアプリ経由で確認・更新</strong>が可能です。</p>
+<p>アプリ内で最新バージョンを確認し、ワイヤレスでアップデートできます。</p>
+<hr />
+<p><strong>Nano Cortexにデスクトップコントローラーはありますか？</strong></p>
+<p>いいえ、<strong>Nano Cortex専用のデスクトップコントローラーは現在提供されていません。</strong></p>
+<hr />
+<h3>免責事項</h3>
+<p>継続的な製品改良のため、Nano Cortexの仕様は予告なく変更される場合があります。</p>
+<p>ご質問がある場合は、support.japan@neuraldsp.com&nbsp;までお気軽にお問い合わせください。</p></div></details>
+<details class="sup-faq"><summary>IRローダーのグローバルバイパス機能とは？</summary><div class="sup-faq__a"><p>IR Loader Global Bypass 機能を使うと、すべてのプリセットで IR ローダーをまとめてバイパスできます。</p></div></details>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Neural Captureとは？", "acceptedAnswer": {"@type": "Answer", "text": "Neural DSPの高評価技術「Neural Capture」は、アンプ、キャビネット、ドライブペダルの音を極めて正確にデジタルで再現できる機能です。 プロセスは非常に簡単で、機材を接続してCaptureボタンを押すだけ。数分以内に、実機とほとんど区別できないデジタルバージョンを得ることができます。 PC、インターネット、Cortex Cloudアプリに接続する必要はありません。高速・簡単・完全自立型のシステムです。 Nano Cortexで作成されたNeural Captureは、フラッグシップモデルのQuad Cortexと同等の解像度・品質を誇り、両デバイス間でシームレスに共有できます。 さらに、Cortex Cloudへの無料アクセスも可能で、作成したCaptureを共有したり、他のユーザーによる数千ものCaptureを利用できます。 これらのCaptureは、Cortex Cloudアプリを通じてNano Cortexにワイヤレスでダウンロード可能です。"}}, {"@type": "Question", "name": "Nano Cortexは他の類似製品とどう違うのですか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano Cortexは、優れた音質、簡単な操作性、PCやインターネット不要でのNeural Capture作成という点で際立っています。 Captureプロセスはわずか5分程度で完了。他社製品では数時間かかることもあります。 Neural Captureは、市場で最もリアルで自然なトーンキャプチャ手法として広く評価されています。 また、Cortex Cloudを通じて、他のユーザーが作成したCaptureを自由に探索・使用することができます。 加えて、Nano Cortexには高品質なエフェクトを含む包括的なシグナルチェーンが搭載されており、コンパクトなペダルで完全なリグを構築可能です。"}}, {"@type": "Question", "name": "Nano Cortexはギターにもベースにも対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Nano Cortexはギターとベースの両方に対応しており、それぞれに幅広いトーンを提供します。"}}, {"@type": "Question", "name": "Nano Cortexは初心者にも向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Nano Cortexは直感的で初心者に優しい設計となっています。 シンプルな操作画面で、箱から出してすぐに理想のトーンを作り始められます。 高度な機能を備えつつも、すべてのプレイヤーが気軽に使用できるインターフェースとなっており、初心者でも安心して様々なサウンドを試せます。"}}, {"@type": "Question", "name": "Nano CortexはCortex Cloudアプリなしでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Nano CortexはCortex Cloudアプリなしでも完全にスタンドアロンで使用可能です。 アプリは主に、Captureのダウンロード、プリセットや設定の管理、ファームウェアの更新に使いますが、通常の使用には必須ではありません。"}}, {"@type": "Question", "name": "Nano Cortexにプラグイン互換機能（PCOM）は実装されますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、プラグイン互換機能（PCOM）はNano Cortexには実装されません。 これは、Neural DSPのプラグインがアンプモデリング技術を使用しており、Nano Cortexが採用しているNeural Capture技術とは大きく異なるためです。 また、Nano Cortexは固定されたシグナルチェーンを採用しており、Neural DSPプラグインを実行することができません。"}}, {"@type": "Question", "name": "Nano Cortexの使い方に関するガイドはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、ユーザーマニュアルに加えて、ナレッジベースの「Getting Started」セクションにて教育用の資料や動画も用意しています。 これらを活用することで、Nano Cortexを最大限に活用することができます。 Neural Capture"}}, {"@type": "Question", "name": "アンプモデルとNeural Captureの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "アンプモデル（プラグインやQuad Cortexに搭載されているもの）は、アンプ全体の挙動をさまざまな設定で詳細に分析・モデリングすることで作成されます。これは、アンプの各コントロール位置でのデータを収集し、機械学習を用いて全体のサウンドや感触を再現する仕組みです。 一方、Neural Captureは、特定のアンプ、キャビネット、ペダルの“現在の設定”における正確なサウンドと感触をそのまま再現するもので、その個体ならではのニュアンスを含めてデジタル化します。 Nano CortexとQuad Cortexの両方で、自分自身の機材をNeural Captureとして高精度でキャプチャ可能です。"}}, {"@type": "Question", "name": "シグナルチェーン内のNeural Captureスロットには何を読み込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano CortexのNeural Captureスロットには、**キャプチャ済みのNeural Capture（アンプ、キャビ、ドライブペダルのデジタルコピー）**を読み込むことができます。 Cortex Cloudには数千もの無料Neural Captureがあり、Cortex Cloudアプリを通じてワイヤレスでNano Cortexに読み込むことができます。 Nano Cortexにはあらかじめ25個のNeural Captureが搭載されており、さらに最大256個まで保存することができます。これらの管理はCortex Cloudアプリで行えます。 Nano CortexにはNeural Captureを何個まで保存できますか？ Nano Cortexには最大256個のNeural Captureを保存できます。"}}, {"@type": "Question", "name": "Neural Captureを作成する際に必要な機材は？", "acceptedAnswer": {"@type": "Answer", "text": "キャプチャする対象によって異なります： ドライブペダル： インストゥルメントケーブルのみ必要です。 アンプ＋キャビ or コンボアンプ： 音を収音するマイクが必要です。ダイナミックマイクはNano Cortexに 直接接続可能 です。コンデンサーマイクを使う場合は 外部プリアンプ が必要です。 スピーカーなしのアンプヘッド： リアクティブロードボックス に接続し、そこからNano Cortexに信号を送ります。 キャプチャ作業はすべてNano Cortex本体で完結します。PCやインターネット、Cortex Cloudアプリへの接続は不要です。"}}, {"@type": "Question", "name": "Capture Inputはコンデンサーマイク用のファンタム電源を供給しますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、Capture Inputは48Vのファンタム電源を供給しません。 コンデンサーマイクを使用する場合は外部プリアンプをご使用ください。"}}, {"@type": "Question", "name": "Nano CortexとQuad Cortexで作成されたNeural Captureの違いはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano CortexとQuad Cortexで作成されたNeural Captureは解像度・品質ともに同一です。 どちらのデバイスも、アンプやキャビネット、ペダルのリアルなサウンドと感触を同じ技術でキャプチャします。 Nano Cortexで作成されたNeural CaptureはQuad Cortexに、またその逆にも自由に転送可能です。"}}, {"@type": "Question", "name": "Neural Captureを作成するのにインターネット接続やPCは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、インターネット、PC、Cortex Cloudアプリのいずれも不要です。 キャプチャ作業はペダル単体で完結します。"}}, {"@type": "Question", "name": "Neural Captureのプロセスにはどれくらい時間がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "Neural Captureのプロセスには約5分かかります。"}}, {"@type": "Question", "name": "どのような機材をNeural Captureできますか？", "acceptedAnswer": {"@type": "Answer", "text": "アンプ、キャビネット、ドライブペダルであれば、どの機材でもNeural Captureの作成が可能です。 シグナルチェーン、プリセット、バーチャルデバイス"}}, {"@type": "Question", "name": "Nano Cortexにはどのようなデバイスがプリインストールされていますか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano Cortexには以下のデバイスが搭載されています： Neural Captures: ギターアンプ：20種類 ベースアンプ：5種類 キャビネット: ギターキャビ：8種類 ベースキャビ：2種類 エフェクト： Adaptive Gate： ノイズを除去してクリーンな信号を提供 Transpose： レイテンシーなしでチューニングを変更可能 Chorus： Boss® DC-2W® コーラスを高品質にエミュレート。豊かで滑らかなモジュレーション効果 Analog Delay： BBDスタイルのエコーを再現した暖かいヴィンテージ系ディレイ Mind Hall Reverb： Lexicon® 224® を再現した高品質リバーブ。小さなルーム感から広がりあるホールサウンドまで対応 さらに、 Cortex Cloudへの無料アクセス が付属し、数千のアンプ・キャビ・ドライブペダルのCaptureを探索・ワイヤレスで読み込み可能です。 プリインストールされた全デバイスの一覧は こちら 。 プリセットとは何ですか？ Nano Cortexにおける プリセット は、 シグナルチェーン全体の設定を保存 する機能です。お気に入りの音を簡単・迅速に呼び出すことができます。 最大64個まで保存可能です。デフォルトの 4プリセットモード では、フットスイッチIおよびIIで4つのプリセットにすばやくアクセスできます。 Quad CortexのプリセットをNano Cortexで読み込めますか？ いいえ、Nano Cortexは固定されたシグナルチェーン構造を採用しているため、Quad Cortexのプリセットとは互換性がありません。"}}, {"@type": "Question", "name": "Nano CortexのIRローダーはなぜ市場で最も優れたもののひとつとされているのですか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano CortexのIRローダーは、スタジオクオリティの高音質IRと豊富なカスタマイズオプションにより、非常に高性能です。 Nano Cortexには10種類のキャビネットモデルがあり、それぞれに5種類のマイク × 6つのマイクセッティングが用意されています。 つまり、1つのキャビネットモデルにつき30種類、合計で300種類のIRが搭載されており、無限のトーンシェイプが可能です。 さらに、Nano Cortexは最大256個のカスタムIRを保存可能で、リアルかつ柔軟なキャビネットシミュレーションが行えます。"}}, {"@type": "Question", "name": "Nano Cortexでギターやベースのチューニングをデジタルで変更できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、内蔵のTransposeエフェクトを使えば、レイテンシーなしで即座にチューニングを変更できます。"}}, {"@type": "Question", "name": "Nano Cortexでサードパーティ製IRを使用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、プリインストールされている300のIRに加え、最大256個のカスタムIRをアップロードして使用できます。"}}, {"@type": "Question", "name": "プリセット切り替え時に音が途切れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、Nano Cortexはギャップレスなプリセット切り替えに対応しており、ライブや録音中に音の途切れや遅延が発生しません。"}}, {"@type": "Question", "name": "Nano Cortexでノブやスイッチが反応しないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano Cortexがコントロール操作に反応しない場合は、「パラメーターロック」機能が有効になっている可能性があります。 これは、ライブ中に誤って設定が変わるのを防ぐために、ノブやフットスイッチの操作を無効にする機能です。 「パラメーターロック」のオン/オフ切り替え： EXITボタンを3秒間長押しすると、切り替えが可能です。 ロックが有効なときは、EXITのLEDリングが点灯します。 接続性と互換性"}}, {"@type": "Question", "name": "Nano Cortexをオーディオインターフェースとして使用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Nano Cortexは24bit / 48kHz対応・低レイテンシーの本格的なオーディオインターフェースとして使用できます。 USBチャンネルは**合計7ch（入力4 / 出力3）**です。"}}, {"@type": "Question", "name": "Nano CortexはどのDAWに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano Cortexは、以下の主要DAWに対応しています： Ableton Live（バージョン10以降） Cakewalk（バージョン2018以降） Cubase（バージョン6以降） GarageBand（バージョン10以降） Logic Pro（バージョン10以降） Pro Tools（バージョン12以降） REAPER（バージョン6以降） Studio One Artist（バージョン5以降） Studio One Professional（バージョン2以降） FL Studio（バージョン21以降）"}}, {"@type": "Question", "name": "Nano Cortexにはどのようなモニター機器を接続できますか？", "acceptedAnswer": {"@type": "Answer", "text": "Nano Cortexは、スタジオモニター、FRFRキャビネット、アンプ、ペダルボードなど、あらゆる構成に統合可能です。 スタジオモニター / FRFR / PAシステム： OUTPUT 1L / OUTPUT 2R に接続 ギター / ベースアンプ： OUTPUT 1L をアンプのインプットまたはエフェクトループのリターンに接続 ギター / ベースキャビネット： 外部パワーアンプを経由して接続 ペダルボード： 1/4インチ入力およびOUTPUT 1L / 2R を使用して組み込む ※詳細は「Nano Cortexへの機材接続ガイド」をご参照ください。 Nano CortexにXLRケーブルは使えますか？ はい、Nano Cortexは**バランス出力（TRS）**を備えており、 TRS-XLRケーブル での接続が可能です。 XLR出力が必要な場合は、市販のTRS-XLRケーブルをご利用ください。 Nano Cortexをペダルボードに組み込めますか？ はい、Nano Cortexは アンプやキャビの代用 として、または マルチエフェクトペダル として、自由にシグナルチェーンに組み込めます。 1/4インチ入力およびOUTPUT 1L / 2R を使用してお好みの場所に配置できます。 Nano Cortexにはエフェクトループがありますか？ いいえ、専用のエフェクトループは搭載されていませんが、**1/4インチ入力と出力（1L / 2R）**を使って、他のエフェクトペダルとの連携は可能です。 Nano Cortexはステレオ対応ですか？ はい、Nano Cortexは モノラル入力→ステレオ出力 に対応しており、 デュアルTRS出力 により、スタジオモニターやPA、FRFRキャビネットなど ステレオ構成 に接続できます。 Nano CortexはUSB-C給電に対応していますか？ はい、**USB-C（5V-1.5A）**経由で給電可能です。 付属のUSB-CケーブルでパソコンまたはUSB-C対応電源に接続してください。 Quad Cortexの電源でNano Cortexを動作できますか？ はい、 Quad Cortex用電源アダプターはNano Cortexと互換性があります。 Nano Cortexはワイヤレスで操作できますか？ はい、 Cortex Cloudアプリ を使えばワイヤレスで操作可能です。 アプリでは、シグナルチェーン内の仮想デバイスの調整や、Neural Capture / プリセット / IR / デバイス設定の管理ができます。 Nano CortexでBluetoothオーディオやワイヤレスヘッドフォンは使えますか？ いいえ、Bluetoothは Cortex Cloudアプリとのペアリング用 のみで、オーディオストリーミングには対応していません。 Nano CortexはMIDIデバイスやエクスプレッションペダルに対応していますか？ はい、 MIDI TRS入力 により、MIDIフットスイッチやエクスプレッションペダルが接続可能です。 Nano CortexはMIDI出力に対応していますか？ Nano Cortexは USB-C経由でMIDIの入出力に対応 していますが、 EXP/MIDI TRSポートはMIDI入力専用 です。 Nano Cortexのファームウェア更新方法は？ ファームウェアは Cortex Cloudアプリ経由で確認・更新 が可能です。 アプリ内で最新バージョンを確認し、ワイヤレスでアップデートできます。 Nano Cortexにデスクトップコントローラーはありますか？ いいえ、 Nano Cortex専用のデスクトップコントローラーは現在提供されていません。 免責事項 継続的な製品改良のため、Nano Cortexの仕様は予告なく変更される場合があります。 ご質問がある場合は、support.japan@neuraldsp.com までお気軽にお問い合わせください。"}}, {"@type": "Question", "name": "IRローダーのグローバルバイパス機能とは？", "acceptedAnswer": {"@type": "Answer", "text": "IR Loader Global Bypass 機能を使うと、すべてのプリセットで IR ローダーをまとめてバイパスできます。"}}]}</script>
+</article>
+    </div><div class="container">
+    <div class="sup-help">
+      <div><h2 class="sup-help__h">解決しない場合は</h2><p>お問い合わせフォームからご連絡ください。担当者よりご案内いたします。</p></div>
+      <a class="btn btn--primary" href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling, key = "nano-faq";
+    root.querySelectorAll('[data-sup-key]').forEach(function (a) { if (a.dataset.supKey === key) a.setAttribute('aria-current', 'page'); });
+    var box = root.querySelector('[data-toc-box]');
+    if (box && matchMedia('(max-width: 1000px)').matches) box.open = false; /* phones: the support list folds away above the article */
+  })();
+</script>
+
+</div>
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="/neuraldsp-jp-preview/">
+          <img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26" loading="lazy">
+          <span class="logo__region">JAPAN</span>
+        </a></div><div >
+          <h4>製品</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/products/nano-cortex">Nano Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex">Quad Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">Quad Cortex mini</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Quad Cortex + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-plugin">Quad Cortex mini + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/accessory">Accessory</a></li></ul>
+        </div><div >
+          <h4>サポート</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual">Quad Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">Quad Cortex mini マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual">Nano Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide">お買い物ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-faq">Quad Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-faq">Nano Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support#troubleshooting">トラブルシューティング</a></li><li><a href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a></li></ul>
+        </div><div >
+          <h4>法的事項</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/terms-of-service">利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/hardware-warranty-policy">保証ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/refund-policy">返金ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/terms-of-use-cortex-cloud">Cortex Cloud 利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/privacy-policy">プライバシーポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/legal-notice">特定商取引法に基づく表記</a></li></ul>
+        </div></div>
+
+    <div class="site-footer__bottom">
+      <div class="social"><a class="icon-btn" href="https://x.com/NeuraldspJapan" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="icon-btn" href="https://www.youtube.com/channel/UCjLErxPQl71bralJAH8K_9w" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a class="icon-btn" href="https://lin.ee/Ayk4amH7" aria-label="LINE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.5 14.2 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2 -.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a></div><ul class="payment-icons" aria-label="お支払い方法"><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">visa</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">master</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">american_express</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">jcb</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">apple_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">google_pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="4" fill="#2a2e33"/><text x="19" y="15" font-size="7" fill="#aaa" text-anchor="middle">shopify_pay</text></svg></li></ul><span class="site-footer__copy">© 2026 Neural DSP 日本公式オンラインストア, All rights reserved.</span>
+    </div><p class="site-footer__legal">Neural DSP®, Neural Capture®, Capture®, Quad Cortex®, Archetype®, Algorithmically Perfect®, and Nameless® are registered trademarks of Neural DSP Technologies Oy.</p></div>
+</footer>
+
+
+</div>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js"></script>
+</body>
+</html>

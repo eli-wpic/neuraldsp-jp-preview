@@ -1,0 +1,78 @@
+{%- comment -%} Usage: {% render 'nd-support-linkmap', url: link.url %} → prints the new URL. Old help-centre (/a/support/...) links go to our pages. {%- endcomment -%}
+{%- liquid
+  assign u = url | url_decode
+  assign out = url
+  if u == '/a/support/cortex-control™/cortex-control-user-manual-2026121' or u == 'https://neuraldsp.jp/a/support/cortex-control™/cortex-control-user-manual-2026121'
+    assign out = '/pages/support-cortex-control-manual'
+  endif
+  if u == '/a/support/quad-cortex/quad-cortex®-midi-pc-calculator' or u == 'https://neuraldsp.jp/a/support/quad-cortex/quad-cortex®-midi-pc-calculator'
+    assign out = '/pages/support-qc-midi-pc-calculator'
+  endif
+  if u == '/a/support/troubleshooting/macos®-optimization-guide' or u == 'https://neuraldsp.jp/a/support/troubleshooting/macos®-optimization-guide'
+    assign out = '/pages/support-macos-optimization'
+  endif
+  if u == '/a/support/quad-cortex/quad-cortex-serial-number' or u == 'https://neuraldsp.jp/a/support/quad-cortex/quad-cortex-serial-number'
+    assign out = '/pages/support-qc-serial-number'
+  endif
+  if u == '/a/support/nano-cortex/nano-cortex-power-sources' or u == 'https://neuraldsp.jp/a/support/nano-cortex/nano-cortex-power-sources'
+    assign out = '/pages/support-nano-power-sources'
+  endif
+  if u == '/a/support/nano-cortex/nano-cortex-serial-number' or u == 'https://neuraldsp.jp/a/support/nano-cortex/nano-cortex-serial-number'
+    assign out = '/pages/support-nano-serial-number'
+  endif
+  if u == '/a/support/shopping-guide/about-payment-methods' or u == 'https://neuraldsp.jp/a/support/shopping-guide/about-payment-methods'
+    assign out = '/pages/shopping-guide'
+  endif
+  if u == '/a/support/quad-cortex/quad-cortex-device-list' or u == 'https://neuraldsp.jp/a/support/quad-cortex/quad-cortex-device-list'
+    assign out = '/pages/support-qc-device-list'
+  endif
+  if u == '/a/support/nano-cortex/nano-cortex-device-list' or u == 'https://neuraldsp.jp/a/support/nano-cortex/nano-cortex-device-list'
+    assign out = '/pages/support-nano-device-list'
+  endif
+  if u == '/a/support/getting-started/software-downloads' or u == 'https://neuraldsp.jp/a/support/getting-started/software-downloads'
+    assign out = '/pages/support-software-downloads'
+  endif
+  if u == '/a/support/troubleshooting/neural-dsp公式フォーラム' or u == 'https://neuraldsp.jp/a/support/troubleshooting/neural-dsp公式フォーラム'
+    assign out = '/pages/support-forum'
+  endif
+  if u == '/a/support/nano-cortex/ユーザーマニュアル（nanos-220）' or u == 'https://neuraldsp.jp/a/support/nano-cortex/ユーザーマニュアル（nanos-220）'
+    assign out = '/pages/nano-cortex-manual'
+  endif
+  if u == '/a/support/support-category/troubleshooting' or u == 'https://neuraldsp.jp/a/support/support-category/troubleshooting'
+    assign out = '/pages/support#troubleshooting'
+  endif
+  if u == '/a/support/quad-cortex-mini/user-manual411' or u == 'https://neuraldsp.jp/a/support/quad-cortex-mini/user-manual411'
+    assign out = '/pages/quad-cortex-mini-manual'
+  endif
+  if u == '/a/support/troubleshooting/windows®-最適化ガイド' or u == 'https://neuraldsp.jp/a/support/troubleshooting/windows®-最適化ガイド'
+    assign out = '/pages/support-windows-optimization'
+  endif
+  if u == '/a/support/support-category/shopping-guide' or u == 'https://neuraldsp.jp/a/support/support-category/shopping-guide'
+    assign out = '/pages/shopping-guide'
+  endif
+  if u == '/a/support/getting-started/knowledge-base' or u == 'https://neuraldsp.jp/a/support/getting-started/knowledge-base'
+    assign out = '/pages/support-knowledge-base'
+  endif
+  if u == '/a/support/getting-started/user-manuals' or u == 'https://neuraldsp.jp/a/support/getting-started/user-manuals'
+    assign out = '/pages/user-manuals'
+  endif
+  if u == '/a/support/quad-cortex/quad-cortex-faq' or u == 'https://neuraldsp.jp/a/support/quad-cortex/quad-cortex-faq'
+    assign out = '/pages/support-qc-faq'
+  endif
+  if u == '/a/support/nano-cortex/nano-cortex-faq' or u == 'https://neuraldsp.jp/a/support/nano-cortex/nano-cortex-faq'
+    assign out = '/pages/support-nano-faq'
+  endif
+  if u == '/a/support/shopping-guide/about-order' or u == 'https://neuraldsp.jp/a/support/shopping-guide/about-order'
+    assign out = '/pages/shopping-guide'
+  endif
+  if u == '/a/support/shopping-guide/配送・送料について' or u == 'https://neuraldsp.jp/a/support/shopping-guide/配送・送料について'
+    assign out = '/pages/shopping-guide'
+  endif
+  if u == '/a/support/quad-cortex/usermanual' or u == 'https://neuraldsp.jp/a/support/quad-cortex/usermanual'
+    assign out = '/pages/quad-cortex-manual'
+  endif
+  if u == '/a/support' or u == 'https://neuraldsp.jp/a/support'
+    assign out = '/pages/support'
+  endif
+  echo out
+-%}

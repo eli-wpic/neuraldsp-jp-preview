@@ -1,0 +1,76 @@
+{%- comment -%}
+  Support pages (imported from the old help-centre app by tools/build_support.py — do not edit the article list here, re-run the script).
+  article = 'hub' → list of every support article (/pages/support); otherwise one article with the support list on the left,
+  laid out like the user manuals.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign hub = false -%}{%- if s.article == 'hub' -%}{%- assign hub = true -%}{%- endif -%}
+<section class="man sup{% if hub %} sup--hub{% endif %}" data-support>
+  <header class="man-hero container">
+    <p class="eyebrow">{%- if hub -%}{{ s.eyebrow | default: 'サポート' }}{%- else -%}<a href="/pages/support">{{ s.eyebrow | default: 'サポート' }}</a> ／ {{ s.group }}{%- endif -%}</p>
+    <h1 class="man-hero__title">{{ s.title | default: page.title }}</h1>
+    {%- if hub -%}<p class="man-hero__ver">{{ s.intro | default: 'ユーザー・マニュアル、よくある質問、トラブルシューティングなど、Neural DSP 製品のサポート情報をまとめています。' }}</p>{%- endif -%}
+  </header>
+  {%- if hub -%}
+    <div class="container sup-hub">{%- render 'nd-support-index' -%}</div>
+  {%- else -%}
+    <div class="man-layout container">
+      <nav class="man-toc sup-nav" aria-label="{{ s.eyebrow | default: 'サポート' | escape }}">
+        <details class="man-toc__box" open data-toc-box>
+          <summary class="man-toc__head">{{ s.eyebrow | default: 'サポート' }}</summary>
+          {%- render 'nd-support-index' -%}
+        </details>
+      </nav>
+      <article class="man-body sup-body">
+        {%- case s.article -%}
+        {%- when 'knowledge-base' -%}{%- render 'nd-support-knowledge-base' -%}
+        {%- when 'software-downloads' -%}{%- render 'nd-support-software-downloads' -%}
+        {%- when 'qc-device-list' -%}{%- render 'nd-support-qc-device-list' -%}
+        {%- when 'qc-serial-number' -%}{%- render 'nd-support-qc-serial-number' -%}
+        {%- when 'qc-midi-pc-calculator' -%}{%- render 'nd-support-qc-midi-pc-calculator' -%}
+        {%- when 'qc-faq' -%}{%- render 'nd-support-qc-faq' -%}
+        {%- when 'cortex-control-manual' -%}{%- render 'nd-support-cortex-control-manual' -%}
+        {%- when 'nano-power-sources' -%}{%- render 'nd-support-nano-power-sources' -%}
+        {%- when 'nano-device-list' -%}{%- render 'nd-support-nano-device-list' -%}
+        {%- when 'nano-serial-number' -%}{%- render 'nd-support-nano-serial-number' -%}
+        {%- when 'nano-faq' -%}{%- render 'nd-support-nano-faq' -%}
+        {%- when 'windows-optimization' -%}{%- render 'nd-support-windows-optimization' -%}
+        {%- when 'macos-optimization' -%}{%- render 'nd-support-macos-optimization' -%}
+        {%- when 'forum' -%}{%- render 'nd-support-forum' -%}
+        {%- endcase -%}
+      </article>
+    </div>
+  {%- endif -%}
+  <div class="container">
+    <div class="sup-help">
+      <div><h2 class="sup-help__h">{{ s.help_heading | default: '解決しない場合は' }}</h2><p>{{ s.help_text | default: 'お問い合わせフォームからご連絡ください。担当者よりご案内いたします。' }}</p></div>
+      <a class="btn btn--primary" href="{{ s.help_url | default: '/pages/contact' }}">{{ s.help_label | default: 'お問い合わせ' }}</a>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling, key = {{ s.article | json }};
+    root.querySelectorAll('[data-sup-key]').forEach(function (a) { if (a.dataset.supKey === key) a.setAttribute('aria-current', 'page'); });
+    var box = root.querySelector('[data-toc-box]');
+    if (box && matchMedia('(max-width: 1000px)').matches) box.open = false; /* phones: the support list folds away above the article */
+  })();
+</script>
+{% schema %}
+{
+  "name": "ND · Support",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "article", "label": "Article key (set by tools/build_support.py; 'hub' = list of all articles)", "default": "hub" },
+    { "type": "text", "id": "group", "label": "Group" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "サポート" },
+    { "type": "textarea", "id": "intro", "label": "Intro (hub page)" },
+    { "type": "text", "id": "help_heading", "label": "Help box heading", "default": "解決しない場合は" },
+    { "type": "text", "id": "help_text", "label": "Help box text", "default": "お問い合わせフォームからご連絡ください。担当者よりご案内いたします。" },
+    { "type": "text", "id": "help_label", "label": "Help box button", "default": "お問い合わせ" },
+    { "type": "text", "id": "help_url", "label": "Help box link", "default": "/pages/contact" }
+  ],
+  "presets": [{ "name": "ND · Support" }]
+}
+{% endschema %}

@@ -19,9 +19,9 @@
             {%- assign m = linklists[block.settings.menu] -%}
             {%- if block.settings.menu != blank and m.links.size > 0 -%}
               {%- for link in m.links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                <li><a href="{% render 'nd-support-linkmap', url: link.url %}">{{ link.title }}</a></li>
                 {%- if block.settings.include_children -%}
-                  {%- for child in link.links -%}<li class="sub"><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}
+                  {%- for child in link.links -%}<li class="sub"><a href="{% render 'nd-support-linkmap', url: child.url %}">{{ child.title }}</a></li>{%- endfor -%}
                 {%- endif -%}
               {%- endfor -%}
             {%- else -%}
@@ -30,7 +30,7 @@
                 {%- assign parts = line | strip | split: '|' -%}
                 {%- if parts.size > 1 -%}
                   {%- assign href = parts[1] | strip -%}
-                  <li><a href="{{ href }}"{% if href contains 'http' %}{% unless href contains request.host %} target="_blank" rel="noopener"{% endunless %}{% endif %}>{{ parts[0] | strip }}</a></li>
+                  <li><a href="{% render 'nd-support-linkmap', url: href %}"{% if href contains 'http' %}{% unless href contains request.host %} target="_blank" rel="noopener"{% endunless %}{% endif %}>{{ parts[0] | strip }}</a></li>
                 {%- endif -%}
               {%- endfor -%}
             {%- endif -%}

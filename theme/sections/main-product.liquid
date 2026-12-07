@@ -19,20 +19,17 @@
     <div class="pdp__left">
       {%- if s.media_mode == '3d' -%}
         <div class="pdp-3d" data-3d="viewer" data-pdp-media data-qc3d>
-          <div class="pdp-3d__stage nd-viewer__stage" data-3d-stage data-model="{{ s.model }}"
-            {%- case s.model -%}
-              {%- when 'mini' %} data-tex-top="{{ 'mini-top.webp' | asset_url }}" data-tex-rear="{{ 'mini-rear.webp' | asset_url }}"
-              {%- when 'nano' %} data-tex-top="{{ 'nano-top.webp' | asset_url }}" data-tex-rear="{{ 'nano-rear.webp' | asset_url }}" data-tex-front="{{ 'nano-front.webp' | asset_url }}" data-tex-left="{{ 'nano-left.webp' | asset_url }}" data-tex-right="{{ 'nano-right.webp' | asset_url }}"
-              {%- else %} data-tex-top="{{ 'qc-top.webp' | asset_url }}" data-tex-screen="{{ 'qc-screen.webp' | asset_url }}" data-tex-rear="{{ 'qc-rear.webp' | asset_url }}"
-            {%- endcase -%}>
-            {%- case s.model -%}
-              {%- when 'mini' -%}{%- assign poster = 'mini-three-quarter-1600.webp' -%}
-              {%- when 'nano' -%}{%- assign poster = 'nano-three-quarter-1600.webp' -%}
-              {%- else -%}{%- assign poster = 'qc-three-quarter-1600.webp' -%}
-            {%- endcase -%}
-            <img class="nd-viewer__poster" src="{{ poster | asset_url }}" alt="{{ product.title | escape }}" width="1600" height="1100" fetchpriority="high">
-            <canvas aria-label="{{ product.title | escape }} 3D" role="img"></canvas>
-            <span class="nd-viewer__hint" data-drag-hint aria-hidden="true"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h22M5 2 1 6l4 4M19 2l4 4-4 4"/></svg>{{ s.drag_label }}</span>
+          {%- case s.model -%}
+            {%- when 'mini' -%}{%- assign shots = 'mini-photo-2.webp,mini-top.webp,mini-photo-1.webp,mini-photo-4.webp,mini-three-quarter-1600.webp' -%}
+            {%- when 'nano' -%}{%- assign shots = 'nano-photo-1.webp,nano-top.webp,nano-photo-3.webp,nano-photo-2.webp,nano-three-quarter-1600.webp' -%}
+            {%- else -%}{%- assign shots = 'qc-photo-1.webp,qc-screen.webp,qc-photo-3.webp,qc-photo-5.webp,qc-three-quarter-1600.webp' -%}
+          {%- endcase -%}
+          {%- if s.view_photos != blank -%}{%- assign shots = s.view_photos -%}{%- endif -%}
+          {%- assign shot_list = shots | remove: ' ' | split: ',' -%}
+          <div class="pdp-3d__stage pdp-shots" data-shots-stage>
+            {%- for f in shot_list -%}
+              <figure class="pdp-shot{% if forloop.first %} is-on{% endif %}" data-shot="{{ forloop.index0 }}"><img src="{{ f | asset_url }}" alt="{{ product.title | escape }}" width="1800" height="1200"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></figure>
+            {%- endfor -%}
           </div>
           {%- liquid
             assign film_id = ''
@@ -160,7 +157,35 @@
         </div>
       {%- endunless -%}
 
-      {%- if s.hardware_choices.count > 1 or s.hardware_choices.count == 1 and s.soon_label != blank -%}
+      {%- assign info_only = false -%}
+      {%- if s.hardware_choices.count > 1 -%}{%- assign info_only = true -%}{%- endif -%}
+      {%- if info_only -%}
+        {%- assign plug_code = s.hardware_choices.first.handle | split: '-' | last -%}
+        <a class="btn btn--outline btn--nochev bundle-more" href="#BundleDetails-{{ section.id }}" data-bundle-more>{{ s.details_label | default: '詳しく見る' }}</a>
+        <hr>
+        <div class="bundle-info">
+          <h2 class="buy__h">{{ s.bundle_info_heading | default: 'セット販売について' }}</h2>
+          <p class="buy__sub">{{ s.bundle_info_text | default: 'このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。' }}</p>
+        </div>
+        <div class="bundle-go">
+          {%- for h in s.hardware_choices -%}
+            {%- liquid
+              if h.handle contains 'mini'
+                assign hw_name = 'Quad Cortex mini'
+                assign hw_url = all_products['quad-cortex-mini'].url | default: '/products/quad-cortex-mini'
+              else
+                assign hw_name = 'Quad Cortex'
+                assign hw_url = all_products['quad-cortex'].url | default: '/products/quad-cortex'
+              endif
+            -%}
+            <a class="btn {% if forloop.first %}btn--primary{% else %}btn--outline{% endif %} btn--nochev bundle-go__btn" href="{{ hw_url }}?plugin={{ plug_code }}">
+              <span>{{ hw_name }} {{ s.bundle_go_label | default: 'のページで購入' }}</span>
+              <span class="yen">{% render 'nd-price', price: h.price, compare: h.compare_at_price %}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+      {%- if s.hardware_choices.count == 1 and s.soon_label != blank -%}
         <hr>
         <div>
           <h2 class="buy__h" id="HwLabel-{{ section.id }}">{{ s.hardware_heading }}</h2>
@@ -200,6 +225,8 @@
             </span>
           {%- endif -%}
         </nav>
+      {%- endif -%}
+
       {%- endif -%}
 
       {%- if s.show_bundles and s.bundles.count > 0 -%}
@@ -257,6 +284,7 @@
         {%- if s.acc_note != blank -%}<p class="acc-note">{{ s.acc_note }}</p>{%- endif -%}
       {%- endif -%}
 
+      {%- unless info_only -%}
       <hr>
       <div class="total"><span>{{ s.total_label }}</span><strong class="yen" data-total>{% if base_price > 0 %}{{ base_price | money_without_trailing_zeros }}{% else %}{{ 'products.price_tbd' | t }}{% endif %}</strong></div>
       <p class="total-break" data-total-break></p>
@@ -277,6 +305,7 @@
         {{ form | payment_button }}
         <p class="buy__err" role="alert" data-error hidden></p>
       {%- endform -%}
+      {%- endunless -%}
 
       {%- if s.show_trial -%}
         <button type="button" class="btn btn--ext buy__trial" data-dialog-open="TrialDialog">{{ s.trial_label }}</button>
@@ -293,6 +322,7 @@
     </aside>
   </div>
 
+  {%- unless info_only -%}
   <div class="sticky-buy" data-sticky inert>
     <div class="container sticky-buy__inner">
       {% render 'nd-product-thumb', product: product, width: 160 %}
@@ -301,6 +331,7 @@
       <button class="btn btn--primary" type="button" data-buy-now>{{ s.buy_label }}</button>
     </div>
   </div>
+  {%- endunless -%}
 
   <script type="application/json" data-product-json>
     {
@@ -325,7 +356,7 @@
 </div>
 
 <script type="module" src="{{ 'nd-product.js' | asset_url }}"></script>
-{%- if section.settings.media_mode == '3d' -%}<script type="module" src="{{ 'nd-3d.js' | asset_url }}"></script>{%- endif -%}
+{%- if section.settings.media_mode == '3d' -%}<script src="{{ 'nd-shots.js' | asset_url }}" defer></script>{%- endif -%}
 
 {% schema %}
 {
@@ -342,11 +373,12 @@
     { "type": "text", "id": "plugs_more_label", "label": "Show all plugins", "default": "すべてのプラグインを表示（{n}）" },
     { "type": "header", "content": "Media" },
     { "type": "select", "id": "media_mode", "label": "Left column", "default": "gallery", "options": [
-      { "value": "gallery", "label": "Photo gallery" }, { "value": "3d", "label": "3D model + photos" }
+      { "value": "gallery", "label": "Photo gallery" }, { "value": "3d", "label": "Photo per view button + photos" }
     ] },
     { "type": "select", "id": "model", "label": "3D model", "default": "qc", "options": [
       { "value": "qc", "label": "Quad Cortex" }, { "value": "mini", "label": "Quad Cortex mini" }, { "value": "nano", "label": "Nano Cortex" }
     ] },
+    { "type": "text", "id": "view_photos", "label": "Photo for each view button (theme asset file names, comma separated, same order as the buttons)", "info": "Leave empty for the default product photos." },
     { "type": "text", "id": "view_labels", "label": "3D view buttons (comma separated)", "default": "全体,上面,入力と出力,正面" },
     { "type": "textarea", "id": "view_titles", "label": "3D view titles (separated by |)" },
     { "type": "textarea", "id": "view_captions", "label": "3D view captions (separated by |)" },
@@ -355,6 +387,11 @@
     { "type": "text", "id": "soon_label", "label": "Coming-soon option (shown until the second product exists)" },
     { "type": "text", "id": "soon_image", "label": "Coming-soon option photo (theme asset)" },
     { "type": "text", "id": "hardware_heading", "label": "Heading", "default": "本体を選ぶ" },
+    { "type": "paragraph", "content": "Plugin bundle pages (2 hardware choices) show no selector or cart: the bundle explanation and buttons to buy on the Quad Cortex / mini page with the plugin pre-selected." },
+    { "type": "text", "id": "details_label", "label": "Bundle page: details button", "default": "詳しく見る" },
+    { "type": "text", "id": "bundle_info_heading", "label": "Bundle page: heading", "default": "セット販売について" },
+    { "type": "textarea", "id": "bundle_info_text", "label": "Bundle page: explanation", "default": "このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。" },
+    { "type": "text", "id": "bundle_go_label", "label": "Bundle page: buy button (after the hardware name)", "default": "のページで購入" },
     { "type": "text", "id": "hardware_sub", "label": "Sub text", "default": "プラグインは Quad Cortex または Quad Cortex mini とのセットでご購入いただけます。" },
     { "type": "text", "id": "photos_label", "label": "Photos button", "default": "写真" },
     { "type": "text", "id": "film_label", "label": "Film button", "default": "▶ フル動画を見る" },
