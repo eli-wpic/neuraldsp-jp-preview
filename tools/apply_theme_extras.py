@@ -1271,15 +1271,27 @@ if mk in t: t = t[:t.index(mk)].rstrip() + '\n'
 p.write_text(t + css)
 print('round 35 ok')
 
-# ---- round 36: Neural's own 3D models (.glb, from NeuralDSP-3D-Web-Package) replace the photo-built boxes in every 3D spot ----
-# assets/nd-qc.glb, nd-mini.glb, nd-nano.glb + nd-studio.hdr (copied from the package); nd-3d.js loads them when window.ND_GLB names them
+# ---- round 36: Neural's own 3D models (from NeuralDSP-3D-Web-Package) replace the photo-built boxes in every 3D spot ----
+# Shopify refuses .glb/.hdr inside a theme, so: the .glb comes from each product's media (3D model) or a Files link in
+# Theme settings → 3D models (snippets/nd-3d-models.liquid); the studio .hdr ships as assets/nd-studio-rgbe.png (tools/hdr_to_png.py).
 p = THEME / 'layout/theme.liquid'
 t = p.read_text()
-if 'window.ND_GLB' not in t:
+t = re.sub(r"\n  <script>window\.ND_GLB=.*?</script>", '', t)
+if "render 'nd-3d-models'" not in t:
     i = t.index('<script type="importmap">'); j = t.index('</script>', i) + len('</script>')
-    t = t[:j] + ("\n  <script>window.ND_GLB={qc:{{ 'nd-qc.glb' | asset_url | json }},mini:{{ 'nd-mini.glb' | asset_url | json }},"
-                 "nano:{{ 'nd-nano.glb' | asset_url | json }},hdr:{{ 'nd-studio.hdr' | asset_url | json }}};</script>") + t[j:]
-    p.write_text(t)
-for f in ['nd-qc.glb', 'nd-mini.glb', 'nd-nano.glb', 'nd-studio.hdr']:
-    assert (THEME / 'assets' / f).exists(), f'missing assets/{f} (copy from the 3D package)'
+    t = t[:j] + "\n  {%- render 'nd-3d-models' -%}" + t[j:]
+p.write_text(t)
+p = THEME / 'config/settings_schema.json'
+sch = json.loads(p.read_text())
+if not any(g.get('name') == '3D models' for g in sch):
+    sch.append({'name': '3D models', 'settings': [
+        {'type': 'paragraph', 'content': "Neural's 3D models (.glb) for the homepage hero and product pages. Easiest: add the .glb to the product itself (Products → Quad Cortex → Media → Add media → choose the .glb); it is picked up automatically. Or upload it to Content → Files and paste the link below. Without either, the photo-built model is shown."},
+        {'type': 'text', 'id': 'glb_qc', 'label': 'Quad Cortex model link (.glb)'},
+        {'type': 'text', 'id': 'glb_mini', 'label': 'Quad Cortex mini model link (.glb)'},
+        {'type': 'text', 'id': 'glb_nano', 'label': 'Nano Cortex model link (.glb)'}]})
+    p.write_text(json.dumps(sch, ensure_ascii=False, indent=2))
+assert (THEME / 'assets/nd-studio-rgbe.png').exists(), 'missing assets/nd-studio-rgbe.png (tools/hdr_to_png.py)'
+assert (THEME / 'snippets/nd-3d-models.liquid').exists()
+bad = [f.name for f in (THEME / 'assets').iterdir() if f.suffix.lower() in ('.glb', '.gltf', '.hdr', '.usdz')]
+assert not bad, f'Shopify refuses these in a theme: {bad}'
 print('round 36 ok')

@@ -394,12 +394,23 @@ export class ND3D {
     requestAnimationFrame(() => this.el.classList.remove('is-swapping'));
   }
 
-  /** studio.hdr from the 3D package; the hand-placed photo-model lights are switched off */
+  /** studio.hdr from the 3D package, shipped as nd-studio-rgbe.png (Shopify refuses .hdr; tools/hdr_to_png.py packs it losslessly:
+      top half = R,G,B mantissas, bottom half = shared exponent). The hand-placed photo-model lights are switched off. */
   studio() {
     return (this._studio ||= (async () => {
-      const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
-      const tex = await new RGBELoader().loadAsync(window.ND_GLB.hdr);
-      tex.mapping = THREE.EquirectangularReflectionMapping;
+      const blob = await (await fetch(window.ND_GLB.env, { mode: 'cors' })).blob();
+      const bmp = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+      const w = bmp.width, h = bmp.height / 2, cv = document.createElement('canvas');
+      cv.width = w; cv.height = h * 2;
+      const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+      const px = g.getImageData(0, 0, w, h * 2).data, n = w * h, half = new Uint16Array(n * 4), toHalf = THREE.DataUtils.toHalfFloat;
+      for (let i = 0; i < n; i++) {
+        const s = Math.pow(2, px[(n + i) * 4] - 128) / 255; // same RGBE decode as three's RGBELoader
+        half[i * 4] = toHalf(px[i * 4] * s); half[i * 4 + 1] = toHalf(px[i * 4 + 1] * s); half[i * 4 + 2] = toHalf(px[i * 4 + 2] * s); half[i * 4 + 3] = toHalf(1);
+      }
+      const tex = new THREE.DataTexture(half, w, h, THREE.RGBAFormat, THREE.HalfFloatType);
+      Object.assign(tex, { flipY: true, mapping: THREE.EquirectangularReflectionMapping, colorSpace: THREE.LinearSRGBColorSpace, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false });
+      tex.needsUpdate = true;
       const pm = new THREE.PMREMGenerator(this.renderer);
       this.scene.environment = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
       this.scene.environmentIntensity = 1;

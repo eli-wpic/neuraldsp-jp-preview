@@ -199,5 +199,29 @@
         ]
       }
     ]
+  },
+  {
+    "name": "3D models",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Neural's 3D models (.glb) for the homepage hero and product pages. Easiest: add the .glb to the product itself (Products → Quad Cortex → Media → Add media → choose the .glb); it is picked up automatically. Or upload it to Content → Files and paste the link below. Without either, the photo-built model is shown."
+      },
+      {
+        "type": "text",
+        "id": "glb_qc",
+        "label": "Quad Cortex model link (.glb)"
+      },
+      {
+        "type": "text",
+        "id": "glb_mini",
+        "label": "Quad Cortex mini model link (.glb)"
+      },
+      {
+        "type": "text",
+        "id": "glb_nano",
+        "label": "Nano Cortex model link (.glb)"
+      }
+    ]
   }
 ]

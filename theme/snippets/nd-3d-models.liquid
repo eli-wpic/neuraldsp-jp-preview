@@ -1,0 +1,42 @@
+{%- comment -%}
+  Where nd-3d.js finds Neural's 3D models (.glb). Shopify does not take .glb files in a theme, so each model comes from:
+  1. the product's own media: upload the .glb as a 3D model on the product (Products → Quad Cortex → Media → Add → the .glb), or
+  2. a link in Theme settings → 3D models (a .glb uploaded to Content → Files → copy link), or
+  3. by default, the copy hosted with the GitHub preview (eli-wpic.github.io/neuraldsp-jp-preview/assets/nd-<qc|mini|nano>.glb),
+     so the 3D works right after the theme is uploaded. Moving the files to Shopify (1 or 2) is recommended for launch. The studio lighting ships in the theme as nd-studio-rgbe.png.
+{%- endcomment -%}
+{%- liquid
+  assign keys = 'qc,mini,nano' | split: ','
+  assign handles = 'quad-cortex,quad-cortex-mini,nano-cortex' | split: ','
+  capture glb_json
+    for k in keys
+      assign url = ''
+      case k
+        when 'qc'
+          assign url = settings.glb_qc
+        when 'mini'
+          assign url = settings.glb_mini
+        when 'nano'
+          assign url = settings.glb_nano
+      endcase
+      if url == blank
+        assign h = handles[forloop.index0]
+        assign m = all_products[h].media | where: 'media_type', 'model' | first
+        if m
+          assign src = m.sources | where: 'format', 'glb' | first
+          assign url = src.url
+        endif
+      endif
+      if url == blank
+        assign url = 'https://eli-wpic.github.io/neuraldsp-jp-preview/assets/nd-' | append: k | append: '.glb'
+      endif
+      if url != blank
+        echo k | json
+        echo ':'
+        echo url | json
+        echo ','
+      endif
+    endfor
+  endcapture
+-%}
+<script>window.ND_GLB={ {{- glb_json -}} env:{{ 'nd-studio-rgbe.png' | asset_url | json }}};</script>
