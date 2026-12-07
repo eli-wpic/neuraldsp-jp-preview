@@ -42,94 +42,85 @@
         "label": "Show the colour bar at the top",
         "default": true,
         "info": "Lets visitors switch between dark and white. Turn off to lock the site to the colour above."
-      },
-      {
-        "type": "header",
-        "content": "Seasonal campaign"
-      },
+      }
+    ]
+  },
+  {
+    "name": "Campaign",
+    "settings": [
       {
         "type": "paragraph",
-        "content": "To run a campaign: tick the box, set the dates, and pick two colours: Background and Buttons. Text, cards and the top strip adjust by themselves. Upload the campaign graphic in the home page banner."
+        "content": "A light seasonal layer over the normal site: a strip above the menu, a slight background tint, main buttons and small accents in the season colour, and the homepage campaign banner. Products, photos and layout stay the same. Off by default."
       },
       {
         "type": "checkbox",
         "id": "campaign_on",
-        "label": "Use the campaign colours",
+        "label": "Campaign on",
         "default": false
       },
       {
-        "type": "text",
-        "id": "campaign_label",
-        "label": "Campaign name (colour bar)",
-        "default": "BLACK FRIDAY"
+        "type": "select",
+        "id": "campaign_theme",
+        "label": "Theme",
+        "default": "hanabi",
+        "options": [
+          {
+            "value": "hatsuuri",
+            "label": "初売り (New Year) — gold"
+          },
+          {
+            "value": "sakura",
+            "label": "Sakura (spring) — dusty pink"
+          },
+          {
+            "value": "hanabi",
+            "label": "Hanabi (summer) — amber"
+          },
+          {
+            "value": "blackfriday",
+            "label": "Black Friday — red"
+          },
+          {
+            "value": "yearend",
+            "label": "年末 (year-end) — silver"
+          },
+          {
+            "value": "custom",
+            "label": "Campaign (custom colour)"
+          }
+        ]
       },
       {
         "type": "text",
         "id": "campaign_start",
-        "label": "Start date (YYYY-MM-DD)"
+        "label": "Start date",
+        "info": "YYYY-MM-DD, Japan time. Empty = starts now."
       },
       {
         "type": "text",
         "id": "campaign_end",
-        "label": "End date (YYYY-MM-DD)"
+        "label": "End date",
+        "info": "YYYY-MM-DD, Japan time. The theme switches itself off after this day."
       },
       {
-        "type": "color",
-        "id": "campaign_bg",
-        "label": "Background",
-        "default": "#050505"
+        "type": "paragraph",
+        "content": "Check before launch: add ?theme=hanabi (or hatsuuri, sakura, blackfriday, yearend, custom) to any page address — only you see it. ?theme=off ends the preview."
       },
       {
-        "type": "color",
-        "id": "campaign_accent",
-        "label": "Buttons and highlights",
-        "default": "#cb2b1e"
+        "type": "header",
+        "content": "Strip above the menu"
+      },
+      {
+        "type": "text",
+        "id": "campaign_label",
+        "label": "Campaign name",
+        "info": "e.g. 夏フェス"
       },
       {
         "type": "text",
         "id": "campaign_strip_text",
         "label": "Strip text",
-        "info": "e.g. 11/28（金）〜12/1（月）。The campaign name shows in the accent colour before it."
-      },
-      {
-        "type": "header",
-        "content": "Fine-tuning (optional — leave empty for automatic)"
-      },
-      {
-        "type": "color",
-        "id": "campaign_text",
-        "label": "Text colour (automatic: white on dark, black on light)"
-      },
-      {
-        "type": "color",
-        "id": "campaign_accent_text",
-        "label": "Text on buttons (automatic)"
-      },
-      {
-        "type": "color",
-        "id": "campaign_surface",
-        "label": "Cards and panels (automatic)"
-      },
-      {
-        "type": "color",
-        "id": "campaign_strip_bg",
-        "label": "Top strip background (automatic)"
-      },
-      {
-        "type": "image_picker",
-        "id": "campaign_bg_image",
-        "label": "Background image (optional)"
-      },
-      {
-        "type": "text",
-        "id": "campaign_bg_image_url",
-        "label": "Background image URL (optional)"
-      },
-      {
-        "type": "checkbox",
-        "id": "campaign_strip",
-        "label": "Show the campaign strip",
-        "default": true
+        "info": "e.g. 8/1 – 8/31"
       },
       {
         "type": "url",
@@ -137,31 +128,15 @@
         "label": "Strip link"
       },
       {
-        "type": "checkbox",
-        "id": "campaign_countdown",
-        "label": "Countdown to the end date",
-        "default": true
+        "type": "header",
+        "content": "Campaign (custom) theme"
       },
       {
-        "type": "text",
-        "id": "campaign_countdown_label",
-        "label": "Countdown label",
-        "default": "終了まで"
-      },
-      {
-        "type": "range",
-        "id": "campaign_glow",
-        "label": "Accent glow behind products (%)",
-        "min": 0,
-        "max": 40,
-        "step": 2,
-        "default": 14
-      },
-      {
-        "type": "checkbox",
-        "id": "campaign_grain",
-        "label": "Film grain texture",
-        "default": true
+        "type": "color",
+        "id": "campaign_accent",
+        "label": "Accent colour",
+        "default": "#7fd1c4",
+        "info": "Buttons and small accents for review / creator / launch campaigns. The background stays normal."
       }
     ]
   },

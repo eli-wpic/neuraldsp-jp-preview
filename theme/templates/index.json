@@ -3,20 +3,6 @@
     "qc3d": {
       "type": "nd-qc3d",
       "blocks": {
-        "campaign": {
-          "type": "campaign",
-          "settings": {
-            "enabled": false,
-            "dock_label": "キャンペーン",
-            "dock_sub": "mini + PLUGIN",
-            "model": "mini",
-            "eyebrow": "Neural DSP ／ Quad Cortex mini",
-            "title": "Quad Cortex mini にもPLUGINセットが登場",
-            "lead": "全12種類から選択可能",
-            "button_label": "詳しく見る",
-            "button_url": "/pages/quad-cortex-mini-plugin"
-          }
-        },
         "qc": {
           "type": "product",
           "settings": {
@@ -86,34 +72,9 @@
             "c4_body": "300種類の高品質IR、25種類のプリセットキャプチャーを搭載。",
             "awards": "asset:nano-awards.webp"
           }
-        },
-        "bf": {
-          "type": "campaign",
-          "settings": {
-            "enabled": false,
-            "follow_site": true,
-            "dock_label": "BLACK FRIDAY",
-            "dock_sub": "期間限定",
-            "model": "none",
-            "eyebrow": "Neural DSP ／ 期間限定キャンペーン",
-            "title": "BLACK\nFRIDAY",
-            "lead": "",
-            "button_label": "キャンペーン対象を見る",
-            "button_url": "/collections/all",
-            "banner": true,
-            "image_asset": "campaign-banner-bf.webp",
-            "fx_sheen": true,
-            "fx_glow": true,
-            "fx_sparks": true,
-            "fx_grain": false,
-            "fx_push": false,
-            "alt": "BLACK FRIDAY Sale 11.20 - 12.03"
-          }
         }
       },
       "block_order": [
-        "bf",
-        "campaign",
         "qc",
         "mini",
         "nano"
@@ -458,18 +419,19 @@
     "campaign_banner": {
       "type": "nd-campaign",
       "settings": {
-        "follow_site": true,
-        "full_width": false,
-        "alt": "BLACK FRIDAY Sale",
-        "url": "/collections/all",
-        "image_asset": "campaign-banner-bf.webp"
-      },
-      "disabled": true
+        "show_text": true,
+        "eyebrow": "",
+        "heading": "",
+        "dates": "",
+        "button_label": "",
+        "url": "",
+        "alt": ""
+      }
     }
   },
   "order": [
-    "qc3d",
     "campaign_banner",
+    "qc3d",
     "plugins",
     "compare",
     "cortex_control",

@@ -1,0 +1,54 @@
+{%- comment -%}
+  Campaign strip above the menu (only visible while a seasonal/campaign theme is on — see snippets/nd-season-head).
+  Text comes from Theme settings → Campaign. settings.nd_preview exists only in the GitHub preview build and adds a theme picker there.
+{%- endcomment -%}
+{%- if settings.campaign_label != blank or settings.campaign_strip_text != blank or settings.nd_preview -%}
+  {%- capture strip_inner -%}
+    <b class="nd-strip__name" data-pv="label">{{ settings.campaign_label }}</b>
+    <span class="nd-strip__text" data-pv="strip">{{ settings.campaign_strip_text }}</span>
+  {%- endcapture -%}
+  <div class="nd-strip nd-season-only" data-strip>
+    {%- if settings.campaign_strip_link != blank -%}<a href="{{ settings.campaign_strip_link }}">{{ strip_inner }}</a>{%- else -%}<div>{{ strip_inner }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+{%- if settings.nd_preview -%}
+  <div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script>
+{%- endif -%}

@@ -8,7 +8,41 @@
   <link rel="canonical" href="/neuraldsp-jp-preview/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>Quad Cortex mini &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement,live=false;if(live)h.dataset.scheme='campaign';try{var s=live?sessionStorage.getItem('nd-scheme-c'):localStorage.getItem('nd-scheme');if(s==='light'||s==='dark'||(s==='campaign'&&live))h.dataset.scheme=s}catch(e){}h.dataset.campaign=live?'live':''})()</script><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script><style>
+  html[data-season="hatsuuri"] { --s-bg: #0c0b09; --s-bg-rgb: 12, 11, 9; --s-accent: #c9a55a; --s-ink: #2a2008; }
+  html[data-season="sakura"] { --s-bg: #120a0e; --s-bg-rgb: 18, 10, 14; --s-accent: #d98fa6; --s-ink: #3a1220; }
+  html[data-season="hanabi"] { --s-bg: #070b1a; --s-bg-rgb: 7, 11, 26; --s-accent: #ffb547; --s-ink: #2a1a00; }
+  html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
+  html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
+  html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --dk-040405: color-mix(in srgb, #040405 55%, var(--s-bg)); --dk-050506: color-mix(in srgb, #050506 55%, var(--s-bg)); --dk-070708: color-mix(in srgb, #070708 55%, var(--s-bg)); --dk-0a0b0c: color-mix(in srgb, #0a0b0c 55%, var(--s-bg)); --dk-0c0d0f: color-mix(in srgb, #0c0d0f 55%, var(--s-bg)); --dk-0d0e10: color-mix(in srgb, #0d0e10 55%, var(--s-bg)); --dk-0e0f11: color-mix(in srgb, #0e0f11 55%, var(--s-bg)); --dk-121316: color-mix(in srgb, #121316 55%, var(--s-bg)); --dk-141517: color-mix(in srgb, #141517 55%, var(--s-bg)); --dk-15171a: color-mix(in srgb, #15171a 55%, var(--s-bg)); --dk-16181b: color-mix(in srgb, #16181b 55%, var(--s-bg)); --dk-1d1e20: color-mix(in srgb, #1d1e20 55%, var(--s-bg)); --dk-24282d: color-mix(in srgb, #24282d 55%, var(--s-bg)); --dk-303030: color-mix(in srgb, #303030 55%, var(--s-bg)); } /* dark panels pick up the same tint */
+  html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }
+  html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
+  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }
+  html:not([data-season]) .nd-season-only { display: none !important; }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement, c = false, th = "hanabi";
+    var st = null, en = null;
+    var ok = ['hatsuuri', 'sakura', 'hanabi', 'blackfriday', 'yearend', 'custom'], s = null;
+    var q = new URLSearchParams(location.search).get('theme');
+    try {
+      if (q === 'off') sessionStorage.removeItem('nd-season');
+      else if (q) sessionStorage.setItem('nd-season', q);
+      s = sessionStorage.getItem('nd-season');
+    } catch (e) { s = q && q !== 'off' ? q : null; }
+    if (s === 'on') s = th;
+    if (!s && c) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); /* Japan date */
+      if ((!st || today >= st) && (!en || today <= en)) s = th;
+    }
+    if (ok.indexOf(s) > -1) h.dataset.season = s;
+  })();
+</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-qc3d.css"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-product.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
   <script>
@@ -19,10 +53,50 @@
   </script>
   
 </head>
-<body class="template-object-object"><div class="nd-colorbar" role="group" aria-label="サイトの色">
+<body class="template-object-object"><div class="nd-strip nd-season-only" data-strip><div><b class="nd-strip__name" data-pv="label"></b>
+    <span class="nd-strip__text" data-pv="strip"></span></div></div><div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script><div class="nd-colorbar" role="group" aria-label="サイトの色">
       <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
       <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
-      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button></div>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button>
+    </div>
     <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
   <div id="shopify-section-header" class="shopify-section"><header class="site-header">
   <div class="container site-header__inner">

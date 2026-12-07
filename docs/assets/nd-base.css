@@ -356,3 +356,37 @@ html[data-scheme="campaign"] .section-head h2::after, html[data-scheme="campaign
 /* sale price (Shopify compare-at price) */
 .yen-was { color: var(--text-3); font-weight: 400; font-size: .72em; margin-right: 6px; text-decoration-thickness: 1.5px; }
 .sale-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; background: var(--btn1-bg); color: var(--btn1-fg); font-size: var(--fs-xs); font-weight: 700; vertical-align: middle; letter-spacing: .02em; }
+
+/* seasonal / campaign theme layer (snippets/nd-season-head) */
+.nd-strip { background: rgba(var(--ink-rgb), .04); border-bottom: 1px solid var(--line); }
+.nd-strip > a, .nd-strip > div { min-height: 36px; padding: 6px var(--gutter); gap: 4px 14px; font-size: var(--fs-xs); font-weight: 500; color: var(--text-2); }
+html[data-season] .nd-strip__name { color: var(--s-text); font-family: inherit; font-stretch: normal; font-variation-settings: normal; font-size: var(--fs-s); font-weight: 700; letter-spacing: .04em; }
+html[data-season] .eyebrow { color: var(--s-text); }
+html[data-season] .site-header a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--s-text); }
+html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--s-accent) 40%, transparent); }
+.nd-sban { position: relative; overflow: hidden; background: var(--bg-inset); }
+.nd-sban__media { position: relative; aspect-ratio: 3 / 1; max-height: 78vh; }
+.nd-sban__media > img, .nd-sban__media > video, .nd-sban__guide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nd-sban__m { display: none !important; }
+@media (max-width: 749px) {
+  .nd-sban:not(.nd-sban--one) .nd-sban__media, .nd-sban__media:has(.nd-sban__guide) { aspect-ratio: 4 / 5; max-height: none; }
+  .nd-sban:not(.nd-sban--one) .nd-sban__d, .nd-sban__guide .nd-sban__d { display: none !important; }
+  .nd-sban:not(.nd-sban--one) .nd-sban__m, .nd-sban__guide .nd-sban__m { display: block !important; }
+}
+.nd-sban__guide { display: flex; align-items: flex-start; justify-content: flex-end; padding: 14px 18px; border: 1px dashed var(--line-strong); box-sizing: border-box; color: var(--text-3, var(--text-2)); font-size: var(--fs-xs); background: rgba(var(--ink-rgb), .03); }
+.nd-sban__text { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .72), rgba(var(--bg-rgb), 0) 62%); pointer-events: none; }
+.nd-sban__text .container { width: 100%; }
+.nd-sban__copy { max-width: 520px; pointer-events: auto; }
+.nd-sban__h { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.2; color: var(--text-hi); margin: 6px 0 0; }
+.nd-sban__dates { color: var(--text-2); font-size: var(--fs-s); margin-top: 8px; }
+.nd-sban__copy .btn { margin-top: 18px; }
+.nd-sban__copy .btn:empty, .nd-sban__copy > :empty { display: none; }
+@media (max-width: 749px) {
+  .nd-sban__text { align-items: flex-end; padding-bottom: 24px; }
+  .nd-sban.has-text .nd-sban__media::after { background: linear-gradient(0deg, rgba(var(--bg-rgb), .8), rgba(var(--bg-rgb), 0) 55%); }
+}
+.nd-sban__link { position: absolute; inset: 0; }
+html[data-season] .shopify-section:has(> .nd-sban) + .shopify-section > .qc3d { margin-top: 0; } /* the 3D hero normally tucks under the header */
+.nd-season-pick { position: fixed; left: 12px; bottom: 12px; z-index: 90; background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; font-size: var(--fs-xs); color: var(--text-2); }
+.nd-season-pick select { margin-left: 6px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 6px; }

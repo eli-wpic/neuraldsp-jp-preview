@@ -1165,3 +1165,108 @@ mk = '\n/* user manual pages'
 if mk in t: t = t[:t.index(mk)].rstrip() + '\n'
 p.write_text(t + css)
 print('round 34 ok')
+
+# ---- round 35: seasonal/campaign themes = a light layer over the normal site (strip, slight tint, main buttons, accents) + homepage banner (video/still/GIF) ----
+# replaces the old full-recolour "campaign" colour scheme, banner effects and hero-dock campaign items
+p = THEME / 'layout/theme.liquid'
+t = p.read_text()
+if 'nd-season-head' not in t:
+    first, rest = t.split('\n', 1)
+    if first.startswith('{%- comment -%} Campaign colours'): t = rest
+    t = t.replace('data-ctone="{{ campaign_tone }}"', 'data-ctone="dark"')
+    a = t.index("  {%- liquid\n    assign today = 'now'"); b = t.index("  {{ 'nd-base.css'")
+    t = t[:a] + ("  {%- if settings.color_bar -%}<script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script>{%- endif -%}\n"
+                 "  {%- render 'nd-season-head' -%}\n") + t[b:]
+    a = t.index("  {%- if campaign_live and settings.campaign_strip -%}"); b = t.index("  {%- if settings.color_bar -%}\n    <div class=\"nd-colorbar\"")
+    t = t[:a] + "  {%- render 'nd-season-strip' -%}\n" + t[b:]
+    t = re.sub(r"\n      \{%- if campaign_live -%\}<button type=\"button\" data-scheme-set=\"campaign\".*?\{%- endif -%\}", '', t)
+    assert 'campaign_live' not in t, 'campaign_live left in theme.liquid'
+    p.write_text(t)
+# Theme settings: campaign settings move out of Colours into their own group
+p = THEME / 'config/settings_schema.json'
+sch = json.loads(p.read_text())
+for g in sch:
+    if g.get('name') == 'Colours':
+        keep, drop = [], False
+        for x in g['settings']:
+            if x.get('type') == 'header' and ('ampaign' in x.get('content', '') or 'Fine-tuning' in x.get('content', '')): drop = True; continue
+            if (x.get('id') or '').startswith('campaign_') or (x.get('type') == 'paragraph' and 'campaign' in x.get('content', '')): continue
+            if drop and x.get('type') == 'header': drop = False
+            if not drop: keep.append(x)
+        g['settings'] = keep
+sch = [g for g in sch if g.get('name') != 'Campaign']
+camp = {'name': 'Campaign', 'settings': [
+    {'type': 'paragraph', 'content': 'A light seasonal layer over the normal site: a strip above the menu, a slight background tint, main buttons and small accents in the season colour, and the homepage campaign banner. Products, photos and layout stay the same. Off by default.'},
+    {'type': 'checkbox', 'id': 'campaign_on', 'label': 'Campaign on', 'default': False},
+    {'type': 'select', 'id': 'campaign_theme', 'label': 'Theme', 'default': 'hanabi', 'options': [
+        {'value': 'hatsuuri', 'label': '初売り (New Year) — gold'}, {'value': 'sakura', 'label': 'Sakura (spring) — dusty pink'},
+        {'value': 'hanabi', 'label': 'Hanabi (summer) — amber'}, {'value': 'blackfriday', 'label': 'Black Friday — red'},
+        {'value': 'yearend', 'label': '年末 (year-end) — silver'}, {'value': 'custom', 'label': 'Campaign (custom colour)'}]},
+    {'type': 'text', 'id': 'campaign_start', 'label': 'Start date', 'info': 'YYYY-MM-DD, Japan time. Empty = starts now.'},
+    {'type': 'text', 'id': 'campaign_end', 'label': 'End date', 'info': 'YYYY-MM-DD, Japan time. The theme switches itself off after this day.'},
+    {'type': 'paragraph', 'content': 'Check before launch: add ?theme=hanabi (or hatsuuri, sakura, blackfriday, yearend, custom) to any page address — only you see it. ?theme=off ends the preview.'},
+    {'type': 'header', 'content': 'Strip above the menu'},
+    {'type': 'text', 'id': 'campaign_label', 'label': 'Campaign name', 'info': 'e.g. 夏フェス'},
+    {'type': 'text', 'id': 'campaign_strip_text', 'label': 'Strip text', 'info': 'e.g. 8/1 – 8/31'},
+    {'type': 'url', 'id': 'campaign_strip_link', 'label': 'Strip link'},
+    {'type': 'header', 'content': 'Campaign (custom) theme'},
+    {'type': 'color', 'id': 'campaign_accent', 'label': 'Accent colour', 'default': '#7fd1c4', 'info': 'Buttons and small accents for review / creator / launch campaigns. The background stays normal.'}]}
+idx = next(i for i, g in enumerate(sch) if g.get('name') == 'Colours') + 1
+sch.insert(idx, camp)
+p.write_text(json.dumps(sch, ensure_ascii=False, indent=2))
+p = THEME / 'config/settings_data.json'
+sd = json.loads(p.read_text())
+if isinstance(sd.get('current'), dict):
+    for k in [k for k in sd['current'] if k.startswith('campaign_')]: del sd['current'][k]
+    p.write_text(json.dumps(sd, ensure_ascii=False, indent=2))
+# homepage: banner first; old hero-dock campaign items out
+head, d = load('index')
+q = d['sections']['qc3d']
+for b in ('bf', 'campaign'):
+    q.get('blocks', {}).pop(b, None)
+    if b in q.get('block_order', []): q['block_order'].remove(b)
+d['sections']['campaign_banner'] = {'type': 'nd-campaign', 'settings': {'show_text': True, 'eyebrow': '', 'heading': '', 'dates': '', 'button_label': '', 'url': '', 'alt': ''}}
+d['order'] = ['campaign_banner'] + [o for o in d['order'] if o != 'campaign_banner']
+save('index', head, d)
+(THEME / 'snippets/nd-banner.liquid').unlink(missing_ok=True)
+css = '''
+/* seasonal / campaign theme layer (snippets/nd-season-head) */
+.nd-strip { background: rgba(var(--ink-rgb), .04); border-bottom: 1px solid var(--line); }
+.nd-strip > a, .nd-strip > div { min-height: 36px; padding: 6px var(--gutter); gap: 4px 14px; font-size: var(--fs-xs); font-weight: 500; color: var(--text-2); }
+html[data-season] .nd-strip__name { color: var(--s-text); font-family: inherit; font-stretch: normal; font-variation-settings: normal; font-size: var(--fs-s); font-weight: 700; letter-spacing: .04em; }
+html[data-season] .eyebrow { color: var(--s-text); }
+html[data-season] .site-header a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--s-text); }
+html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--s-accent) 40%, transparent); }
+.nd-sban { position: relative; overflow: hidden; background: var(--bg-inset); }
+.nd-sban__media { position: relative; aspect-ratio: 3 / 1; max-height: 78vh; }
+.nd-sban__media > img, .nd-sban__media > video, .nd-sban__guide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nd-sban__m { display: none !important; }
+@media (max-width: 749px) {
+  .nd-sban:not(.nd-sban--one) .nd-sban__media, .nd-sban__media:has(.nd-sban__guide) { aspect-ratio: 4 / 5; max-height: none; }
+  .nd-sban:not(.nd-sban--one) .nd-sban__d, .nd-sban__guide .nd-sban__d { display: none !important; }
+  .nd-sban:not(.nd-sban--one) .nd-sban__m, .nd-sban__guide .nd-sban__m { display: block !important; }
+}
+.nd-sban__guide { display: flex; align-items: flex-start; justify-content: flex-end; padding: 14px 18px; border: 1px dashed var(--line-strong); box-sizing: border-box; color: var(--text-3, var(--text-2)); font-size: var(--fs-xs); background: rgba(var(--ink-rgb), .03); }
+.nd-sban__text { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .72), rgba(var(--bg-rgb), 0) 62%); pointer-events: none; }
+.nd-sban__text .container { width: 100%; }
+.nd-sban__copy { max-width: 520px; pointer-events: auto; }
+.nd-sban__h { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.2; color: var(--text-hi); margin: 6px 0 0; }
+.nd-sban__dates { color: var(--text-2); font-size: var(--fs-s); margin-top: 8px; }
+.nd-sban__copy .btn { margin-top: 18px; }
+.nd-sban__copy .btn:empty, .nd-sban__copy > :empty { display: none; }
+@media (max-width: 749px) {
+  .nd-sban__text { align-items: flex-end; padding-bottom: 24px; }
+  .nd-sban.has-text .nd-sban__media::after { background: linear-gradient(0deg, rgba(var(--bg-rgb), .8), rgba(var(--bg-rgb), 0) 55%); }
+}
+.nd-sban__link { position: absolute; inset: 0; }
+html[data-season] .shopify-section:has(> .nd-sban) + .shopify-section > .qc3d { margin-top: 0; } /* the 3D hero normally tucks under the header */
+.nd-season-pick { position: fixed; left: 12px; bottom: 12px; z-index: 90; background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; font-size: var(--fs-xs); color: var(--text-2); }
+.nd-season-pick select { margin-left: 6px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 6px; }
+'''
+p = THEME / 'assets/nd-base.css'
+t = p.read_text()
+mk = '\n/* seasonal / campaign theme layer'
+if mk in t: t = t[:t.index(mk)].rstrip() + '\n'
+p.write_text(t + css)
+print('round 35 ok')
