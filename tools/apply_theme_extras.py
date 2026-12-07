@@ -1042,9 +1042,9 @@ for tpl in ('page.quadcortex-plugin-bundle', 'page.quadcortex-mini-plugin-bundle
             sec['settings']['eyebrow'] = ''; sec['settings']['heading'] = ''
     save(tpl, head, d)
 css = '''
-/* plugin rows: compatibility + bundle-only tags (solid, white on dark / black on light — never coloured, never outlined pills) */
+/* plugin rows: compatibility + bundle-only tags (lined boxes, no fill — never coloured) */
 .plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
-.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 5px; background: var(--text-hi); color: var(--bg); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; background: none; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
 .plug-tags svg { width: 12px; height: 12px; flex: none; }
 .plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }
 '''

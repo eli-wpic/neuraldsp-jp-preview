@@ -67,6 +67,7 @@
       </select>
     </label>
   </div>
+  <style>.nd-sban__sample{position:absolute;top:12px;right:14px;z-index:2;padding:3px 8px;border-radius:4px;background:#fff;color:#0b0b0b;font-size:11px;font-weight:600;pointer-events:none}</style>
   <script>
     (function () {
       /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
@@ -83,6 +84,15 @@
         var t = T[s]; if (!t) return;
         var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
         document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+        /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
+        var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
+        if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
+        var base = css.href.replace(/neuraldsp-jp-preview/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        media.innerHTML = ['d', 'm'].map(function (k) {
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
+          return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
+        }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');
       }
       function set(s) {
         if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
@@ -281,6 +291,7 @@
   <div class="container">
     <header class="section-head reveal"><p class="eyebrow">Sound Discovery</p><h2 id="PluginsTitle-plugins">あなたの音を、見つけよう。</h2><div class="nd-prose"><p>プラグインは、PC / Mac でギターやベースの音を作るソフトウェアです。対応プラグインは Quad Cortex / Quad Cortex mini にも読み込めます（Nano Cortex は非対応）。</p></div></header>
 
+    <div class="plug-layout">
     <div class="tone reveal">
       <p class="tone__label" data-label-genre="サウンドの傾向で探す" data-label-type="タイプで探す">サウンドの傾向で探す</p>
       <div class="tone__tabs" role="tablist" aria-label="サウンドの傾向で探す" data-tone-filter></div>
@@ -631,6 +642,7 @@
 
           </template>
         </article><p class="tone__empty" data-tone-empty hidden>該当するプラグインはありません</p>
+    </div>
     </div></div>
 <dialog class="nd-dialog nd-trial" data-trial-dialog aria-label="14日間無料体験">
   <button type="button" class="nd-dialog__close" data-dialog-close aria-label="閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>

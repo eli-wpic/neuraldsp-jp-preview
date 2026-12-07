@@ -11,6 +11,7 @@
       {%- if s.body != blank -%}<div class="nd-prose">{{ s.body }}</div>{%- endif -%}
     </header>
 
+    <div class="plug-layout">
     <div class="tone reveal">
       <p class="tone__label" data-label-genre="{{ s.rail_label | escape }}" data-label-type="{{ s.rail_label_type | default: 'タイプで探す' | escape }}">{{ s.rail_label }}</p>
       <div class="tone__tabs" role="tablist" aria-label="{{ s.rail_label | escape }}" data-tone-filter></div>
@@ -89,6 +90,7 @@
         </article>
       {%- endfor -%}
       <p class="tone__empty" data-tone-empty hidden>{{ s.empty_label }}</p>
+    </div>
     </div>
 
     {%- assign more = collections[s.more_collection].products -%}

@@ -543,8 +543,21 @@ function initScroll(sec) {
   // the story finishes at HOLD of the scroll length; the rest keeps the last screen (04, awards) on screen before the page moves on
   const HOLD = 0.8;
   const progress = () => { if (!n) return 0; const r = sec.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, (r.height - innerHeight) * HOLD))) * n; };
+  // scrolling back up never replays the story in reverse (04 → 03 → 02 → 01): it goes straight to the opening screen (00);
+  // scrolling down again resumes the story from where the page is. Button jumps (00–04, dock) are not counted as scrolling up.
+  let lastY = scrollY, rewound = false, jumpUntil = 0;
+  const rewind = () => {
+    rewound = true;
+    if (!view) return;
+    stage.classList.add('is-swapping');
+    view.progress = view.shown = 0; view.spin = view.spinVel = 0; view.tiltTo = 0;
+    setTimeout(() => stage.classList.remove('is-swapping'), 180);
+  };
   const update = () => {
-    const p = progress(); view?.setProgress(p);
+    const raw = progress(), dy = scrollY - lastY; lastY = scrollY;
+    if (performance.now() > jumpUntil) { if (dy < -1 && raw > 0.02 && !rewound) rewind(); else if (dy > 1) rewound = false; }
+    if (raw <= 0.001) rewound = false;
+    const p = rewound ? 0 : raw; view?.setProgress(p);
     const active = Math.round(p);
     chapters.forEach((c, i) => {
       c.style.opacity = Math.max(0, Math.min(1, 1 - Math.abs(p - i) * 2.4));
@@ -555,7 +568,7 @@ function initScroll(sec) {
     sec.dataset.chapter = active;
     sec.style.setProperty('--p', n ? p / n : 0);
   };
-  const goto = (i, behavior) => { const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n ? (i / n) * (r.height - innerHeight) * HOLD : 0) + (i ? 2 : 0), behavior }); };
+  const goto = (i, behavior) => { jumpUntil = performance.now() + 1500; rewound = false; const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n ? (i / n) * (r.height - innerHeight) * HOLD : 0) + (i ? 2 : 0), behavior }); };
   sec.addEventListener('click', (e) => { const b = e.target.closest('[data-goto]'); if (b) goto(+b.dataset.goto, reduced ? 'auto' : 'smooth'); });
 
   const showMedia = (id) => {
@@ -567,7 +580,7 @@ function initScroll(sec) {
     if (!next || next === cur) return;
     // back to the top of the hero first so the new item starts at its opening view
     const top = scrollY + sec.getBoundingClientRect().top;
-    if (scrollY > top + 2) scrollTo({ top, behavior: 'auto' });
+    if (scrollY > top + 2) { jumpUntil = performance.now() + 600; scrollTo({ top, behavior: 'auto' }); }
     cur.hidden = true; next.hidden = false; cur = next;
     docks.forEach((d) => d.setAttribute('aria-selected', String(d.dataset.dockItem === id)));
     sec.classList.toggle('is-single', next.dataset.kind === 'campaign');

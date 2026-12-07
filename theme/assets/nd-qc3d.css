@@ -57,7 +57,7 @@
 .chapter__num { font-size: var(--fs-s); font-weight: 500; color: var(--accent); }
 .chapter__num span { color: var(--text-2); margin-left: 12px; }
 .chapter__title { font-size: var(--fs-xl); line-height: 1.25; font-weight: 700; }
-.chapter--right .chapter__title { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; line-height: 0.95; }
+.chapter--right .chapter__title { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; font-size: var(--fs-display); line-height: 0.9; letter-spacing: -0.01em; } /* same type as the opening screen (00) */
 .chapter__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 6px; }
 .chapter__key { font-size: var(--fs-xs); color: var(--text-3); }
 .chapter__key b { color: var(--text-2); font-weight: 500; }
@@ -66,7 +66,7 @@
 .chapter__list b { font-weight: 600; color: var(--text); }
 .price { font-size: var(--fs-l); font-weight: 700; margin-right: 8px; }
 .price small { font-size: var(--fs-xs); font-weight: 400; color: var(--text-3); margin-left: 4px; }
-.price--xl { font-size: var(--fs-xl); }
+.price--xl { font-size: var(--fs-l); } /* last screen (04) price = same size as the opening screen */
 
 
 /* chapter nav: a quiet vertical stepper on the right edge */

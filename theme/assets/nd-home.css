@@ -236,19 +236,20 @@
 .tone__tabs button::after { display: none; }
 .tone__ink { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent); transition: transform .4s var(--ease-out), width .4s var(--ease-out); pointer-events: none; }
 
-/* genre tabs scroll with the page; a slim floating pill takes over while you browse the plugins */
+/* genre filter: on desktop a side list that stays beside the plugin list while you scroll it; on phones the tabs scroll with the page (nothing floats) */
 .tone { position: static; background: none; }
-.tone-pill { position: fixed; z-index: 45; top: 76px; left: 50%; translate: -50% -8px; display: flex; gap: 2px; padding: 4px; border-radius: 999px; max-width: calc(100vw - 2 * var(--gutter)); overflow-x: auto; scrollbar-width: none;
-  background: rgba(var(--bg-rgb), .72); border: 1px solid var(--line-2); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
-.tone-pill.is-in { opacity: 1; translate: -50% 0; pointer-events: auto; }
-.tone-pill::-webkit-scrollbar { display: none; }
-.tone-pill button { flex: none; padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font: 600 var(--fs-xs)/1 var(--font); cursor: pointer; white-space: nowrap; transition: background-color .2s, color .2s; }
-.tone-pill button:hover { color: var(--text); }
-.tone-pill button.is-on { background: var(--paper); color: var(--on-paper); }
+@media (min-width: 1024px) {
+  .plug-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 clamp(32px, 4vw, 56px); align-items: start; }
+  .plug-layout > .tone { position: sticky; top: 96px; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 36px 0 0; border-bottom: 0; }
+  .plug-layout .tone__tabs { flex-direction: column; flex-wrap: nowrap; gap: 0; border-bottom: 0; border-left: 1px solid var(--line); }
+  .plug-layout .tone__tabs button { text-align: left; padding: 10px 0 10px 16px; font-size: var(--fs-s); line-height: 1.3; }
+  .plug-layout .tone__tabs button[aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; background: var(--accent); }
+  .plug-layout .tone__ink { display: none; }
+  .plug-layout .tone__count { text-align: left; min-width: 0; font-size: var(--fs-xs); }
+}
 
-/* plugin rows: compatibility + bundle-only tags (solid, white on dark / black on light — never coloured, never outlined pills) */
+/* plugin rows: compatibility + bundle-only tags (lined boxes, no fill — never coloured) */
 .plug-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 2px 0 0; padding: 0; }
-.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 5px; background: var(--text-hi); color: var(--bg); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; line-height: 1.3; }
+.plug-tags li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 4px; background: none; border: 1px solid var(--line-strong); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
 .plug-tags svg { width: 12px; height: 12px; flex: none; }
 .plugin-copy .compat-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -6px; }
