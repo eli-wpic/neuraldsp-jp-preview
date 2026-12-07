@@ -258,7 +258,9 @@ export class ND3D {
     key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
     const rim = new THREE.DirectionalLight(0xa9c8ff, 1.6); rim.position.set(4, 3, -6);
     const warm = new THREE.DirectionalLight(0xffb98a, 0.55); warm.position.set(6, 1.2, 3);
-    this.scene.add(key, rim, warm, new THREE.AmbientLight(0xffffff, 0.08));
+    const amb = new THREE.AmbientLight(0xffffff, 0.08);
+    this.rig = [key, rim, warm, amb];
+    this.scene.add(key, rim, warm, amb);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.14 }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; this.scene.add(ground);
   }
@@ -273,6 +275,8 @@ export class ND3D {
   async setModel(key) {
     const token = (this._tok = (this._tok || 0) + 1);
     const M = MODELS[key] || MODELS.qc, G = geo(M);
+    const glb = window.ND_GLB && window.ND_GLB[key];
+    if (glb) return this.setGLB(key, M, G, glb, token);
     const urls = this.texUrls(key);
     const group = new THREE.Group();
     const tl = new THREE.TextureLoader();
@@ -361,6 +365,47 @@ export class ND3D {
     this.model = group; this.scene.add(group);
     Object.assign(this, { M, G, key, views: viewsFor(M, this.mode), screenMat, leds, spin: 0, spinVel: 0 });
     requestAnimationFrame(() => this.el.classList.remove('is-swapping'));
+  }
+
+  /** Neural's own 3D model (.glb) lit by its studio HDR with neutral tone mapping, exactly as supplied (materials untouched) */
+  async setGLB(key, M, G, url, token) {
+    if (this.model) this.el.classList.add('is-swapping');
+    if (!ND3D.gltf) {
+      const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/DRACOLoader.js')]);
+      ND3D.gltf = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/libs/draco/gltf/'));
+    }
+    const [gltf] = await Promise.all([ND3D.gltf.loadAsync(url), this.studio()]);
+    if (token !== this._tok) return;
+    const obj = gltf.scene;
+    const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    obj.position.set(-c.x, -box.min.y, -c.z);
+    const inner = new THREE.Group(); inner.add(obj);
+    inner.scale.setScalar(M.W / Math.max(1e-6, size.x));
+    if (M.glbRot) inner.rotation.y = M.glbRot;
+    const group = new THREE.Group(); group.add(inner);
+    const ao = new THREE.Mesh(new THREE.PlaneGeometry(M.W * 1.35, M.D * 1.55), new THREE.MeshBasicMaterial({ map: aoTexture(), transparent: true, depthWrite: false, opacity: 0.8 }));
+    ao.rotation.x = -Math.PI / 2; ao.position.y = 0.002; group.add(ao);
+    if (this.model) {
+      this.scene.remove(this.model);
+      this.model.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => { m.map?.dispose(); m.dispose(); }); });
+    }
+    this.model = group; this.scene.add(group);
+    Object.assign(this, { M, G, key, views: viewsFor(M, this.mode), screenMat: null, leds: [], spin: 0, spinVel: 0 });
+    requestAnimationFrame(() => this.el.classList.remove('is-swapping'));
+  }
+
+  /** studio.hdr from the 3D package; the hand-placed photo-model lights are switched off */
+  studio() {
+    return (this._studio ||= (async () => {
+      const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
+      const tex = await new RGBELoader().loadAsync(window.ND_GLB.hdr);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      const pm = new THREE.PMREMGenerator(this.renderer);
+      this.scene.environment = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose();
+      this.scene.environmentIntensity = 1;
+      this.renderer.toneMapping = THREE.NeutralToneMapping; this.renderer.toneMappingExposure = 1;
+      this.rig.forEach((l) => (l.visible = false));
+    })());
   }
 
   frame(p) {

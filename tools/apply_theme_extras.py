@@ -1270,3 +1270,16 @@ mk = '\n/* seasonal / campaign theme layer'
 if mk in t: t = t[:t.index(mk)].rstrip() + '\n'
 p.write_text(t + css)
 print('round 35 ok')
+
+# ---- round 36: Neural's own 3D models (.glb, from NeuralDSP-3D-Web-Package) replace the photo-built boxes in every 3D spot ----
+# assets/nd-qc.glb, nd-mini.glb, nd-nano.glb + nd-studio.hdr (copied from the package); nd-3d.js loads them when window.ND_GLB names them
+p = THEME / 'layout/theme.liquid'
+t = p.read_text()
+if 'window.ND_GLB' not in t:
+    i = t.index('<script type="importmap">'); j = t.index('</script>', i) + len('</script>')
+    t = t[:j] + ("\n  <script>window.ND_GLB={qc:{{ 'nd-qc.glb' | asset_url | json }},mini:{{ 'nd-mini.glb' | asset_url | json }},"
+                 "nano:{{ 'nd-nano.glb' | asset_url | json }},hdr:{{ 'nd-studio.hdr' | asset_url | json }}};</script>") + t[j:]
+    p.write_text(t)
+for f in ['nd-qc.glb', 'nd-mini.glb', 'nd-nano.glb', 'nd-studio.hdr']:
+    assert (THEME / 'assets' / f).exists(), f'missing assets/{f} (copy from the 3D package)'
+print('round 36 ok')

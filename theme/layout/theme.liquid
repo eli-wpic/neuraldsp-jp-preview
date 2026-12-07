@@ -33,6 +33,7 @@
     {{ 'nd-product.css' | asset_url | stylesheet_tag }}
   {%- endif -%}
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <script>window.ND_GLB={qc:{{ 'nd-qc.glb' | asset_url | json }},mini:{{ 'nd-mini.glb' | asset_url | json }},nano:{{ 'nd-nano.glb' | asset_url | json }},hdr:{{ 'nd-studio.hdr' | asset_url | json }}};</script>
   <script>
     window.ndTheme = {
       routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | append: '.js' | json }}, root: {{ routes.root_url | json }} },
