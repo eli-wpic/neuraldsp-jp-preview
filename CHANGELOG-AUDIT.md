@@ -3,6 +3,7 @@
 Covers everything since commit 38e8499. Every theme edit is a numbered round in `tools/apply_theme_extras.py` (rounds 42f–57), so it survives a re-run from the original theme.
 
 ## Bugs fixed
+- **The Nano jacks rendered as hollow tubes on iPad (round 60).** The 3D camera's depth range (0.1–100) was too wide for iPad graphics chips, so the inside of the jack sockets showed through. The range is now 0.5–40, which fits the model and camera distances with room to spare. Camera only; materials and lighting unchanged.
 - **The PSU pages had no cart.** Any product with two hardware choices was treated as a plugin set: no cart, and buttons to 「Quad Cortex のページで購入」 linking to `/products/quad-cortex?plugin=psu`. This went unnoticed while the mini PSU did not exist. Once Neural published it, both PSU pages broke, and the live store would have broken the same way. The plugin-set layout now applies only to plugin bundles. The PSU pages show the type picker and the cart again.
 - **Plugin pages had broken images.** System requirement and overview pictures pointed at an old live theme (`…/t/23/assets/…`) that Shopify no longer serves. They now ship in the theme as `assets/pl-*.webp`, taken from the live store's current copies and resized from 2–7 MB to 80–280 KB each.
 - **Plugin-set pages were wider than a phone screen.** The 「Quad Cortex mini のページで購入」 button could not wrap, so 25 pages scrolled sideways by 38px at 390px wide. The buttons now wrap.

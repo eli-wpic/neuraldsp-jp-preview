@@ -2321,3 +2321,13 @@ t = t.replace("(vid ? '.mp4' : '.jpg');", "(vid ? '.mp4' : '.jpg') + '?v=59';")
 p.write_text(t)
 assert 'vid = false;' in t and "'?v=59'" in t
 print('round 59 ok')
+
+# ---- round 60: tighter camera depth range. With 0.1–100, iPad GPUs lacked depth precision and drew the inside of the
+# Nano jack sockets as hollow tubes. The model is 3 units wide and the camera stays 3+ units away, so 0.5–40 is safe.
+# Camera only; materials, lighting and tone mapping untouched.
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+if 'PerspectiveCamera(30, 1, 0.1, 100)' in t:
+    t = t.replace('PerspectiveCamera(30, 1, 0.1, 100)', 'PerspectiveCamera(30, 1, 0.5, 40)', 1)
+    p.write_text(t)
+assert 'PerspectiveCamera(30, 1, 0.5, 40)' in t
+print('round 60 ok')

@@ -233,7 +233,7 @@ export class ND3D {
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.45;
-    this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.5, 40);
     this.progress = 0; this.shown = 0;
     this.spin = 0; this.spinVel = 0; this.dragging = false;
     this.tilt = 0; this.tiltTo = 0; // product pages: drag up/down to look down at the screen or across at the sides
