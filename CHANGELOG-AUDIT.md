@@ -18,6 +18,8 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - **Product photos were stamp-sized on the collection pages.** A rule meant for small menu thumbnails (64px) also applied to product cards. Cards now show the Quad Cortex, mini and Nano at real relative size (1 : 0.79 : 0.5).
 - **Plugin cards' セットを見る linked to a section that did not exist.** It is now 詳しく見る and opens the plugin explanation (`#details`).
 - **The お買い物ガイド links on the support page** all opened the top of the same page. Each now opens its own topic (ご注文, お支払い方法, 配送・送料).
+- **Homepage screens 01 and 02 cut the unit off.** The close-up camera put the Quad Cortex, mini and Nano so near that they ran under the 00–04 buttons and off the edge (worst on mini and Nano). The camera now stays far enough back to show the whole unit (round 58).
+- **Product gallery photos ignored real size.** Every photo filled the frame, so the mini looked wider than the Quad Cortex and the Nano as large as both. Gallery photos are now Quad Cortex 1 : mini 0.79 : Nano 0.5.
 - **The homepage flashed a still image** before the 3D loaded, and the Quad Cortex sat off-centre. The still image now only appears if the 3D has not loaded after 4 seconds, and the model is centred.
 
 ## Wording that went beyond the live store (corrected)

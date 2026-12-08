@@ -2266,3 +2266,21 @@ if 'const pz =' not in t:
         t = t.replace(old, new)
     p.write_text(t)
 print('round 57k ok')
+# 58 homepage screen 01/02 framing (desktop and phone): the close-up views put the unit so near the camera that it ran under the
+#    00–04 buttons and off the right edge (worst on mini and Nano). Scroll views can carry d (distance factor, >1 = further away).
+p = THEME / 'assets/nd-3d.js'; t = p.read_text()
+if 'v.d &&' not in t:
+    t = t.replace("  if (k !== 1) V.forEach((v) => { v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * k); });",
+                  "  if (k !== 1) V.forEach((v) => { v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * k); });\n"
+                  "  if (mode !== 'viewer') V.forEach((v) => { if (v.d && v.d !== 1) v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * v.d); });", 1)
+    for old, new in [
+        ("{ pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.24 }", "{ pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.2, d: 1.55 }"),
+        ("{ pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.15 }", "{ pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.17, d: 1.45 }"),
+        ("{ pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.24 }", "{ pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.2, d: 1.45 }"),
+        ("{ pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.2 }", "{ pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.18, d: 1.15 }"),
+        ("{ pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.24 }", "{ pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.2, d: 1.35 }"),
+        ("{ pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.2 }", "{ pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.18, d: 1.12 }")]:
+        assert old in t, old
+        t = t.replace(old, new)
+    p.write_text(t)
+print('round 58 ok')

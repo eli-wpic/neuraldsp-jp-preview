@@ -27,8 +27,8 @@ const MODELS = {
     leds: [[0.059, 0.634, '#f2f2f2'], [0.279, 0.634, '#ff9a1a'], [0.5, 0.634, '#ffc02e'], [0.72, 0.634, '#2f7bff'], [0.059, 0.875, '#ff3b2f'], [0.279, 0.875, '#ffe600'], [0.5, 0.875, '#e24cff'], [0.72, 0.875, '#3dffc0'], [0.941, 0.875, '#6dff4a']],
     views: [
       { pos: [-4.6, 4.3, 6.3], tgt: [0, 0.2, 0], ox: -0.15, pz: 0.84, poy: 0.17 }, // centred in the free space right of the opening text
-      { pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.24 },
-      { pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.15 },
+      { pos: [-0.75, 4.5, 1.95], tgt: [0, 0.45, -0.38], ox: -0.2, d: 1.55 },
+      { pos: [3.5, 1.05, 3.5], tgt: [0.1, 0.25, 0.5], ox: -0.17, d: 1.45 },
       { pos: [3.6, 2.1, -6.0], tgt: [0, 0.22, -0.6], ox: -0.27, pz: 1.3, poy: 0.25 },
       { pos: [-5.0, 3.9, 6.1], tgt: [0, 0.2, 0], ox: 0.19 }, // last step continues the same turn (front-left again) instead of swinging back
     ],
@@ -44,8 +44,8 @@ const MODELS = {
     scrollScale: 1.25,
     scrollViews: [
       { pos: [-4.4, 4.0, 5.6], tgt: [0, 0.25, 0], ox: -0.15, pz: 0.86, poy: 0.17 },
-      { pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.24 },
-      { pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.2 },
+      { pos: [-0.6, 5.4, 2.2], tgt: [0, 0.5, -0.05], ox: -0.2, d: 1.45 },
+      { pos: [3.4, 2.8, 3.6], tgt: [0.2, 0.35, 0.2], ox: -0.18, d: 1.15 },
       { pos: [3.35, 2.1, -6.0], tgt: [0, 0.3, -0.3], ox: -0.27, pz: 1.4, poy: 0.31 },
       { pos: [-5.1, 3.9, 6.3], tgt: [0, 0.42, 0], ox: 0.2 },
     ],
@@ -71,8 +71,8 @@ const MODELS = {
     leds: [],
     scrollViews: [
       { pos: [-4.2, 4.4, 5.6], tgt: [0, 0.45, 0], ox: -0.15, pz: 0.72, poy: 0.17 },
-      { pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.24 },
-      { pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.2 },
+      { pos: [-0.5, 6.4, 2.4], tgt: [0, 0.8, -0.1], ox: -0.2, d: 1.35 },
+      { pos: [4.4, 2.0, 4.2], tgt: [0.2, 0.6, 0.4], ox: -0.18, d: 1.12 },
       { pos: [3.45, 2.5, -6.6], tgt: [0, 0.5, -0.3], ox: -0.27, pz: 1.05, poy: 0.15 },
       { pos: [-4.6, 4.2, 5.6], tgt: [0, 0.45, 0], ox: 0.19 },
     ],
@@ -210,6 +210,7 @@ function viewsFor(M, mode, glb) {
   if (mode === 'viewer') V[0] = top(0); else V[V.length - 1] = top((V[V.length - 1].ox || 0) + 0.05);
   const k = mode === 'viewer' ? (M.viewerScale || 1) : (M.scrollScale || 1); // camera pulled back so the units sit smaller in the frame (review: sizes were too in-your-face)
   if (k !== 1) V.forEach((v) => { v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * k); });
+  if (mode !== 'viewer') V.forEach((v) => { if (v.d && v.d !== 1) v.pos = v.pos.map((p, j) => v.tgt[j] + (p - v.tgt[j]) * v.d); });
   return V;
 }
 

@@ -76,3 +76,10 @@ body:has(.sticky-buy.is-in) .nd-nl-fab { opacity: 0; pointer-events: none; }
   .nd-grid .nd-card__media { padding: 7%; border-radius: 10px; }
   .nd-grid .product-card__title, .nd-grid .nd-card__title { font-size: var(--fs-s); line-height: 1.4; }
 }
+/* Product galleries at real relative size (Quad Cortex 1 : mini 0.79 : Nano 0.5). Every photo used to fill the frame, so the mini
+   looked wider than the Quad Cortex and the Nano as large as both. */
+.gallery__slide img[src*="qc-photo"] { --gs: 1; }
+.gallery__slide img[src*="mini-photo"] { --gs: .79; }
+.gallery__slide img[src*="nano-photo"] { --gs: .5; }
+.pdp .gallery__slide img:is([src*="qc-photo"], [src*="mini-photo"], [src*="nano-photo"]) { width: calc(66% * var(--gs)) !important; height: auto !important; max-width: none !important; max-height: 80% !important; object-fit: contain; }
+@media (max-width: 760px) { .pdp .gallery__slide img:is([src*="qc-photo"], [src*="mini-photo"], [src*="nano-photo"]) { width: calc(84% * var(--gs)) !important; } }
