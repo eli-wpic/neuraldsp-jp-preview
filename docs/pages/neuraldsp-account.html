@@ -88,7 +88,7 @@
         if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
         var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
         media.innerHTML = ['d', 'm'].map(function (k) {
-          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=59';
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
         }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
         media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');

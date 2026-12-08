@@ -2317,6 +2317,7 @@ assert 'html[data-season] .eyebrow' not in t and 'rgba(0,0,0,.55), rgba(0,0,0,0)
 # preview example banners are all stills now (no animated snow/petals/fireworks)
 p = THEME / 'snippets/nd-season-strip.liquid'; t = p.read_text()
 t = t.replace("vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];", "vid = false;")
+t = t.replace("(vid ? '.mp4' : '.jpg');", "(vid ? '.mp4' : '.jpg') + '?v=59';")
 p.write_text(t)
-assert 'vid = false;' in t
+assert 'vid = false;' in t and "'?v=59'" in t
 print('round 59 ok')
