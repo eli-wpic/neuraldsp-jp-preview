@@ -83,3 +83,7 @@ body:has(.sticky-buy.is-in) .nd-nl-fab { opacity: 0; pointer-events: none; }
 .gallery__slide img[src*="nano-photo"] { --gs: .5; }
 .pdp .gallery__slide img:is([src*="qc-photo"], [src*="mini-photo"], [src*="nano-photo"]) { width: calc(66% * var(--gs)) !important; height: auto !important; max-width: none !important; max-height: 80% !important; object-fit: contain; }
 @media (max-width: 760px) { .pdp .gallery__slide img:is([src*="qc-photo"], [src*="mini-photo"], [src*="nano-photo"]) { width: calc(84% * var(--gs)) !important; } }
+
+/* Gallery thumbnails: product sits inside the box with room around it */
+.gallery__thumbs button { display: grid !important; place-items: center; overflow: hidden; }
+.gallery__thumbs img { width: 72% !important; height: 68% !important; max-width: none !important; object-fit: contain; }
