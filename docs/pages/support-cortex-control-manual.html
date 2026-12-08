@@ -42,10 +42,10 @@
     if (ok.indexOf(s) > -1) h.dataset.season = s;
   })();
 </script>
-<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
-  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
-  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png"};</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=894d55e5">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=fafdf6ca">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=98f5c595">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=2b2659e1","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=2d8b45e7","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=1411ee21",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=9fe5ee16"};</script>
 <script>
     window.ndTheme = {
       routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
@@ -88,7 +88,7 @@
         /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
         var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
         if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
-        var base = css.href.replace(/neuraldsp-jp-preview/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
         media.innerHTML = ['d', 'm'].map(function (k) {
           var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
@@ -114,9 +114,9 @@
     <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"><span class="logo__region">JAPAN</span></a>
 
     <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
-              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
             </div><div class="nav__item" >
-              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=9ed788d8" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
             </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
 
     <div class="header-icons">
@@ -132,20 +132,20 @@
 <nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
           <p class="mobile-nav__label">ハードウェア</p>
           <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
         </div><div class="mobile-nav__section">
           <p class="mobile-nav__label">アクセサリー</p>
           <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=9ed788d8" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex mini 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
         </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
 
@@ -171,7 +171,7 @@
 <section>
 <div>
 <h3>Cortex Control App</h3>
-<img src="/neuraldsp-jp-preview/assets/sup-d8cf0c59a7.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-d8cf0c59a7.webp?v=72520fc2" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <p>Cortex Control is a fully integrated desktop application that allows you to manage every feature and setting of your Quad Cortex via USB.</p>
 <p>It provides a clear, intuitive interface for organizing Presets, Neural Captures, Impulse Responses, and device settings, making management faster and more efficient.</p>
 </div>
@@ -181,7 +181,7 @@
 <div>
 <div>
 <h3>App Setup</h3>
-<img src="/neuraldsp-jp-preview/assets/sup-c228d7793e.webp" width="1400" height="676" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-c228d7793e.webp?v=0ea3f028" width="1400" height="676" alt="" loading="lazy" decoding="async">
 <h4><strong>INSTALLATION</strong></h4>
 <p>Download the latest version of Cortex Control from our&nbsp;<a href="https://neuraldsp.com/downloads" target="_blank" rel="noopener"><u><strong>official website</strong></u></a>&nbsp;and run the installer to complete the installation process. Cortex Control is available for both macOS&reg; and Windows&reg;.</p>
 <hr />
@@ -274,10 +274,10 @@
 <div>
 <h3>App Startup</h3>
 <p>When you first launch Cortex Control, the application checks if a device is connected to your computer via USB.</p>
-<img src="/neuraldsp-jp-preview/assets/sup-44ce44cba6.svg" width="809" height="242" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-44ce44cba6.svg?v=aabb24d4" width="809" height="242" alt="" loading="lazy" decoding="async">
 <p>Connect your device via USB and wait for the application to complete startup.</p>
 <hr />
-<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg?v=60dccec5" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Automatic Version Check</h3>
 <p>Cortex Control automatically checks for firmware compatibility upon startup.</p>
@@ -293,11 +293,11 @@
 <p>From the main window, you can access The Grid, browse and organize content via the Directory, and adjust device settings.</p>
 <hr />
 <h4><strong>GRID</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-6c810b4ff6.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-6c810b4ff6.webp?v=c620f6e6" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <p>Cortex Control features an intuitive and&nbsp;<strong>expanded version of The Grid</strong>, giving you a clear overview of the current active Preset. The Grid displays your virtual devices, signal routing, parameter values, active Scene, Tempo, and CPU usage.</p>
-<img src="/neuraldsp-jp-preview/assets/sup-3b102b9d90.svg" width="805" height="108" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-3b102b9d90.svg?v=2009d4b6" width="805" height="108" alt="" loading="lazy" decoding="async">
 <p>You can start building a Preset by&nbsp;<strong>clicking an empty slot</strong>&nbsp;on The Grid to add your first device block from the&nbsp;<strong>Virtual</strong>&nbsp;<strong>Device List</strong>. Additionally, you can&nbsp;<strong>drag-and-drop</strong>&nbsp;devices directly from the Virtual Device List onto The Grid.</p>
-<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg?v=60dccec5" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Parameter Editors</h3>
 <p>The Parameter Editors expand or collapse depending on the selected item. The Grid always remains visible to ensure an uninterrupted editing experience.</p>
@@ -305,11 +305,11 @@
 </div>
 <hr />
 <h4><strong>DIRECTORY</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-870c35aca7.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-870c35aca7.webp?v=3df27b38" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <p>The Directory provides a complete overview of all your content, including Presets, Neural Captures, Impulse Responses, and Plugin Presets. The Directory is designed for fast navigation, allowing you to browse, search, and manage all factory and user content on your device.</p>
-<img src="/neuraldsp-jp-preview/assets/sup-9ab6917630.svg" width="805" height="145" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-9ab6917630.svg?v=ec778dbc" width="805" height="145" alt="" loading="lazy" decoding="async">
 <p>From the Directory, you can load items, upload or download content to and from Cortex Cloud, and organize your library using folders, setlists, and subfolders. You can also favorite, rename, duplicate, or delete content directly from the Directory interface.</p>
-<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg?v=60dccec5" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Contextual Menus</h3>
 <p>Right-click items on the Directory to quickly access relevant actions while keeping the Directory view visible for seamless content management.</p>
@@ -317,7 +317,7 @@
 </div>
 <hr />
 <h4><strong>BOTTOM UTILITY BAR</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-5ea930adb6.webp" width="1400" height="39" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-5ea930adb6.webp?v=16a1f0ef" width="1400" height="39" alt="" loading="lazy" decoding="async">
 <p>The bottom utility bar in Cortex Control provides quick access to essential tools, making it easy to switch between views and adjust settings without leaving The Grid or Directory.</p>
 <ul>
 <li>
@@ -347,9 +347,9 @@
 </ul>
 <hr />
 <h4><strong>MASTER VOLUME BEHAVIOR</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-8c9a0d67dc.webp" width="1400" height="275" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-8c9a0d67dc.webp?v=31be07fe" width="1400" height="275" alt="" loading="lazy" decoding="async">
 <p>The Master Volume Knob in Cortex Control adjusts the overall output level of the connected device.&nbsp;<strong>Click and drag</strong>&nbsp;the knob upward to rotate it clockwise and increase the volume, or drag downward to rotate it counterclockwise and lower the volume.</p>
-<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg?v=ea283eea" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Master Volume Mismatch</h3>
 <p>The volume level displayed in Cortex Control may not always match the physical Master Volume on your device. When this occurs, the hardware volume wheel is temporarily deactivated to prevent sudden volume changes.</p>
@@ -358,7 +358,7 @@
 </div>
 <hr />
 <h4><strong>QUAD CORTEX DEVICE NAME</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-046df87f52.svg" width="1005" height="106" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-046df87f52.svg?v=a10f25b4" width="1005" height="106" alt="" loading="lazy" decoding="async">
 <p>The selected name and hardware type are displayed in the upper-left corner of the Cortex Control app. Click this area to customize the Quad Cortex device name. Press&nbsp;<strong>ENTER</strong>&nbsp;or click anywhere else in the app window to save your changes.</p>
 </div>
 </div>
@@ -366,11 +366,11 @@
 <div>
 <h3>Neural Capture Version 2</h3>
 <p>Neural Capture is a powerful tool that can learn and replicate the sonic characteristics of any amplifier, cabinet, or overdrive pedal with accuracy and realism.</p>
-<img src="/neuraldsp-jp-preview/assets/sup-45bbd751ac.svg" width="616" height="72" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-45bbd751ac.svg?v=84409de5" width="616" height="72" alt="" loading="lazy" decoding="async">
 <p>Neural Capture Version 2 is an advanced evolution of Neural Capture trained via Cortex Cloud. This option provides even higher-resolution Captures, making it especially powerful for touch-sensitive devices like fuzzes, compressors, and certain styles of amps, while still excelling at everything that Neural Capture Version 1 does.</p>
 <p>To create a Neural Capture, you will need to connect an overdrive pedal, mic a cabinet, or connect an amplifier through a reactive load box to your Quad Cortex. Once created, it can be inserted and used as a block on The Grid.</p>
 <hr />
-<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg?v=b82cd456" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Tube Amplifier Warning</h3>
 <p>Connecting the&nbsp;<strong>speaker output</strong>&nbsp;of a tube amplifier directly to the Quad Cortex can cause serious damage to both devices. To ensure safe operation:</p>
@@ -386,7 +386,7 @@
 </div>
 <hr />
 <h4><strong>FEATURE ACCESS</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-a8e02539a5.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-a8e02539a5.webp?v=d98ea71c" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <ol>
 <li>
 <p>Open the Cortex Control app and log in to your Neural DSP account.</p>
@@ -400,7 +400,7 @@
 </ol>
 <hr />
 <h4><strong>CAPTURE PROCESS</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-b04a2aa809.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-b04a2aa809.webp?v=f0126ec2" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <p>When performing a Neural Capture Version 2 for the first time, Cortex Control may request&nbsp;<strong>permission to access your microphone</strong>. This is required because Cortex Control acts as the bridge between the Cortex Cloud and your connected device. Additionally, Windows&reg; users must install the latest public audio driver for proper functionality.</p>
 <ol>
 <li>
@@ -416,7 +416,7 @@
 <p>Once completed, review the results in the A/B TEST menu, then click&nbsp;<strong>SAVE NEURAL CAPTURE</strong>&nbsp;to store it on your device.</p>
 </li>
 </ol>
-<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-e69ebb068b.svg?v=60dccec5" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Cloud Auto-Save</h3>
 <p>By default, all Neural Capture Version 2 files are automatically saved to the user&rsquo;s Cortex Cloud profile as private items. Neural Capture V2 training is performed in the Cloud, and the user&rsquo;s profile serves as the default storage location so that Quad Cortex can download the captures afterward.</p>
@@ -483,9 +483,9 @@
 <p>You can quickly import and organize your plugin Presets on the Quad Cortex via Cortex Control.</p>
 <hr />
 <h4><strong>PLUGIN PRESETS TRANSFER</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-48fe6248e6.svg" width="1005" height="239" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-48fe6248e6.svg?v=eb946436" width="1005" height="239" alt="" loading="lazy" decoding="async">
 <p>To import user plugin Presets, simply&nbsp;<strong>drag-and-drop</strong>&nbsp;the corresponding XML files directly into the User Presets area of the Cortex Control interface. Third-party Impulse Responses (IRs) used in plugin presets are&nbsp;<strong>automatically imported</strong>&nbsp;during the transfer.</p>
-<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg?v=b82cd456" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Legacy Plugin Presets Importing</h3>
 <p>Legacy user Presets must be resaved in their respective Plugin&nbsp;<strong>X</strong>&nbsp;<strong>versions</strong>&nbsp;before they can be imported.</p>
@@ -493,9 +493,9 @@
 </div>
 <hr />
 <h4><strong>IMPULSE RESPONSES TRANSFER</strong></h4>
-<img src="/neuraldsp-jp-preview/assets/sup-cd3839ab3b.svg" width="1005" height="239" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-cd3839ab3b.svg?v=71e05359" width="1005" height="239" alt="" loading="lazy" decoding="async">
 <p>To import Impulse Responses (IRs), simply&nbsp;<strong>drag-and-drop</strong>&nbsp;the corresponding WAV files directly into the IRs Library in the Cortex Control interface.</p>
-<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-3698657a0f.svg?v=ea283eea" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>Impulse Response Truncation</h3>
 <p>Any compatible Impulse Response file (WAV) can be uploaded to Cortex Cloud regardless of its original length. Once uploaded, files are automatically resized to 1024 samples (approximately 21 ms).</p>
@@ -507,7 +507,7 @@
 <div>
 <h3>Local Backups</h3>
 <p>Local backups in Cortex Control are complete snapshots of your device content and settings stored on your computer. A backup includes all Presets, Neural Captures, impulse responses, Setlists, and device configurations, allowing you to restore your Quad Cortex to a previous state at any time.</p>
-<img src="/neuraldsp-jp-preview/assets/sup-7509772b96.webp" width="1400" height="1055" alt="" loading="lazy" decoding="async">
+<img src="/neuraldsp-jp-preview/assets/sup-7509772b96.webp?v=2cb0ae55" width="1400" height="1055" alt="" loading="lazy" decoding="async">
 <p>Local backups are saved directly to your computer&rsquo;s storage, so they do not require an internet connection. You can create as many backups as your available storage allows.</p>
 <hr />
 <h4><strong>BACKUP OPTIONS</strong></h4>
@@ -556,7 +556,7 @@
 </li>
 </ol>
 <hr />
-<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg" width="24" height="24" alt="" loading="lazy" decoding="async">
+<div><img src="/neuraldsp-jp-preview/assets/sup-4d449e2eb9.svg?v=b82cd456" width="24" height="24" alt="" loading="lazy" decoding="async">
 <div>
 <h3>During a CorOS Update...</h3>
 <ul>
@@ -666,7 +666,7 @@
 
 
 </div>
-  <script type="module" src="/neuraldsp-jp-preview/assets/core.js"></script>
-  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js?v=1470903f"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js?v=3aefb38b"></script>
 </body>
 </html>

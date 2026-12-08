@@ -42,10 +42,10 @@
     if (ok.indexOf(s) > -1) h.dataset.season = s;
   })();
 </script>
-<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css">
-  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css">
-  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-qc3d.css"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png"};</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=894d55e5">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=fafdf6ca">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-qc3d.css?v=fcd6cefd"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=98f5c595">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=2b2659e1","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=2d8b45e7","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=1411ee21",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=9fe5ee16"};</script>
 <script>
     window.ndTheme = {
       routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
@@ -88,7 +88,7 @@
         /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
         var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
         if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
-        var base = css.href.replace(/neuraldsp-jp-preview/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
         media.innerHTML = ['d', 'm'].map(function (k) {
           var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
@@ -114,9 +114,9 @@
     <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"><span class="logo__region">JAPAN</span></a>
 
     <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
-              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
             </div><div class="nav__item" >
-              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=9ed788d8" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
             </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
 
     <div class="header-icons">
@@ -132,20 +132,20 @@
 <nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
           <p class="mobile-nav__label">ハードウェア</p>
           <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
-              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
         </div><div class="mobile-nav__section">
           <p class="mobile-nav__label">アクセサリー</p>
           <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu">
-              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp" alt="" width="240" height="150" loading="lazy"></span>
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=9ed788d8" alt="" width="240" height="150" loading="lazy"></span>
               <strong>Quad Cortex mini 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
         </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
 
@@ -180,7 +180,7 @@
 </script>
 </div><div id="shopify-section-qc3d" class="shopify-section"><section class="qc3d" id="hardware" data-qc3d data-3d="scroll" aria-label="Neural DSP">
   <div class="qc3d__sticky">
-    <div class="qc3d__stage" data-qc3d-stage data-3d-stage data-model="qc" data-textures="{&#34;qc&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/qc-top.webp&#34;,&#34;screen&#34;:&#34;/neuraldsp-jp-preview/assets/qc-screen.webp&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/qc-rear.webp&#34;},   &#34;mini&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/mini-top.webp&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/mini-rear.webp&#34;},   &#34;nano&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/nano-top.webp&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/nano-rear.webp&#34;,&#34;front&#34;:&#34;/neuraldsp-jp-preview/assets/nano-front.webp&#34;,&#34;left&#34;:&#34;/neuraldsp-jp-preview/assets/nano-left.webp&#34;,&#34;right&#34;:&#34;/neuraldsp-jp-preview/assets/nano-right.webp&#34;}}"><img class="qc3d__poster" src="/neuraldsp-jp-preview/assets/qc-three-quarter-1600.webp" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high"><canvas aria-label="製品の3Dモデル。左右にドラッグすると回転します。" role="img"></canvas>
+    <div class="qc3d__stage" data-qc3d-stage data-3d-stage data-model="qc" data-textures="{&#34;qc&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/qc-top.webp?v=044615b3&#34;,&#34;screen&#34;:&#34;/neuraldsp-jp-preview/assets/qc-screen.webp?v=792c44d9&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/qc-rear.webp?v=5b20df86&#34;},   &#34;mini&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/mini-top.webp?v=67403fd4&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/mini-rear.webp?v=c0571842&#34;},   &#34;nano&#34;:{&#34;top&#34;:&#34;/neuraldsp-jp-preview/assets/nano-top.webp?v=fdd27525&#34;,&#34;rear&#34;:&#34;/neuraldsp-jp-preview/assets/nano-rear.webp?v=1eb5c6a7&#34;,&#34;front&#34;:&#34;/neuraldsp-jp-preview/assets/nano-front.webp?v=74a9abc9&#34;,&#34;left&#34;:&#34;/neuraldsp-jp-preview/assets/nano-left.webp?v=2f6c175d&#34;,&#34;right&#34;:&#34;/neuraldsp-jp-preview/assets/nano-right.webp?v=983487d2&#34;}}"><img class="qc3d__poster" src="/neuraldsp-jp-preview/assets/qc-three-quarter-1600.webp?v=16815210" sizes="100vw" alt="" width="1600" height="1000" fetchpriority="high"><canvas aria-label="製品の3Dモデル。左右にドラッグすると回転します。" role="img"></canvas>
     </div>
     <span class="qc3d__hint" data-drag-hint aria-hidden="true"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h22M5 2 1 6l4 4M19 2l4 4-4 4"/></svg>ドラッグで回転</span><div class="qc3d__copy" data-item="0" data-kind="product" data-model="qc" ><article class="chapter chapter--hero" data-chapter>
             <p class="chapter__eyebrow"><i></i>Neural DSP ／ Quad Cortex®</p>
@@ -202,10 +202,10 @@
             <p class="chapter__num">04 <span>選ぶ</span></p>
             <h2 class="chapter__title">Quad Cortex</h2><p class="price price--xl"><span class="yen">¥279,000</span> <small>税込</small></p><p class="chapter__body">7インチのタッチディスプレイと圧倒的な処理能力により、自由かつ直感的なトーン設計を実現します。</p><div class="chapter__buy"><button class="btn btn--primary" type="button" data-buy-now="46963776487642">購入する</button><a class="btn" href="/neuraldsp-jp-preview/products/quad-cortex">詳しく見る</a>
             </div><ul class="chapter__awards" aria-label="受賞歴"><li style="--i: 0">
-                      <img src="/neuraldsp-jp-preview/assets/qc-award-1.webp" alt="" width="112" height="40" loading="lazy"><span>2026年 ベスト・マルチエフェクター・ペダル<br>2025‐2026年 ベスト・アンプモデラー</span></li><li style="--i: 1">
-                      <img src="/neuraldsp-jp-preview/assets/qc-award-2.webp" alt="" width="112" height="40" loading="lazy"><span>2024年 ベスト・マルチエフェクター・ペダル<br>2021年 ギア・オブ・ザ・イヤー受賞</span></li><li style="--i: 2">
-                      <img src="/neuraldsp-jp-preview/assets/qc-award-3.webp" alt="" width="112" height="40" loading="lazy"><span>2021‐2025年 ベスト・アンプモデラー<br>2025年 ベスト・ペダル・アンプ</span></li><li style="--i: 3">
-                      <img src="/neuraldsp-jp-preview/assets/qc-award-4.webp" alt="" width="112" height="40" loading="lazy"><span>2024‐2025年 ベスト・アンプモデラー<br>2021‐2025年 ベスト・マルチエフェクター・ペダル</span></li></ul></article>
+                      <img src="/neuraldsp-jp-preview/assets/qc-award-1.webp?v=157c3808" alt="" width="112" height="40" loading="lazy"><span>2026年 ベスト・マルチエフェクター・ペダル<br>2025‐2026年 ベスト・アンプモデラー</span></li><li style="--i: 1">
+                      <img src="/neuraldsp-jp-preview/assets/qc-award-2.webp?v=569bd9ab" alt="" width="112" height="40" loading="lazy"><span>2024年 ベスト・マルチエフェクター・ペダル<br>2021年 ギア・オブ・ザ・イヤー受賞</span></li><li style="--i: 2">
+                      <img src="/neuraldsp-jp-preview/assets/qc-award-3.webp?v=90e0dfb7" alt="" width="112" height="40" loading="lazy"><span>2021‐2025年 ベスト・アンプモデラー<br>2025年 ベスト・ペダル・アンプ</span></li><li style="--i: 3">
+                      <img src="/neuraldsp-jp-preview/assets/qc-award-4.webp?v=ac68a79a" alt="" width="112" height="40" loading="lazy"><span>2024‐2025年 ベスト・アンプモデラー<br>2021‐2025年 ベスト・マルチエフェクター・ペダル</span></li></ul></article>
           <nav class="qc3d__nav" aria-label="Quad Cortex">
             <button type="button" data-goto="0">00</button>
             <button type="button" data-goto="1">01</button>
@@ -266,7 +266,7 @@
             <p class="chapter__num">04 <span>選ぶ</span></p>
             <h2 class="chapter__title">Nano Cortex</h2><p class="price price--xl"><span class="yen">¥89,800</span> <small>税込</small></p><p class="chapter__body">300種類の高品質IR、25種類のプリセットキャプチャーを搭載。</p><div class="chapter__buy"><button class="btn btn--primary" type="button" data-buy-now="46262406283482">購入する</button><a class="btn" href="/neuraldsp-jp-preview/products/nano-cortex">詳しく見る</a>
             </div><ul class="chapter__awards" aria-label="受賞歴"><li style="--i: 0" class="is-strip">
-                      <img src="/neuraldsp-jp-preview/assets/nano-awards.webp" alt="" width="112" height="40" loading="lazy"></li></ul></article>
+                      <img src="/neuraldsp-jp-preview/assets/nano-awards.webp?v=485b59fd" alt="" width="112" height="40" loading="lazy"></li></ul></article>
           <nav class="qc3d__nav" aria-label="Nano Cortex">
             <button type="button" data-goto="0">00</button>
             <button type="button" data-goto="1">01</button>
@@ -277,17 +277,17 @@
               <span class="qc3d__buybar-name">Nano Cortex</span>
               <span class="qc3d__buybar-price"><span class="yen">¥89,800</span></span>
               <button class="btn btn--primary btn--small" type="button" data-buy-now="46262406283482">購入する</button>
-            </div></div><div class="qc3d__dock" role="tablist" aria-label="表示する製品を選ぶ"><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="0" aria-selected="true"><img class="nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
+            </div></div><div class="qc3d__dock" role="tablist" aria-label="表示する製品を選ぶ"><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="0" aria-selected="true"><img class="nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
               <b>Quad Cortex</b><small><span class="yen">¥279,000</span></small></span>
-          </button><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="1" aria-selected="false"><img class="nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
+          </button><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="1" aria-selected="false"><img class="nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
               <b>Quad Cortex mini</b><small><span class="yen">¥219,000</span></small></span>
-          </button><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="2" aria-selected="false"><img class="nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
+          </button><button type="button" class="qc3d__dock-item" role="tab" data-dock-item="2" aria-selected="false"><img class="nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="96" height="60" loading="lazy"><span class="qc3d__dock-text">
               <b>Nano Cortex</b><small><span class="yen">¥89,800</span></small></span>
           </button></div><a class="qc3d__skip btn btn--small btn--down" href="#plugins">スキップ</a>
     <i class="qc3d__bar" aria-hidden="true"></i>
   </div>
 </section>
-<script type="module" src="/neuraldsp-jp-preview/assets/nd-3d.js"></script>
+<script type="module" src="/neuraldsp-jp-preview/assets/nd-3d.js?v=e8552a07"></script>
 
 
 </div><div id="shopify-section-plugins" class="shopify-section"><section class="section plugins" id="plugins" data-plugins aria-labelledby="PluginsTitle-plugins">
@@ -629,7 +629,7 @@
   <div data-trial-body></div>
 </dialog>
 </section>
-<script type="module" src="/neuraldsp-jp-preview/assets/plugin-discovery.js"></script>
+<script type="module" src="/neuraldsp-jp-preview/assets/plugin-discovery.js?v=e9d34153"></script>
 
 </div><div id="shopify-section-news" class="shopify-section"><section class="nd-posts">
   <div class="container">
@@ -708,7 +708,7 @@
 
 
 </div>
-  <script type="module" src="/neuraldsp-jp-preview/assets/core.js"></script>
-  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js?v=1470903f"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js?v=3aefb38b"></script>
 </body>
 </html>

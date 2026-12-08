@@ -11,7 +11,8 @@ if out.exists():
     shutil.rmtree(out)
 shutil.copytree(src, out)
 # root-relative URLs in attributes, inline JSON (&quot; and \") and CSS url(): add the repo prefix
-pat = re.compile(r'''(=["']|&quot;|&#34;|\(['"]?|:\s?["'])/(?!/)''')
+# a bare "(/" is only a link inside url(); elsewhere it can be a JS regex such as .replace(/nd-base…/), which must stay as it is
+pat = re.compile(r'''(=["']|&quot;|&#34;|url\(['"]?|\(['"]|:\s?["'])/(?!/)''')
 for f in out.rglob('*.html'):
     s = f.read_text()
     s = pat.sub(lambda m: m.group(1) + base, s)
@@ -28,5 +29,18 @@ LEGACY = {'gigcase-hero.webp': 'gigcase-hq-front45.webp', 'gigcase-photo-10.webp
     'gigcase-photo-4.webp': 'gigcase-hq-open-full.webp', 'gigcase-photo-6.webp': 'gigcase-hq-open-full.webp', 'gigcase-photo-11.webp': 'gigcase-hq-strap.webp'}
 for old, new in LEGACY.items():
     if (out / 'assets' / new).is_file() and not (out / 'assets' / old).exists(): shutil.copy(out / 'assets' / new, out / 'assets' / old)
+# cache-busting like Shopify's ?v=: every asset link carries a short hash of the file, so a push shows up without a hard refresh
+import hashlib
+_ver = {}
+def _v(name):
+    if name not in _ver:
+        fp = out / 'assets' / name
+        _ver[name] = hashlib.md5(fp.read_bytes()).hexdigest()[:8] if fp.is_file() else ''
+    return _ver[name]
+apat = re.compile(re.escape(base) + r'assets/([A-Za-z0-9._-]+)(?![A-Za-z0-9._?-])')
+for f in out.rglob('*.html'):
+    s = f.read_text()
+    n = apat.sub(lambda m: m.group(0) + (f'?v={_v(m.group(1))}' if _v(m.group(1)) else ''), s)
+    if n != s: f.write_text(n)
 (out / '.nojekyll').write_text('')
 print('pages built:', sum(1 for _ in out.rglob('*.html')))
