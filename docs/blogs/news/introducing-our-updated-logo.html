@@ -15,12 +15,10 @@
   html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
   html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
   html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
-  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }
-  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --dk-040405: color-mix(in srgb, #040405 55%, var(--s-bg)); --dk-050506: color-mix(in srgb, #050506 55%, var(--s-bg)); --dk-070708: color-mix(in srgb, #070708 55%, var(--s-bg)); --dk-0a0b0c: color-mix(in srgb, #0a0b0c 55%, var(--s-bg)); --dk-0c0d0f: color-mix(in srgb, #0c0d0f 55%, var(--s-bg)); --dk-0d0e10: color-mix(in srgb, #0d0e10 55%, var(--s-bg)); --dk-0e0f11: color-mix(in srgb, #0e0f11 55%, var(--s-bg)); --dk-121316: color-mix(in srgb, #121316 55%, var(--s-bg)); --dk-141517: color-mix(in srgb, #141517 55%, var(--s-bg)); --dk-15171a: color-mix(in srgb, #15171a 55%, var(--s-bg)); --dk-16181b: color-mix(in srgb, #16181b 55%, var(--s-bg)); --dk-1d1e20: color-mix(in srgb, #1d1e20 55%, var(--s-bg)); --dk-24282d: color-mix(in srgb, #24282d 55%, var(--s-bg)); --dk-303030: color-mix(in srgb, #303030 55%, var(--s-bg)); } /* dark panels pick up the same tint */
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-bg) 45%, #050506); }
   html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
-  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 2%, #fff); }
   html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
-  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }
   html:not([data-season]) .nd-season-only { display: none !important; }
 </style>
 <script>
@@ -42,7 +40,7 @@
     if (ok.indexOf(s) > -1) h.dataset.season = s;
   })();
 </script>
-<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=894d55e5">
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=becfa40c">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=fafdf6ca">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=17d14808">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=2b2659e1","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=2d8b45e7","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=1411ee21",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=9fe5ee16"};</script>
@@ -88,7 +86,7 @@
         /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
         var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
         if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
-        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];
+        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
         media.innerHTML = ['d', 'm'].map(function (k) {
           var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg');
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';

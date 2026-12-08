@@ -2284,3 +2284,39 @@ if 'v.d &&' not in t:
         t = t.replace(old, new)
     p.write_text(t)
 print('round 58 ok')
+
+# ---- round 59: seasonal themes toned down. Only the strip, a faint background tint and the banner change.
+# Buttons, labels, menu line and footer stay as normal. Banner text is always white on a dark fade (banners are dark artwork),
+# so light mode no longer washes the banner out.
+p = THEME / 'snippets/nd-season-head.liquid'; t = p.read_text()
+old = "  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }\n"
+if old in t: t = t.replace(old, '')
+t = re.sub(r"  html\[data-season\]\[data-scheme=\"dark\"\]:not\(\[data-season=\"custom\"\]\) \{ --dk-040405:.*?\n", '', t)
+old = 'html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }'
+if old in t: t = t.replace(old, 'html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-bg) 45%, #050506); }')
+t = t.replace('{ --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }', '{ --bg: color-mix(in srgb, var(--s-accent) 2%, #fff); }')
+t = t.replace("  What it changes: strip above the menu, a slight background tint, main (購入する) buttons, eyebrow labels,\n  the active menu underline and a hairline above the footer; plus the homepage banner (sections/nd-campaign).",
+              "  What it changes: the strip above the menu, a faint background tint, and the homepage banner (sections/nd-campaign).\n  Buttons, labels, menus and everything else stay exactly as normal.")
+p.write_text(t)
+assert '--btn1-bg: var(--s-accent)' not in t and '--dk-040405' not in t
+
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+for old in ['html[data-season] .eyebrow { color: var(--s-text); }\n',
+            'html[data-season] .site-header a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--s-text); }\n',
+            'html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--s-accent) 40%, transparent); }\n']:
+    t = t.replace(old, '')
+old = '.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .72), rgba(var(--bg-rgb), 0) 62%); pointer-events: none; }'
+if old in t:
+    t = t.replace(old, '.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); pointer-events: none; }\n'
+        '.nd-sban__copy { --text-hi: #fff; --text-2: rgba(255,255,255,.72); --btn1-bg: #fff; --btn1-fg: #0b0b0b; --btn1-hover: #e6e6e6; color: #fff; }\n'
+        '.nd-sban__copy .eyebrow { color: rgba(255,255,255,.72); }')
+t = t.replace('background: linear-gradient(0deg, rgba(var(--bg-rgb), .8), rgba(var(--bg-rgb), 0) 55%); }', 'background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0) 55%); }')
+p.write_text(t)
+assert 'html[data-season] .eyebrow' not in t and 'rgba(0,0,0,.55), rgba(0,0,0,0) 60%' in t
+
+# preview example banners are all stills now (no animated snow/petals/fireworks)
+p = THEME / 'snippets/nd-season-strip.liquid'; t = p.read_text()
+t = t.replace("vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];", "vid = false;")
+p.write_text(t)
+assert 'vid = false;' in t
+print('round 59 ok')

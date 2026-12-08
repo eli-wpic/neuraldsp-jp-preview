@@ -361,9 +361,6 @@ html[data-scheme="campaign"] .section-head h2::after, html[data-scheme="campaign
 .nd-strip { background: rgba(var(--ink-rgb), .04); border-bottom: 1px solid var(--line); }
 .nd-strip > a, .nd-strip > div { min-height: 36px; padding: 6px var(--gutter); gap: 4px 14px; font-size: var(--fs-xs); font-weight: 500; color: var(--text-2); }
 html[data-season] .nd-strip__name { color: var(--s-text); font-family: inherit; font-stretch: normal; font-variation-settings: normal; font-size: var(--fs-s); font-weight: 700; letter-spacing: .04em; }
-html[data-season] .eyebrow { color: var(--s-text); }
-html[data-season] .site-header a[aria-current="page"] { box-shadow: inset 0 -1px 0 var(--s-text); }
-html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--s-accent) 40%, transparent); }
 .nd-sban { position: relative; overflow: hidden; background: var(--bg-inset); }
 .nd-sban__media { position: relative; aspect-ratio: 3 / 1; max-height: 78vh; }
 .nd-sban__media > img, .nd-sban__media > video, .nd-sban__guide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -375,7 +372,9 @@ html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--
 }
 .nd-sban__guide { display: flex; align-items: flex-start; justify-content: flex-end; padding: 14px 18px; border: 1px dashed var(--line-strong); box-sizing: border-box; color: var(--text-3, var(--text-2)); font-size: var(--fs-xs); background: rgba(var(--ink-rgb), .03); }
 .nd-sban__text { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
-.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--bg-rgb), .72), rgba(var(--bg-rgb), 0) 62%); pointer-events: none; }
+.nd-sban.has-text .nd-sban__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); pointer-events: none; }
+.nd-sban__copy { --text-hi: #fff; --text-2: rgba(255,255,255,.72); --btn1-bg: #fff; --btn1-fg: #0b0b0b; --btn1-hover: #e6e6e6; color: #fff; }
+.nd-sban__copy .eyebrow { color: rgba(255,255,255,.72); }
 .nd-sban__text .container { width: 100%; }
 .nd-sban__copy { max-width: 520px; pointer-events: auto; }
 .nd-sban__h { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.2; color: var(--text-hi); margin: 6px 0 0; }
@@ -384,7 +383,7 @@ html[data-season] .site-footer { border-top: 1px solid color-mix(in srgb, var(--
 .nd-sban__copy .btn:empty, .nd-sban__copy > :empty { display: none; }
 @media (max-width: 749px) {
   .nd-sban__text { align-items: flex-end; padding-bottom: 24px; }
-  .nd-sban.has-text .nd-sban__media::after { background: linear-gradient(0deg, rgba(var(--bg-rgb), .8), rgba(var(--bg-rgb), 0) 55%); }
+  .nd-sban.has-text .nd-sban__media::after { background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0) 55%); }
 }
 .nd-sban__link { position: absolute; inset: 0; }
 html[data-season] .shopify-section:has(> .nd-sban) + .shopify-section > .qc3d { margin-top: 0; } /* the 3D hero normally tucks under the header */

@@ -13,13 +13,13 @@ const TMP = fs.mkdtempSync('/tmp/nd-ban-');
 const img = (f) => 'data:image/webp;base64,' + fs.readFileSync(path.join(ASSETS, f)).toString('base64');
 
 // kind: video (6 s seamless loop) or still. Product sits right on desktop / top on phone; the left/bottom stays calm for the banner text.
-const S = {
-  hatsuuri: { kind: 'video', bg: ['#16110a', '#040303'], glow: '#c9a55a', fx: 'dust', prod: ['qc-photo-1.webp'] },
-  sakura: { kind: 'video', bg: ['#2a1520', '#0a0507'], glow: '#d98fa6', fx: 'petals', prod: ['mini-photo-1.webp'] },
-  hanabi: { kind: 'video', bg: ['#0c1636', '#03050c'], glow: '#ffb547', fx: 'fireworks', prod: ['qc-photo-1.webp'] },
-  blackfriday: { kind: 'still', bg: ['#140404', '#000000'], glow: '#cb2b1e', fx: 'beam', prod: ['qc-photo-1.webp', 'mini-photo-1.webp'] },
-  yearend: { kind: 'video', bg: ['#0f2219', '#030806'], glow: '#c8ccd0', fx: 'snow', prod: ['mini-photo-1.webp', 'nano-photo-1.webp'] },
-  custom: { kind: 'still', bg: ['#0c1d1b', '#030707'], glow: '#7fd1c4', fx: 'lines', prod: ['nano-photo-1.webp'] }
+const S = { // calm stills: dark gradient, soft glow, one product. No particles or effects.
+  hatsuuri: { kind: 'still', bg: ['#15110b', '#060505'], glow: '#c9a55a', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
+  sakura: { kind: 'still', bg: ['#1a1015', '#070506'], glow: '#d98fa6', fx: 'none', prod: ['mini-photo-2-hero.webp'] },
+  hanabi: { kind: 'still', bg: ['#0b1124', '#04050a'], glow: '#ffb547', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
+  blackfriday: { kind: 'still', bg: ['#0e0808', '#000000'], glow: '#cb2b1e', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
+  yearend: { kind: 'still', bg: ['#0c1813', '#040706'], glow: '#c8ccd0', fx: 'none', prod: ['mini-photo-2-hero.webp'] },
+  custom: { kind: 'still', bg: ['#0b1716', '#040707'], glow: '#7fd1c4', fx: 'none', prod: ['nano-photo-1-hero.webp'] }
 };
 const only = process.argv.slice(2);
 const FPS = 24, T = 6, N = FPS * T;
@@ -32,7 +32,7 @@ const ims=cfg.prodSrc.map(s=>{const i=new Image();i.src=s;return i;});
 window.ready=Promise.all(ims.map(i=>i.decode()));
 const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')';};
 // product anchor
-const cx=phone?W*.5:W*.7, cy=phone?H*.33:H*.54, pw=phone?W*.86:W*.42;
+const cx=phone?W*.5:W*.7, cy=phone?H*.33:H*.54, pw=phone?W*.62:W*.3;
 const P=Array.from({length:phone?90:130},()=>({x:rnd(),y:rnd(),s:rnd(),k:1+Math.floor(rnd()*2),p:rnd()*6.283,w:rnd()}));
 const B=Array.from({length:7},(_,i)=>({t:i/5+rnd()*.08,x:phone?.15+rnd()*.7:.42+rnd()*.55,y:phone?.08+rnd()*.4:.12+rnd()*.55,r:.6+rnd()*.6,h:rnd()}));
 function fx(t){const u=t/T;x.save();
@@ -48,7 +48,7 @@ function fx(t){const u=t/T;x.save();
  x.restore();}
 window.frame=(t)=>{
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cfg.bg[0]);g.addColorStop(1,cfg.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
- const br=.55+.12*Math.sin(t/T*6.283);const rg=x.createRadialGradient(cx,cy,0,cx,cy,phone?W*.75:H*1.1);rg.addColorStop(0,hex(cfg.glow,.34*br));rg.addColorStop(1,hex(cfg.glow,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
+ const br=.55+.12*Math.sin(t/T*6.283);const rg=x.createRadialGradient(cx,cy,0,cx,cy,phone?W*.75:H*1.1);rg.addColorStop(0,hex(cfg.glow,.16*br));rg.addColorStop(1,hex(cfg.glow,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  fx(t);
  const z=1+.025*(.5-.5*Math.cos(t/T*6.283));const n=ims.length;
  const ws=ims.map((im,i)=>pw*(n>1?.66*cfg.rel[i]/Math.max(...cfg.rel):1)),fit=Math.min(1,...ims.map((im,i)=>(phone?H*.42:H*.7)/(ws[i]*im.naturalHeight/im.naturalWidth)));

@@ -29,6 +29,7 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - **Mini box contents:** confirmed on 2026-12-08 that the mini ships with one PSU. The mini note and the mini PSU page now say the PSU sold here is a spare or extra. The note setting no longer has default text.
 
 ## Improvements
+- **Seasonal themes toned down (round 59).** A theme now changes only the strip above the menu, a faint background tint and the homepage banner. Buttons, labels, the menu line and the footer stay normal. Banner text is always white on a dark fade, so light mode no longer washes the banner out. The preview's example banners are plain stills with one front-facing product, no particles.
 - **Design pass (round 57):**
   - Homepage story: the model now holds still at each screen and turns only between screens, so text is never read over a moving unit. Screen 03 (inputs and outputs) frames the unit clear of the list. On phones, screen 00 shows a larger unit and screen 03 no longer cuts it off.
   - The floating 「購入する」 pill appears only during the 3D story. Further down it covered headings on phones.

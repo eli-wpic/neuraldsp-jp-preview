@@ -1,7 +1,7 @@
 {%- comment -%}
   Seasonal / campaign theme — a light layer over the normal site. Products, photos and layout never change.
-  What it changes: strip above the menu, a slight background tint, main (購入する) buttons, eyebrow labels,
-  the active menu underline and a hairline above the footer; plus the homepage banner (sections/nd-campaign).
+  What it changes: the strip above the menu, a faint background tint, and the homepage banner (sections/nd-campaign).
+  Buttons, labels, menus and everything else stay exactly as normal.
   Theme settings → Campaign: on/off, theme, start/end dates (Japan time). Off by default.
   Private preview: add ?theme=hanabi (or hatsuuri, sakura, blackfriday, yearend, custom, on) to any page; ?theme=off ends it.
 {%- endcomment -%}
@@ -20,12 +20,10 @@
   html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
   html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
   html[data-season="custom"] { --s-accent: {{ c_acc }}; --s-ink: {{ c_ink }}; }
-  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: var(--s-bg); --bg-rgb: var(--s-bg-rgb); }
-  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --dk-040405: color-mix(in srgb, #040405 55%, var(--s-bg)); --dk-050506: color-mix(in srgb, #050506 55%, var(--s-bg)); --dk-070708: color-mix(in srgb, #070708 55%, var(--s-bg)); --dk-0a0b0c: color-mix(in srgb, #0a0b0c 55%, var(--s-bg)); --dk-0c0d0f: color-mix(in srgb, #0c0d0f 55%, var(--s-bg)); --dk-0d0e10: color-mix(in srgb, #0d0e10 55%, var(--s-bg)); --dk-0e0f11: color-mix(in srgb, #0e0f11 55%, var(--s-bg)); --dk-121316: color-mix(in srgb, #121316 55%, var(--s-bg)); --dk-141517: color-mix(in srgb, #141517 55%, var(--s-bg)); --dk-15171a: color-mix(in srgb, #15171a 55%, var(--s-bg)); --dk-16181b: color-mix(in srgb, #16181b 55%, var(--s-bg)); --dk-1d1e20: color-mix(in srgb, #1d1e20 55%, var(--s-bg)); --dk-24282d: color-mix(in srgb, #24282d 55%, var(--s-bg)); --dk-303030: color-mix(in srgb, #303030 55%, var(--s-bg)); } /* dark panels pick up the same tint */
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-bg) 45%, #050506); }
   html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
-  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 5%, #fff); }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 2%, #fff); }
   html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
-  html[data-season][data-scheme] { --btn1-bg: var(--s-accent); --btn1-fg: var(--s-ink); --btn1-hover: color-mix(in srgb, var(--s-accent) 86%, #fff); }
   html:not([data-season]) .nd-season-only { display: none !important; }
 </style>
 <script>
