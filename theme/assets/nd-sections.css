@@ -1143,3 +1143,7 @@ html .nd-band--light .man-fig--line .man-img--dark { display: none; }
 .man-fig--line .man-img--light { display: block !important; }
 .man-fig--line .man-img--dark { display: none !important; }
 html:not([data-scheme="light"]) :is(.man-fig, .man-fig--line) { background: #fff; border: 0; }
+
+/* round 63: manual contents shows every section */
+.man-toc__list ol { display: block; }
+.man-toc__list ol a.is-on, .man-toc__list ol a[aria-current] { color: var(--text-hi); }

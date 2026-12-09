@@ -2395,3 +2395,12 @@ if MARK not in t:
           'html:not([data-scheme="light"]) :is(.man-fig, .man-fig--line) { background: #fff; border: 0; }\n')
     p.write_text(t)
 print('round 62 ok')
+
+# ---- round 63 (user, 2026-12-09): manual contents list follows the Word outline — every chapter's sections are always listed
+# (before, a chapter's sections only appeared once you were reading it, which hid e.g. Neural Capture Version 2).
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+MARK = '/* round 63: manual contents shows every section */'
+if MARK not in t:
+    t += '\n' + MARK + '\n.man-toc__list ol { display: block; }\n.man-toc__list ol a.is-on, .man-toc__list ol a[aria-current] { color: var(--text-hi); }\n'
+    p.write_text(t)
+print('round 63 ok')
