@@ -1138,3 +1138,8 @@ html:not([data-scheme="light"]) .man-fig--line { background: none; }
 html .nd-band--light .man-fig--line .man-img--light { display: block; }
 html .nd-band--light .man-fig--line .man-img--dark { display: none; }
 .man.nd-band--light .man-toc__box { background: #fff; }
+
+/* round 62: manuals follow dark mode, figures stay white */
+.man-fig--line .man-img--light { display: block !important; }
+.man-fig--line .man-img--dark { display: none !important; }
+html:not([data-scheme="light"]) :is(.man-fig, .man-fig--line) { background: #fff; border: 0; }

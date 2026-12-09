@@ -48,7 +48,7 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
   - The Nano 主な特徴 list runs in two wide columns instead of four narrow ones.
   - The manual header buttons are equal full-width buttons on phones.
 - **Product photos:** galleries on every hardware page use the retail photo sets (Quad Cortex 5, mini 4, Nano 5, Gig Case), with the front photo first. Heroes show the product facing front.
-- **Manuals are back on white** with the original line drawings.
+- **Manuals follow the site colour (round 62).** In dark mode the manual page is dark, and every figure keeps the original white image on a white card.
 - **Mini PSU in the box:** the mini page and the mini PSU page say one PSU comes with the mini and the one sold here is a spare.
 - **New product: Quad Cortex mini PSU.** It is now in the theme, using the live title, text, price and photos. It was added to the アクセサリー menu and the Accessory page, with the PSU titles matched to the live store.
 - **Product pages:** the Quad Cortex, mini and Nano pages now open with the same hero as the Gig Case page, so all hardware pages line up.

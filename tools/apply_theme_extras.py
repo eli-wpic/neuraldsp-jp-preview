@@ -2380,3 +2380,18 @@ p.write_text(t)
 blk = re.search(r'"campaign_banner": \{.*?\n    \}', t, re.S).group(0)
 assert not any('"%s"' % k in blk for k in ['show_text', 'heading', 'button_label']), blk
 print('round 61 ok')
+
+# ---- round 62 (user, 2026-12-09): manuals follow the site colour again (dark page in dark mode), but every figure keeps the
+# ORIGINAL white image on a white card. The white-line copies (man-*-d.webp) stay unused.
+p = THEME / 'sections/nd-manual.liquid'; t = p.read_text()
+t = t.replace('<section class="man nd-band--light" data-manual>', '<section class="man" data-manual>')
+p.write_text(t)
+assert '<section class="man" data-manual>' in t
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+MARK = '/* round 62: manuals follow dark mode, figures stay white */'
+if MARK not in t:
+    t += ('\n' + MARK + '\n'
+          '.man-fig--line .man-img--light { display: block !important; }\n.man-fig--line .man-img--dark { display: none !important; }\n'
+          'html:not([data-scheme="light"]) :is(.man-fig, .man-fig--line) { background: #fff; border: 0; }\n')
+    p.write_text(t)
+print('round 62 ok')
