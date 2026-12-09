@@ -44,13 +44,13 @@
         document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
         /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
         var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
-        if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
+        if (!media || !css || media.dataset.pv === s || media.querySelector('template')) return;
         var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
         media.innerHTML = ['d', 'm'].map(function (k) {
-          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=59';
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=61';
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
-        }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
-        media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');
+        }).join('') + '';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sbg--one');
       }
       function set(s) {
         if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }

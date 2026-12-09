@@ -1,4 +1,4 @@
-// PREVIEW ONLY: example campaign banners (desktop 1920×640 + phone 1080×1350) so each seasonal theme looks finished on the
+// PREVIEW ONLY: example campaign banners (desktop 1920×1080 + phone 1080×1920, behind the homepage's first screen) so each seasonal theme looks finished on the
 // GitHub preview. Made locally from the product cut-out photos (no AI generation). Never copied into the Shopify theme —
 // designers supply the real banners. Output: tools/preview/banners/<season>-d|m.mp4|jpg  (copied to .preview/assets/ at build).
 // Usage: node tools/preview/make_banners.mjs [season ...]
@@ -13,13 +13,13 @@ const TMP = fs.mkdtempSync('/tmp/nd-ban-');
 const img = (f) => 'data:image/webp;base64,' + fs.readFileSync(path.join(ASSETS, f)).toString('base64');
 
 // kind: video (6 s seamless loop) or still. Product sits right on desktop / top on phone; the left/bottom stays calm for the banner text.
-const S = { // calm stills: dark gradient, soft glow, one product. No particles or effects.
-  hatsuuri: { kind: 'still', bg: ['#15110b', '#060505'], glow: '#c9a55a', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
-  sakura: { kind: 'still', bg: ['#1a1015', '#070506'], glow: '#d98fa6', fx: 'none', prod: ['mini-photo-2-hero.webp'] },
-  hanabi: { kind: 'still', bg: ['#0b1124', '#04050a'], glow: '#ffb547', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
-  blackfriday: { kind: 'still', bg: ['#0e0808', '#000000'], glow: '#cb2b1e', fx: 'none', prod: ['qc-photo-1-hero.webp'] },
-  yearend: { kind: 'still', bg: ['#0c1813', '#040706'], glow: '#c8ccd0', fx: 'none', prod: ['mini-photo-2-hero.webp'] },
-  custom: { kind: 'still', bg: ['#0b1716', '#040707'], glow: '#7fd1c4', fx: 'none', prod: ['nano-photo-1-hero.webp'] }
+const S = { // calm full-screen backgrounds (desktop 1920×1080, phone 1080×1920): seasonal gradient + soft glow, no product (the 3D product sits on top)
+  hatsuuri: { kind: 'still', bg: ['#15110b', '#060505'], glow: '#c9a55a', fx: 'none', prod: [] },
+  sakura: { kind: 'still', bg: ['#1a1015', '#070506'], glow: '#d98fa6', fx: 'none', prod: [] },
+  hanabi: { kind: 'still', bg: ['#0b1124', '#04050a'], glow: '#ffb547', fx: 'none', prod: [] },
+  blackfriday: { kind: 'still', bg: ['#0e0808', '#000000'], glow: '#cb2b1e', fx: 'none', prod: [] },
+  yearend: { kind: 'still', bg: ['#0c1813', '#040706'], glow: '#c8ccd0', fx: 'none', prod: [] },
+  custom: { kind: 'still', bg: ['#0b1716', '#040707'], glow: '#7fd1c4', fx: 'none', prod: [] }
 };
 const only = process.argv.slice(2);
 const FPS = 24, T = 6, N = FPS * T;
@@ -29,10 +29,10 @@ const cfg=${JSON.stringify({ ...cfg, prodSrc: cfg.prod.map(img), rel: cfg.prod.m
 const c=document.getElementById('c'),x=c.getContext('2d');
 let R=1234;const rnd=()=>((R=Math.imul(R^R>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296;
 const ims=cfg.prodSrc.map(s=>{const i=new Image();i.src=s;return i;});
-window.ready=Promise.all(ims.map(i=>i.decode()));
+window.ready=Promise.all(ims.map(i=>i.decode())).then(()=>1);
 const hex=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')';};
 // product anchor
-const cx=phone?W*.5:W*.7, cy=phone?H*.33:H*.54, pw=phone?W*.62:W*.3;
+const cx=phone?W*.5:W*.66, cy=phone?H*.3:H*.5, pw=phone?W*.62:W*.3;
 const P=Array.from({length:phone?90:130},()=>({x:rnd(),y:rnd(),s:rnd(),k:1+Math.floor(rnd()*2),p:rnd()*6.283,w:rnd()}));
 const B=Array.from({length:7},(_,i)=>({t:i/5+rnd()*.08,x:phone?.15+rnd()*.7:.42+rnd()*.55,y:phone?.08+rnd()*.4:.12+rnd()*.55,r:.6+rnd()*.6,h:rnd()}));
 function fx(t){const u=t/T;x.save();
@@ -48,9 +48,9 @@ function fx(t){const u=t/T;x.save();
  x.restore();}
 window.frame=(t)=>{
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,cfg.bg[0]);g.addColorStop(1,cfg.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
- const br=.55+.12*Math.sin(t/T*6.283);const rg=x.createRadialGradient(cx,cy,0,cx,cy,phone?W*.75:H*1.1);rg.addColorStop(0,hex(cfg.glow,.16*br));rg.addColorStop(1,hex(cfg.glow,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
+ const br=.55+.12*Math.sin(t/T*6.283);const rg=x.createRadialGradient(cx,cy,0,cx,cy,phone?W*.75:H*1.1);rg.addColorStop(0,hex(cfg.glow,.30*br));rg.addColorStop(1,hex(cfg.glow,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  fx(t);
- const z=1+.025*(.5-.5*Math.cos(t/T*6.283));const n=ims.length;
+ if(!ims.length)return c.toDataURL('image/jpeg',.9).slice(23);const z=1+.025*(.5-.5*Math.cos(t/T*6.283));const n=ims.length;
  const ws=ims.map((im,i)=>pw*(n>1?.66*cfg.rel[i]/Math.max(...cfg.rel):1)),fit=Math.min(1,...ims.map((im,i)=>(phone?H*.42:H*.7)/(ws[i]*im.naturalHeight/im.naturalWidth)));
  ims.forEach((im,i)=>{const w=ws[i]*fit*z,h=w*im.naturalHeight/im.naturalWidth;const ox=n>1?(i?.24:-.24)*pw:0,oy=n>1?(i?h*.12:-h*.06):0;const px=cx+ox-w/2,py=cy+oy-h/2;
   x.save();x.fillStyle='rgba(0,0,0,.5)';x.filter='blur('+(phone?24:18)+'px)';x.beginPath();x.ellipse(cx+ox,py+h*.97,w*.42,h*.05,0,0,7);x.fill();x.restore();x.drawImage(im,px,py,w,h);});
@@ -69,7 +69,7 @@ await send('Page.enable');
 
 for (const [name, cfg] of Object.entries(S)) {
   if (only.length && !only.includes(name)) continue;
-  for (const [suf, W, H] of [['d', 1920, 640], ['m', 1080, 1350]]) {
+  for (const [suf, W, H] of [['d', 1920, 1080], ['m', 1080, 1920]]) {
     const hf = path.join(TMP, `${name}-${suf}.html`); fs.writeFileSync(hf, page(cfg, W, H, suf === 'm'));
     await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
     await send('Page.navigate', { url: 'file://' + hf }); await sleep(800);

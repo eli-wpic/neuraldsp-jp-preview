@@ -2331,3 +2331,52 @@ if 'PerspectiveCamera(30, 1, 0.1, 100)' in t:
     p.write_text(t)
 assert 'PerspectiveCamera(30, 1, 0.5, 40)' in t
 print('round 60 ok')
+
+# ---- round 61: the campaign artwork is the BACKGROUND of the homepage's first screen (behind the 3D product and text),
+# not a separate banner block above it. It fades out as visitors scroll to screen 01. While it shows, the hero text uses
+# the dark-scheme colours so it stays readable on the artwork in light mode too. Section file: tools/rounds/nd-campaign-61.liquid
+src = (Path(__file__).parent / 'rounds/nd-campaign-61.liquid').read_text()
+(THEME / 'sections/nd-campaign.liquid').write_text(src)
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK = '/* campaign background (round 61) */'
+css = MARK + '''
+.nd-sbg { position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: opacity .15s linear; }
+.nd-sbg .nd-sban__media { position: absolute; inset: 0; aspect-ratio: auto; max-height: none; }
+.nd-sbg .nd-sban__media > img, .nd-sbg .nd-sban__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nd-sbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,0) 55%); }
+.nd-sbg .nd-sban__m { display: none !important; }
+@media (max-width: 749px) {
+  .nd-sbg:not(.nd-sbg--one) .nd-sban__d, .nd-sbg .nd-sban__guide .nd-sban__d { display: none !important; }
+  .nd-sbg:not(.nd-sbg--one) .nd-sban__m, .nd-sbg .nd-sban__guide .nd-sban__m { display: block !important; }
+  .nd-sbg::after { background: linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); }
+}
+.qc3d__sticky :is(.chapter, .chapter *, .qc3d__hint, .qc3d__nav button) { transition-property: color, background-color, border-color, opacity, transform, translate; }
+.qc3d.sbg-on .qc3d__sticky {
+  --bg: #0a0b0c; --bg-raised: #111315; --bg-panel: #16181b; --bg-inset: #0d0e10; --line: #262a2e; --line-strong: #3a3f45; --line-2: rgba(239, 235, 228, 0.18);
+  --text: #f3f2ef; --text-2: #b9bcc0; --text-3: #868b91; --text-hi: #fff; --accent: #ffffff; --accent-soft: rgba(255, 255, 255, 0.1);
+  --paper: #efebe4; --on-paper: #0b0b0b; --ink-rgb: 239, 235, 228; --bg-rgb: 10, 11, 12;
+  --btn1-bg: #fff; --btn1-fg: #0b0b0b; --btn1-hover: #e9e9e9; --btn2-bg: #55585b; --btn2-fg: #fff; --btn2-hover: #64686b; color: var(--text);
+}
+'''
+if MARK not in t:
+    t = t.rstrip() + '\n\n' + css
+    p.write_text(t)
+assert MARK in t
+
+# preview-only example backgrounds: full-screen sizes, cache version bumped
+p = THEME / 'snippets/nd-season-strip.liquid'; t = p.read_text()
+t = t.replace("+ '?v=59';", "+ '?v=61';")
+t = t.replace("if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;",
+              "if (!media || !css || media.dataset.pv === s || media.querySelector('template')) return;")
+t = t.replace("media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');", "media.dataset.pv = s; media.parentNode.classList.remove('nd-sbg--one');")
+t = t.replace("'<span class=\"nd-sban__sample\">見本（デザイナーが差し替え）</span>'", "''")
+p.write_text(t)
+assert "'?v=61'" in t and "media.querySelector('template')) return;" in t and "nd-sbg--one" in t
+p = THEME / 'templates/index.json'; t = p.read_text()
+for k in ['show_text', 'eyebrow', 'heading', 'dates', 'button_label', 'url', 'alt']:
+    t = re.sub(r'(\n\s*"campaign_banner": \{\s*"type": "nd-campaign",\s*"settings": \{[^}]*?)\s*"%s": [^,\n}]*,?' % k, r'\1', t)
+t = re.sub(r'("campaign_banner": \{\s*"type": "nd-campaign",\s*"settings": \{[^}]*?),(\s*\})', r'\1\2', t)
+p.write_text(t)
+blk = re.search(r'"campaign_banner": \{.*?\n    \}', t, re.S).group(0)
+assert not any('"%s"' % k in blk for k in ['show_text', 'heading', 'button_label']), blk
+print('round 61 ok')

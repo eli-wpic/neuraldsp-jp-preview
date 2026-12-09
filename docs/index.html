@@ -40,7 +40,7 @@
     if (ok.indexOf(s) > -1) h.dataset.season = s;
   })();
 </script>
-<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=becfa40c">
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=28a41189">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=fafdf6ca">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-qc3d.css?v=fcd6cefd"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=17d14808">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=2b2659e1","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=2d8b45e7","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=1411ee21",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=9fe5ee16"};</script>
@@ -85,13 +85,13 @@
         document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
         /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
         var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
-        if (!media || !css || (!media.querySelector('.nd-sban__guide') && !media.dataset.pv)) return;
+        if (!media || !css || media.dataset.pv === s || media.querySelector('template')) return;
         var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
         media.innerHTML = ['d', 'm'].map(function (k) {
-          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=59';
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=61';
           return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
-        }).join('') + '<span class="nd-sban__sample">見本（デザイナーが差し替え）</span>';
-        media.dataset.pv = s; media.parentNode.classList.remove('nd-sban--one');
+        }).join('') + '';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sbg--one');
       }
       function set(s) {
         if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
@@ -150,30 +150,36 @@
 
 </div>
   <main id="MainContent" role="main" tabindex="-1">
-    <div id="shopify-section-campaign_banner" class="shopify-section"><section class="nd-sban nd-season-only nd-sban--one has-text" data-sban>
-  <div class="nd-sban__media"><div class="nd-sban__guide" aria-hidden="true">
-        <span class="nd-sban__d">バナー 1920×640（動画・画像・GIF）</span>
-        <span class="nd-sban__m">バナー 1080×1350（動画・画像・GIF）</span>
-      </div></div><div class="nd-sban__text">
-      <div class="container">
-        <div class="nd-sban__copy"><p class="eyebrow" data-pv="eyebrow"></p><h2 class="nd-sban__h" data-pv="heading"></h2><p class="nd-sban__dates" data-pv="dates"></p><a class="btn btn--primary" href="#" data-pv="button"></a></div>
-      </div>
-    </div></section>
+    <div id="shopify-section-campaign_banner" class="shopify-section"><div class="nd-sbg nd-sbg--one" data-sbg hidden>
+  <div class="nd-sban__media"></div>
+</div>
 <script>
   (function () {
-    var sec = document.currentScript.previousElementSibling, tpl = sec.querySelector('[data-sban-media]'), h = document.documentElement;
-    if (!tpl) return;
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function inflate() {
-      if (!h.dataset.season || !tpl.parentNode) return;
-      tpl.replaceWith(tpl.content.cloneNode(true));
-      sec.querySelectorAll('video').forEach(function (v) {
-        v.muted = true;
-        if (still) { v.removeAttribute('autoplay'); v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      });
+    var box = document.currentScript.previousElementSibling, h = document.documentElement;
+    var tpl = box.querySelector('[data-sban-media]'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = null, raf = 0;
+    function fade() {
+      raf = 0; if (!hero) return;
+      var r = hero.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (innerHeight * 0.6)));
+      box.style.opacity = String(1 - p);
+      hero.classList.toggle('sbg-on', !!h.dataset.season && p < 0.5);
     }
-    inflate();
-    new MutationObserver(inflate).observe(h, { attributes: true, attributeFilter: ['data-season'] });
+    function place() {
+      if (!h.dataset.season) { box.hidden = true; if (hero) hero.classList.remove('sbg-on', 'has-sbg'); return; }
+      var sticky = document.querySelector('.qc3d__sticky');
+      if (sticky && box.parentNode !== sticky) { sticky.insertBefore(box, sticky.firstChild); hero = sticky.closest('.qc3d'); }
+      if (tpl && tpl.parentNode) {
+        tpl.replaceWith(tpl.content.cloneNode(true));
+        box.querySelectorAll('video').forEach(function (v) {
+          v.muted = true;
+          if (still) { v.removeAttribute('autoplay'); v.pause(); } else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        });
+      }
+      box.hidden = false; if (hero) hero.classList.add('has-sbg'); fade();
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(fade); }, { passive: true });
+    addEventListener('resize', fade);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+    new MutationObserver(place).observe(h, { attributes: true, attributeFilter: ['data-season'] });
   })();
 </script>
 </div><div id="shopify-section-qc3d" class="shopify-section"><section class="qc3d" id="hardware" data-qc3d data-3d="scroll" aria-label="Neural DSP">

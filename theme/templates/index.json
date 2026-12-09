@@ -419,13 +419,6 @@
     "campaign_banner": {
       "type": "nd-campaign",
       "settings": {
-        "show_text": true,
-        "eyebrow": "",
-        "heading": "",
-        "dates": "",
-        "button_label": "",
-        "url": "",
-        "alt": ""
       }
     }
   },
