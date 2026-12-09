@@ -2319,7 +2319,7 @@ p = THEME / 'snippets/nd-season-strip.liquid'; t = p.read_text()
 t = t.replace("vid = { hatsuuri: 1, sakura: 1, hanabi: 1, yearend: 1 }[s];", "vid = false;")
 t = t.replace("(vid ? '.mp4' : '.jpg');", "(vid ? '.mp4' : '.jpg') + '?v=59';")
 p.write_text(t)
-assert 'vid = false;' in t and "'?v=59'" in t
+assert 'vid = false;' in t and re.search(r"'\?v=\d+';", t)
 print('round 59 ok')
 
 # ---- round 60: tighter camera depth range. With 0.1–100, iPad GPUs lacked depth precision and drew the inside of the
