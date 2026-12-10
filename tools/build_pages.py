@@ -7,9 +7,18 @@ src, out, repo = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 base = f'/{repo}/'
 if not (src / 'index.html').is_file():
     sys.exit(f'{src} is empty or missing; render the preview first (nothing was changed)')
+# folders in docs/ that are published by hand, not rendered from .preview (e.g. the 3D model preview page): kept as they are
+KEEP = ['3d-models']
+import tempfile
+_kept = tempfile.mkdtemp()
+for k in KEEP:
+    if (out / k).exists(): shutil.copytree(out / k, Path(_kept) / k)
 if out.exists():
     shutil.rmtree(out)
 shutil.copytree(src, out)
+for k in KEEP:
+    if (Path(_kept) / k).exists() and not (out / k).exists(): shutil.copytree(Path(_kept) / k, out / k)
+shutil.rmtree(_kept, ignore_errors=True)
 # root-relative URLs in attributes, inline JSON (&quot; and \") and CSS url(): add the repo prefix
 # a bare "(/" is only a link inside url(); elsewhere it can be a JS regex such as .replace(/nd-base…/), which must stay as it is
 pat = re.compile(r'''(=["']|&quot;|&#34;|url\(['"]?|\(['"]|:\s?["'])/(?!/)''')
