@@ -30,6 +30,7 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - **Mini box contents:** confirmed on 2026-12-08 that the mini ships with one PSU. The mini note and the mini PSU page now say the PSU sold here is a spare or extra. The note setting no longer has default text.
 
 ## Improvements
+- **Quad Cortex mini wordmark (round 64).** Big titles that read Quad Cortex mini are set as 「Quad Cortex **mini**」 in IBM Plex Sans, normal case, with mini in bold, instead of the wide display font in capitals (homepage screens 00 and 04, product page hero and buy box).
 - **Campaign artwork is now the homepage background (round 61).** Instead of a banner block above the homepage, the campaign artwork sits behind the first screen, under the 3D product and its text, and fades out as visitors scroll on. Nothing is added on top. Sizes: desktop 1920×1080, phone 1080×1920 (video, still or GIF). The section is now called 「ND · Campaign background」 and no longer has text or button settings.
 - **Seasonal themes toned down (round 59).** A theme now changes only the strip above the menu, a faint background tint and the homepage banner. Buttons, labels, the menu line and the footer stay normal. Banner text is always white on a dark fade, so light mode no longer washes the banner out. The preview's example banners are plain stills with one front-facing product, no particles.
 - **Design pass (round 57):**

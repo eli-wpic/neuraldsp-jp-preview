@@ -61,5 +61,7 @@
   {% sections 'footer-group' %}
   <script type="module" src="{{ 'core.js' | asset_url }}"></script>
   <script type="module" src="{{ 'nd-jabreak.js' | asset_url }}"></script>
+<!-- nd-wordmark (round 64) -->
+<script>(function(){var re=/^quad\s*cortex\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\s+/g," ").trim()))return;el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>
 </body>
 </html>

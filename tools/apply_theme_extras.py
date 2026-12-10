@@ -2404,3 +2404,21 @@ if MARK not in t:
     t += '\n' + MARK + '\n.man-toc__list ol { display: block; }\n.man-toc__list ol a.is-on, .man-toc__list ol a[aria-current] { color: var(--text-hi); }\n'
     p.write_text(t)
 print('round 63 ok')
+
+# ---- round 64 (client, 2026-12-10): the mini's name is a wordmark — "Quad Cortex mini" in IBM Plex Sans, normal case,
+# "mini" bold — never the wide display font in capitals. Any big title that reads Quad Cortex mini is rewritten.
+p = THEME / 'layout/theme.liquid'; t = p.read_text()
+MARK = '<!-- nd-wordmark (round 64) -->'
+if MARK not in t:
+    js = (MARK + '\n<script>(function(){var re=/^quad\\s*cortex\\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";'
+          'document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\\s+/g," ").trim()))return;'
+          'el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>\n')
+    t = t.replace('</body>', js + '</body>', 1)
+    p.write_text(t)
+assert MARK in t
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK = '/* round 64: Quad Cortex mini wordmark */'
+if MARK not in t:
+    t = t.rstrip() + '\n\n' + MARK + '\n.nd-wm { font-family: var(--font) !important; font-weight: 400 !important; font-stretch: normal !important; font-variation-settings: normal !important; text-transform: none !important; letter-spacing: -0.02em !important; }\n.nd-wm b { font-weight: 700; }\n'
+    p.write_text(t)
+print('round 64 ok')
