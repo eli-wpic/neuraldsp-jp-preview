@@ -63,5 +63,7 @@
   <script type="module" src="{{ 'nd-jabreak.js' | asset_url }}"></script>
 <!-- nd-wordmark (round 64) -->
 <script>(function(){var re=/^quad\s*cortex\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\s+/g," ").trim()))return;el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>
+<!-- nd-mini-lowercase (round 65) -->
+<script>(function(){var re=/\bmini\b/i;document.querySelectorAll("body *:not(script):not(style):not(.nd-wm)").forEach(function(el){var tt=getComputedStyle(el).textTransform;if(tt!=="uppercase"&&tt!=="capitalize")return;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!re.test(n.data))return;var f=document.createDocumentFragment();n.data.split(/(\bmini\b)/i).forEach(function(s){if(!s)return;if(re.test(s)&&s.length===4){var sp=document.createElement("span");sp.className="nd-lc";sp.textContent="mini";f.appendChild(sp);}else f.appendChild(document.createTextNode(s));});el.replaceChild(f,n);});});})();</script>
 </body>
 </html>

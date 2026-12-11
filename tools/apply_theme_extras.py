@@ -2422,3 +2422,23 @@ if MARK not in t:
     t = t.rstrip() + '\n\n' + MARK + '\n.nd-wm { font-family: var(--font) !important; font-weight: 400 !important; font-stretch: normal !important; font-variation-settings: normal !important; text-transform: none !important; letter-spacing: -0.02em !important; }\n.nd-wm b { font-weight: 700; }\n'
     p.write_text(t)
 print('round 64 ok')
+
+# ---- round 65 (user, 2026-12-11): "mini" is always lowercase — also inside titles styled in capitals
+# (e.g. QUAD CORTEX mini + ARCHETYPE, QUAD CORTEX mini 用電源アダプター). The word is wrapped in <span class="nd-lc">.
+p = THEME / 'layout/theme.liquid'; t = p.read_text()
+MARK = '<!-- nd-mini-lowercase (round 65) -->'
+if MARK not in t:
+    js = (MARK + '\n<script>(function(){var re=/\\bmini\\b/i;document.querySelectorAll("body *:not(script):not(style):not(.nd-wm)").forEach(function(el){'
+          'var tt=getComputedStyle(el).textTransform;if(tt!=="uppercase"&&tt!=="capitalize")return;'
+          '[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!re.test(n.data))return;var f=document.createDocumentFragment();'
+          'n.data.split(/(\\bmini\\b)/i).forEach(function(s){if(!s)return;if(re.test(s)&&s.length===4){var sp=document.createElement("span");sp.className="nd-lc";sp.textContent="mini";f.appendChild(sp);}else f.appendChild(document.createTextNode(s));});'
+          'el.replaceChild(f,n);});});})();</script>\n')
+    t = t.replace('</body>', js + '</body>', 1)
+    p.write_text(t)
+assert MARK in t
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK = '/* round 65: mini stays lowercase */'
+if MARK not in t:
+    t = t.rstrip() + '\n' + MARK + '\n.nd-lc { text-transform: none !important; }\n'
+    p.write_text(t)
+print('round 65 ok')

@@ -40,7 +40,7 @@
     if (ok.indexOf(s) > -1) h.dataset.season = s;
   })();
 </script>
-<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=547622d5">
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=c6eb551a">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=ed9e3247">
   <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=17d14808">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=2b2659e1","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=2d8b45e7","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=1411ee21",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=9fe5ee16"};</script>
@@ -197,5 +197,7 @@
   <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js?v=3aefb38b"></script>
 <!-- nd-wordmark (round 64) -->
 <script>(function(){var re=/^quad\s*cortex\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\s+/g," ").trim()))return;el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>
+<!-- nd-mini-lowercase (round 65) -->
+<script>(function(){var re=/\bmini\b/i;document.querySelectorAll("body *:not(script):not(style):not(.nd-wm)").forEach(function(el){var tt=getComputedStyle(el).textTransform;if(tt!=="uppercase"&&tt!=="capitalize")return;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!re.test(n.data))return;var f=document.createDocumentFragment();n.data.split(/(\bmini\b)/i).forEach(function(s){if(!s)return;if(re.test(s)&&s.length===4){var sp=document.createElement("span");sp.className="nd-lc";sp.textContent="mini";f.appendChild(sp);}else f.appendChild(document.createTextNode(s));});el.replaceChild(f,n);});});})();</script>
 </body>
 </html>
