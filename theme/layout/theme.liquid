@@ -20,7 +20,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
   {%- if settings.color_bar -%}<script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script>{%- endif -%}
   {%- render 'nd-season-head' -%}
   {{ 'nd-base.css' | asset_url | stylesheet_tag }}
@@ -42,6 +42,8 @@
     };
   </script>
   {{ content_for_header }}
+<!-- nd-manual-light (round 66) -->
+  {%- if template.suffix contains 'manual' -%}<script>document.documentElement.dataset.scheme='light';document.documentElement.dataset.lockScheme='light';</script>{%- endif -%}
 </head>
 <body class="template-{{ template | handleize }}">
   {%- render 'nd-season-strip' -%}

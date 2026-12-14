@@ -105,3 +105,14 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - **Preview-only stand-ins:** card logos, the sort menu options and the cart are drawn by Shopify on the live store. The preview shows placeholders for them.
 - **Quad Cortex mini D cards** (artist-only products) show the store's own angled photo, so they look larger than the mini. Put the front photo first in that product's media in Shopify admin, or confirm it is the same unit as the mini and the theme can use the mini's front photo.
 - **Real-device testing** (iOS Safari, Android Chrome) was not done. Phone checks used Chrome's phone emulation.
+
+## 2026-12-14 — client feedback "Neural JP 网站修改建议 2026-12-10" (rounds 66–67)
+- (1) Cory Wong X also listed under ベース. (2) mini's first homepage screen links to プラグインの音を聴く. (3) eyebrow dot centred on its text.
+- (4) PSU photos re-cut from the original photos (old cut-outs had the shiny parts erased; white/dark both broken). Sources: mini-PSU/*.jpg, Quad Cortex PSU/from-shopify/psu-1.jpg.
+- (5) no 3年保証 badge on Gig Case and both PSUs. (6) manual pages white only; colour switch hidden there (replaces round 62's dark manuals).
+- (7) all titles incl. product names IBM Plex Sans Bold, normal case; Archivo no longer loaded; "Quad Cortex mini" all bold.
+- (8) Neural Capture V1/V2 cards = neuraldsp.com static images (capture-v1/2.webp), no animation.
+- (9.1) mini page text centred. (9.2) comparison units centred together.
+- (11) COMPATIBLE tag above "…について" on every QC / QC mini + plugin page. (12) note under hero buttons: plugins sold only as a set.
+- (13) QC + plugin page → "Quad Cortex mini のページで購入" opens the QC mini + plugin page (and back).
+- (10) logo: not changed yet — waiting for what to adjust.

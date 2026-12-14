@@ -21,6 +21,7 @@
   <div class="container nd-feature__grid">
     {%- unless layout == 'media' -%}
       <div class="nd-feature__copy">
+        {%- if product.handle contains 'plugin-bundle' and s.heading contains 'について' -%}{%- render 'nd-compat-tag' -%}{%- endif -%}
         {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
         {%- if s.heading != blank -%}<h2 class="nd-feature__title">{{ s.heading | newline_to_br }}</h2>{%- if s.separator != false and layout != 'center' or s.separator != false and s.band != blank -%}<span class="nd-sep" aria-hidden="true"></span>{%- endif -%}{%- endif -%}
         {%- if s.subheading != blank -%}<p class="nd-feature__sub">{{ s.subheading | newline_to_br }}</p>{%- endif -%}

@@ -17,7 +17,8 @@
         "hardware_heading": "タイプを選ぶ",
         "hardware_sub": "Quad Cortex 用電源アダプターは、Nano Cortex・Quad Cortex mini でもご使用いただけます。",
         "soon_label": "Quad Cortex mini 電源アダプター（PSU）",
-        "soon_image": "minipsu-photo-1.webp"
+        "soon_image": "minipsu-photo-1.webp",
+        "badge_3": ""
       },
       "blocks": {},
       "block_order": []

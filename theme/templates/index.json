@@ -47,7 +47,9 @@
             "c3_title": "シンプルな接続。\n自由なセットアップ。",
             "c3_body": "<ul class=\"chapter__list\"><li><b>INPUT 2 / CAPTURE INPUT</b>専用のレベルコントロールとファンタム電源を備えた、コンボXLR／1/4インチ TRS入力。</li><li><b>DUAL EFFECTS LOOPS</b>SEND 1/2および RETURN 1/2は、それぞれ1/4インチ TRS 端子を共有しています。</li><li><b>XLR OUTPUTS</b>2系統のモノラル・バランスXLR出力。</li><li><b>USB-C</b>マルチチャンネル（8イン／8アウト）USBオーディオインターフェースとして使用可能。</li></ul>",
             "c4_label": "選ぶ",
-            "c4_body": "小さなボディ。大きなサウンド。"
+            "c4_body": "小さなボディ。大きなサウンド。",
+            "c0_link_label": "プラグインの音を聴く",
+            "c0_link_url": "#plugins"
           }
         },
         "nano": {
@@ -139,7 +141,7 @@
             "headline": "キレのある、\nクリーントーン。",
             "description": "完璧なクリーン・トーンやエッジ・オブ・ブレイクアップ・トーンを求めるプレイヤーのために、幅広いサウンドオプションを備えた非常に多用途なプラグイン。",
             "genres": "FUNK / CLEAN / EDGE OF BREAKUP",
-            "tones": "versatile,oldschool",
+            "tones": "versatile,oldschool,bass",
             "image_url": "https://cdn.shopify.com/s/files/1/0503/9089/2702/files/cwx-product-card.png",
             "youtube_id": "Zy9uFDh9I6o",
             "plugin_url": "https://neuraldsp.com/plugins/archetype-cory-wong",
@@ -418,8 +420,7 @@
     },
     "campaign_banner": {
       "type": "nd-campaign",
-      "settings": {
-      }
+      "settings": {}
     }
   },
   "order": [

@@ -10,7 +10,8 @@
         "show_bundles": false,
         "show_accessories": false,
         "show_trial": false,
-        "photo_assets": "gigcase-hq-front.webp,gigcase-hq-front45.webp,gigcase-hq-strap.webp,gigcase-hq-open-full.webp"
+        "photo_assets": "gigcase-hq-front.webp,gigcase-hq-front45.webp,gigcase-hq-strap.webp,gigcase-hq-open-full.webp",
+        "badge_3": ""
       },
       "blocks": {},
       "block_order": []

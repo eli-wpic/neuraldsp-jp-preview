@@ -2442,3 +2442,126 @@ if MARK not in t:
     t = t.rstrip() + '\n' + MARK + '\n.nd-lc { text-transform: none !important; }\n'
     p.write_text(t)
 print('round 65 ok')
+
+# ---- round 66 (client feedback "Neural JP 网站修改建议 2026-12-10", user: "please follow the photo i sent") ----
+import shutil as _sh
+R66 = Path(__file__).parent / 'rounds'
+# (1) Cory Wong X is also listed under ベース (has a DI box and bass presets)
+for name in ('index', 'page.quadcortex-plugin-bundle', 'page.quadcortex-mini-plugin-bundle'):
+    head, d = load(name)
+    for sec in d['sections'].values():
+        for b in (sec.get('blocks') or {}).values():
+            st = b.get('settings', {})
+            if 'Cory Wong' in st.get('name', '') and 'tones' in st:
+                tones = [x for x in st['tones'].split(',') if x]
+                if 'bass' not in tones:
+                    tones.append('bass')
+                st['tones'] = ','.join(tones)
+    save(name, head, d)
+# (2) the mini's first homepage screen also links to the plugin sounds, like Quad Cortex
+head, d = load('index')
+for sec in d['sections'].values():
+    for b in (sec.get('blocks') or {}).values():
+        st = b.get('settings', {})
+        if st.get('model') == 'mini' and 'c0_title' in st:
+            st['c0_link_label'] = 'プラグインの音を聴く'
+            st['c0_link_url'] = '#plugins'
+save('index', head, d)
+# (4) PSU photos re-cut from the original photos (the old cut-outs had the shiny parts erased);
+# (8) Neural Capture V1/V2 cards are neuraldsp.com's static images (no animated icon)
+for f in sorted((R66 / 'assets-66').glob('*.webp')):
+    _sh.copyfile(f, THEME / 'assets' / f.name)
+# (5) no 3-year warranty badge on the Gig Case and the PSUs for now
+for name in ('product.gig-case', 'product.psu', 'product.mini-psu'):
+    head, d = load(name)
+    d['sections']['main'].setdefault('settings', {})['badge_3'] = ''
+    save(name, head, d)
+# (6) manual pages are white only (the colour switch does not apply there)
+p = THEME / 'layout/theme.liquid'; t = p.read_text()
+MARK = '<!-- nd-manual-light (round 66) -->'
+if MARK not in t:
+    t = t.replace('</head>', MARK + "\n  {%- if template.suffix contains 'manual' -%}<script>document.documentElement.dataset.scheme='light';document.documentElement.dataset.lockScheme='light';</script>{%- endif -%}\n</head>", 1)
+    p.write_text(t)
+assert MARK in t
+# (8) capture cards: image instead of the drawn card
+p = THEME / 'sections/nd-capture-versions.liquid'; t = p.read_text()
+if 'nd-capv__img' not in t:
+    a = t.index('<div class="nd-capv__card">'); b = t.index('{%- if block.settings.text != blank -%}', a)
+    card = t[a:b]
+    t = t[:a] + ("{%- if section.settings.static_images != false -%}\n"
+                 "          <img class=\"nd-capv__img\" src=\"{{ 'capture-v' | append: ci | append: '.webp' | asset_url }}\" alt=\"{{ block.settings.title | escape }} {{ block.settings.version | escape }} – {{ block.settings.where | escape }}\" width=\"1132\" height=\"620\" loading=\"lazy\">\n"
+                 "          {%- else -%}\n          " + card.rstrip() + "\n          {%- endif -%}\n          ") + t[b:]
+    t = t.replace('"settings": [', '"settings": [\n    { "type": "checkbox", "id": "static_images", "label": "Use neuraldsp.com card images (capture-v1/2.webp)", "default": true },', 1)
+    p.write_text(t)
+assert 'nd-capv__img' in t
+# (11) "compatible" tag above the plugin name on QC / QC mini + plugin pages
+_sh.copyfile(R66 / 'nd-compat-tag.liquid', THEME / 'snippets/nd-compat-tag.liquid')
+p = THEME / 'sections/nd-feature.liquid'; t = p.read_text()
+if 'nd-compat-tag' not in t:
+    t = t.replace('<div class="nd-feature__copy">', '<div class="nd-feature__copy">\n        {%- if product.handle contains \'plugin-bundle\' and s.heading contains \'について\' -%}{%- render \'nd-compat-tag\' -%}{%- endif -%}', 1)
+    p.write_text(t)
+assert 'nd-compat-tag' in t
+# (12) line under the hero buttons on plugin pages: plugins are sold only as a set
+p = THEME / 'sections/nd-hero.liquid'; t = p.read_text()
+if 'nd-hero__note' not in t:
+    t = t.replace('      {%- endif -%}\n    </div>\n  </div>', '      {%- endif -%}\n    </div>\n    {%- if s.note != blank -%}<p class="nd-hero__note">{{ s.note }}</p>{%- endif -%}\n  </div>', 1)
+    t = t.replace('"settings": [', '"settings": [\n    { "type": "text", "id": "note", "label": "Small note under the buttons" },', 1)
+    p.write_text(t)
+assert 'nd-hero__note' in t
+NOTE = '※ プラグインは Quad Cortex / Quad Cortex mini とのセット販売のみです。単品ではご購入いただけません。'
+for f in sorted(T.glob('product.*.json')):
+    head, d = load(f.stem)
+    hc = d['sections'].get('main', {}).get('settings', {}).get('hardware_choices') or []
+    if not any('plugin-bundle' in h for h in hc):
+        continue
+    for sec in d['sections'].values():
+        if sec['type'] == 'nd-hero':
+            sec.setdefault('settings', {})['note'] = NOTE
+    save(f.stem, head, d)
+# (13) from a QC + plugin page, "Quad Cortex mini のページで購入" opens the QC mini + plugin page (same format), and back;
+# the button for the hardware of the page you are on still opens that hardware page with the plugin chosen.
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+OLD = '''            <a class="btn {% if forloop.first %}btn--primary{% else %}btn--outline{% endif %} btn--nochev bundle-go__btn" href="{{ hw_url }}?plugin={{ plug_code }}">'''
+NEW = '''            {%- if h.handle == product.handle -%}{%- assign go_url = hw_url | append: '?plugin=' | append: plug_code -%}{%- else -%}{%- assign go_url = h.url | default: hw_url -%}{%- endif -%}
+            <a class="btn {% if h.handle == product.handle %}btn--primary{% else %}btn--outline{% endif %} btn--nochev bundle-go__btn" href="{{ go_url }}">'''
+if OLD in t:
+    t = t.replace(OLD, NEW)
+    p.write_text(t)
+assert 'go_url' in t
+# CSS for (3)…(12)
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+MARK, END = '/* round 66: client feedback 2026-12-10 */', '/* end round 66 */'
+if MARK in t:
+    t = t[:t.index(MARK)].rstrip() + t[t.index(END) + len(END):]
+t = t.rstrip() + '\n\n' + MARK + '\n' + (R66 / 'r66.css').read_text().strip() + '\n' + END + '\n'
+p.write_text(t)
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK = '/* round 66: manuals white only */'
+if MARK not in t:
+    t = t.rstrip() + '\n' + MARK + '\nhtml[data-lock-scheme] .nd-colorbar { display: none; }\n'
+    p.write_text(t)
+print('round 66 ok')
+
+# ---- round 67 (client 2026-12-10 items 7.1/7.2 + user "make sure except for the product titles, its all IBM"):
+# every title, product names included, is IBM Plex Sans Bold in normal case like neuraldsp.com — no wide/condensed
+# display font, no capitals. "Quad Cortex mini" is all bold. The Archivo font is no longer loaded.
+p = THEME / 'layout/theme.liquid'; t = p.read_text()
+t = t.replace('family=Archivo:wdth,wght@125,900&', '')
+p.write_text(t)
+assert 'Archivo' not in t
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK, END = '/* round 67: all IBM Plex, product names bold */', '/* end round 67 */'
+if MARK in t:
+    t = t[:t.index(MARK)].rstrip() + t[t.index(END) + len(END):]
+css = '''
+:root { --display: var(--font); }
+:is(.headline-en, .nd-strip__name, .display, .chapter__title, .nd-hero__title, .buy__title, .nd-stats__item strong, .nd-vgrid__copy strong, .qc3d__dock-badge, .nd-wm) {
+  font-family: var(--font) !important; font-weight: 700 !important; font-stretch: normal !important; font-variation-settings: normal !important;
+  text-transform: none !important; letter-spacing: -0.02em !important; }
+:is(.display, .nd-hero__title, .buy__title, .headline-en) { line-height: 1.04 !important; }
+.nd-wm b { font-weight: 700; }
+select, option, input, textarea, button { font-family: var(--font); }
+'''
+t = t.rstrip() + '\n\n' + MARK + css + END + '\n'
+p.write_text(t)
+print('round 67 ok')

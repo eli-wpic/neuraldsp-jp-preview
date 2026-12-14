@@ -15,6 +15,9 @@
       {%- for block in section.blocks -%}
         <article class="nd-capv__item nd-capv__item--{{ forloop.index }}" style="--i: {{ forloop.index0 }}; --tone: {{ block.settings.color }}" {{ block.shopify_attributes }}>
           {%- assign ci = forloop.index -%}
+          {%- if section.settings.static_images != false -%}
+          <img class="nd-capv__img" src="{{ 'capture-v' | append: ci | append: '.webp' | asset_url }}" alt="{{ block.settings.title | escape }} {{ block.settings.version | escape }} – {{ block.settings.where | escape }}" width="1132" height="620" loading="lazy">
+          {%- else -%}
           <div class="nd-capv__card">
             <svg class="nd-capv__lines" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               {%- for n in (1..9) -%}
@@ -27,6 +30,7 @@
             <p class="nd-capv__ver">{{ block.settings.version }}</p>
             <p class="nd-capv__where">{{ block.settings.where }}</p>
           </div>
+          {%- endif -%}
           {%- if block.settings.text != blank -%}<div class="nd-capv__text">{{ block.settings.text }}</div>{%- endif -%}
         </article>
       {%- endfor -%}
@@ -37,6 +41,7 @@
 {
   "name": "ND · Capture versions",
   "settings": [
+    { "type": "checkbox", "id": "static_images", "label": "Use neuraldsp.com card images (capture-v1/2.webp)", "default": true },
     {
       "type": "select",
       "id": "band",

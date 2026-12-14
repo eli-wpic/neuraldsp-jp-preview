@@ -18,7 +18,8 @@
         "hardware_heading": "タイプを選ぶ",
         "hardware_sub": "",
         "soon_label": "Quad Cortex mini 電源アダプター（PSU）",
-        "soon_image": "minipsu-photo-1.webp"
+        "soon_image": "minipsu-photo-1.webp",
+        "badge_3": ""
       },
       "blocks": {},
       "block_order": []
