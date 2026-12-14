@@ -117,3 +117,7 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - (13) QC + plugin page → "Quad Cortex mini のページで購入" opens the QC mini + plugin page (and back).
 - (10) logo: not changed yet — waiting for what to adjust.
 - (10) logo: matches neuraldsp.com — Neural mark only, ≈33px tall; JAPAN label removed (header setting "Region label" can bring it back). Round 68.
+
+## Round 69 + PSU photo re-cut (2026-12-14)
+- PSU photos (minipsu-photo-1/2/4/5/7, psu-photo-1) re-cut in Photoshop 2027 (Select Subject → layer mask, trim, max 1800px) — no white halos on cables, loop gaps transparent.
+- セット販売 buttons on plugin pages both open the hardware product page with the plugin chosen (/products/quad-cortex?plugin=…, /products/quad-cortex-mini?plugin=…); no links to other bundle pages.

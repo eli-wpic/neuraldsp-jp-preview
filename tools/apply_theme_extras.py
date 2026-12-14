@@ -2580,3 +2580,13 @@ if MARK in t:
 t = t.rstrip() + '\n\n' + MARK + '\n.logo img { height: clamp(27px, 2.3vw, 33px) !important; width: auto !important; }\n' + END + '\n'
 p.write_text(t)
 print('round 68 ok')
+
+# ---- round 69 (user 2026-12-14): plugin bundle pages are going away, so both "… のページで購入" buttons open the
+# hardware product page (Quad Cortex / Quad Cortex mini) with this plugin chosen — never another bundle page.
+p = THEME / 'sections/main-product.liquid'; t = p.read_text()
+OLD69 = '''{%- if h.handle == product.handle -%}{%- assign go_url = hw_url | append: '?plugin=' | append: plug_code -%}{%- else -%}{%- assign go_url = h.url | default: hw_url -%}{%- endif -%}'''
+NEW69 = '''{%- assign go_url = hw_url | append: '?plugin=' | append: plug_code -%}'''
+t = t.replace(OLD69, NEW69)
+assert OLD69 not in t and NEW69 in t
+p.write_text(t)
+print('round 69 ok')

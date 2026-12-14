@@ -178,7 +178,7 @@
                 assign hw_url = all_products['quad-cortex'].url | default: '/products/quad-cortex'
               endif
             -%}
-            {%- if h.handle == product.handle -%}{%- assign go_url = hw_url | append: '?plugin=' | append: plug_code -%}{%- else -%}{%- assign go_url = h.url | default: hw_url -%}{%- endif -%}
+            {%- assign go_url = hw_url | append: '?plugin=' | append: plug_code -%}
             <a class="btn {% if h.handle == product.handle %}btn--primary{% else %}btn--outline{% endif %} btn--nochev bundle-go__btn" href="{{ go_url }}">
               <span>{{ hw_name }} {{ s.bundle_go_label | default: 'のページで購入' }}</span>
               <span class="yen">{% render 'nd-price', price: h.price, compare: h.compare_at_price %}</span>
