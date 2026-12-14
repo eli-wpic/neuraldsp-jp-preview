@@ -116,3 +116,4 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - (11) COMPATIBLE tag above "…について" on every QC / QC mini + plugin page. (12) note under hero buttons: plugins sold only as a set.
 - (13) QC + plugin page → "Quad Cortex mini のページで購入" opens the QC mini + plugin page (and back).
 - (10) logo: not changed yet — waiting for what to adjust.
+- (10) logo: matches neuraldsp.com — Neural mark only, ≈33px tall; JAPAN label removed (header setting "Region label" can bring it back). Round 68.

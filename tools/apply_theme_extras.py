@@ -2565,3 +2565,18 @@ select, option, input, textarea, button { font-family: var(--font); }
 t = t.rstrip() + '\n\n' + MARK + css + END + '\n'
 p.write_text(t)
 print('round 67 ok')
+
+# ---- round 68 (client 2026-12-10 item 10 "LOGO调整", user: "Match neuraldsp.com"): the header shows only the Neural mark,
+# at neuraldsp.com's size (≈33px tall on desktop), with no divider / region label. The label is still a header setting
+# ("Region label") if it is wanted back.
+hp = T.parent / 'sections/header-group.json'; t = hp.read_text()
+t = t.replace('"region": "JAPAN"', '"region": ""')
+hp.write_text(t)
+assert '"region": "JAPAN"' not in t
+p = THEME / 'assets/nd-base.css'; t = p.read_text()
+MARK, END = '/* round 68: logo as on neuraldsp.com */', '/* end round 68 */'
+if MARK in t:
+    t = t[:t.index(MARK)].rstrip() + t[t.index(END) + len(END):]
+t = t.rstrip() + '\n\n' + MARK + '\n.logo img { height: clamp(27px, 2.3vw, 33px) !important; width: auto !important; }\n' + END + '\n'
+p.write_text(t)
+print('round 68 ok')

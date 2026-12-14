@@ -427,3 +427,7 @@ html[data-lock-scheme] .nd-colorbar { display: none; }
 .nd-wm b { font-weight: 700; }
 select, option, input, textarea, button { font-family: var(--font); }
 /* end round 67 */
+
+/* round 68: logo as on neuraldsp.com */
+.logo img { height: clamp(27px, 2.3vw, 33px) !important; width: auto !important; }
+/* end round 68 */
