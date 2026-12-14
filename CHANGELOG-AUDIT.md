@@ -126,3 +126,9 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 12 new page templates `page.plugin-<name>` (petrucci, gojira, cory-wong, john-mayer, misha-mansoor, tim-henson, rabea, nolly, soldano-slo-100, fortin-nameless, parallax, plini), one per plugin, shared by Quad Cortex and mini: hero + new section `nd-plugin-buy` (artwork, セット販売 text, buttons to /products/quad-cortex?plugin=… and /products/quad-cortex-mini?plugin=…, no price/cart) + the explanation sections from the Quad Cortex bundle page.
 - Every theme link to a bundle product now opens the plugin page: discovery "詳しく見る" (new block setting page_url), overview page cards, collection product cards (snippet `nd-plugin-page-url`), template links.
 - Not in the theme: 5 news article bodies still link to bundle products; the Shopify navigation menu needs the same change in the admin.
+
+## Round 71 — link audit (2026-12-14)
+- Crawled all 122 preview pages (7,181 links): 0 broken internal links; every ?plugin= code valid; #buy/#about anchors exist.
+- Fixed: /collections showed 8 empty cards (preview renderer passed collections as an object; Shopify unaffected).
+- Fixed: placeholder href="#" links imported from the live support FAQs — Nano "こちら" → /pages/support-nano-device-list; the 6 CorOS 3.0.0 video titles are plain text until Neural sends the video URLs.
+- Open (need Neural): neuraldsp.com/profile and neuraldsp.com/dmca return 404; thesycon.de latency checker page is gone (Windows optimisation guide).

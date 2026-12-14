@@ -2680,3 +2680,13 @@ if MARK in t:
 t = t.rstrip() + '\n\n' + MARK + '\n' + (R70 / 'r70.css').read_text() + END + '\n'
 p.write_text(t)
 print('round 70 ok')
+
+# ---- round 71 (link audit 2026-12-14): the imported support FAQs had placeholder links (href="#", same on the live store).
+# Nano "こちら" → our Nano device list page; the 6 CorOS 3.0.0 video titles have no known URL, so they are plain text
+# (not dead links) until Neural sends the video links.
+for n, fix in (('nd-support-nano-faq', lambda t: t.replace('全デバイスの一覧は<a href="#">こちら</a>', '全デバイスの一覧は<a href="/pages/support-nano-device-list">こちら</a>')),
+               ('nd-support-qc-faq', lambda t: re.sub(r'<a href="#">([^<]+)</a>', r'\1', t))):
+    p = THEME / f'snippets/{n}.liquid'; t = fix(p.read_text())
+    assert 'href="#"' not in t, n
+    p.write_text(t)
+print('round 71 ok')
