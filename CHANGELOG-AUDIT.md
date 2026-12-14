@@ -121,3 +121,8 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 ## Round 69 + PSU photo re-cut (2026-12-14)
 - PSU photos (minipsu-photo-1/2/4/5/7, psu-photo-1) re-cut in Photoshop 2027 (Select Subject → layer mask, trim, max 1800px) — no white halos on cables, loop gaps transparent.
 - セット販売 buttons on plugin pages both open the hardware product page with the plugin chosen (/products/quad-cortex?plugin=…, /products/quad-cortex-mini?plugin=…); no links to other bundle pages.
+
+## Round 70 — plugin explanation pages replace bundle products (2026-12-14)
+- 12 new page templates `page.plugin-<name>` (petrucci, gojira, cory-wong, john-mayer, misha-mansoor, tim-henson, rabea, nolly, soldano-slo-100, fortin-nameless, parallax, plini), one per plugin, shared by Quad Cortex and mini: hero + new section `nd-plugin-buy` (artwork, セット販売 text, buttons to /products/quad-cortex?plugin=… and /products/quad-cortex-mini?plugin=…, no price/cart) + the explanation sections from the Quad Cortex bundle page.
+- Every theme link to a bundle product now opens the plugin page: discovery "詳しく見る" (new block setting page_url), overview page cards, collection product cards (snippet `nd-plugin-page-url`), template links.
+- Not in the theme: 5 news article bodies still link to bundle products; the Shopify navigation menu needs the same change in the admin.

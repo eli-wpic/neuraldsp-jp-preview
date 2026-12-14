@@ -52,7 +52,8 @@ const articles = [...atom.matchAll(/<entry>[\s\S]*?<\/entry>/g)].map((m) => {
 const blogs = { news: { title: 'Latest News', handle: 'news', url: '/blogs/news', articles, articles_count: articles.length } };
 
 const P = (h) => ({ title: (loadProduct(h) || {}).title || h, url: '/products/' + h, type: 'product_link', object: loadProduct(h), links: [] });
-const bundleLinks = (pre) => ['joh', 'mis', 'tim', 'rab', 'pet', 'goj', 'for', 'nol', 'par', 'pli', 'slo', 'cor'].map((s) => { const l = P(pre + s); l.title = (l.object?.title || '').replace(/^Quad Cortex( mini)? \+ /, ''); return l; });
+const PLUG = {"pet": "petrucci", "goj": "gojira", "cor": "cory-wong", "joh": "john-mayer", "mis": "misha-mansoor", "tim": "tim-henson", "rab": "rabea", "nol": "nolly", "slo": "soldano-slo-100", "for": "fortin-nameless", "par": "parallax", "pli": "plini"};
+const bundleLinks = (pre) => ['joh', 'mis', 'tim', 'rab', 'pet', 'goj', 'for', 'nol', 'par', 'pli', 'slo', 'cor'].map((s) => { const l = P(pre + s); l.title = (l.object?.title || '').replace(/^Quad Cortex( mini)? \+ /, ''); l.url = '/pages/plugin-' + PLUG[s]; return l; });
 const linklists = {
   'main-menu': { links: [
     P('nano-cortex'), P('quad-cortex'), P('quad-cortex-mini'),
@@ -210,6 +211,7 @@ for (const url of Object.keys(INV).filter((u) => u.startsWith('/pages/'))) {
 for (const [k, n] of [['quad-cortex', 'Quad Cortex'], ['quad-cortex-mini', 'Quad Cortex mini'], ['nano-cortex', 'Nano Cortex']]) pages.push([`page.${k}-manual`, `pages/${k}-manual.html`, { page: { title: `${n} ユーザー・マニュアル`, content: '' }, title: `${n} ユーザー・マニュアル` }]);
 pages.push(['page.user-manuals', 'pages/user-manuals.html', { page: { title: 'ユーザー・マニュアル', content: '' }, title: 'ユーザー・マニュアル' }]);
 for (const f of fs.readdirSync(path.join(THEME, 'templates')).filter((f) => /^page\.support(-[a-z0-9-]+)?\.json$/.test(f))) { const k = f.slice(5, -5), j = JSON.parse(fs.readFileSync(path.join(THEME, 'templates', f), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, '')); const st = Object.values(j.sections)[0].settings || {}; const ti = st.title || 'サポート'; pages.push([`page.${k}`, `pages/${k}.html`, { page: { title: ti, content: '' }, title: ti }]); }
+for (const f of fs.readdirSync(path.join(THEME, 'templates')).filter((f) => /^page\.plugin-[a-z0-9-]+\.json$/.test(f) && f !== 'page.plugin-guide.json')) { const k = f.slice(5, -5), j = JSON.parse(fs.readFileSync(path.join(THEME, 'templates', f), 'utf8').replace(/^\s*\/\*[\s\S]*?\*\//, '')); const ti = (j.sections.buy?.settings?.title) || k; pages.push([`page.${k}`, `pages/${k}.html`, { page: { title: ti, content: '' }, title: ti }]); }
 pages.push(['page.trial-guide', 'pages/trial-guide.html', { page: { title: 'プラグイン無料体験の始め方', content: '' }, title: 'プラグイン無料体験の始め方' }]);
 pages.push(['list-collections', 'collections.html', { title: 'コレクション' }]);
 for (const c of Object.values(collections)) pages.push(['collection', `collections/${c.handle}.html`, { collection: c, title: c.title }]);

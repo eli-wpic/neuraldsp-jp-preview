@@ -1,0 +1,47 @@
+{%- comment -%}
+  Plugin explanation page: artwork + "how to buy". Nothing is sold here — the plugin is sold only with
+  Quad Cortex / Quad Cortex mini, so both buttons open the hardware page with this plugin chosen (?plugin=code).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign qc = all_products['quad-cortex'] -%}{%- assign mini = all_products['quad-cortex-mini'] -%}
+<section class="nd-plugbuy" id="buy">
+  <div class="container nd-plugbuy__grid">
+    <div class="nd-plugbuy__art">
+      {%- if s.image != blank -%}{{ s.image | image_url: width: 1600 | image_tag: alt: s.title, loading: 'lazy', sizes: '(max-width: 760px) 92vw, 50vw' }}
+      {%- elsif s.asset_image != blank -%}<img src="{{ s.asset_image | asset_url }}" alt="{{ s.title | escape }}" width="1600" height="800" loading="lazy">{%- endif -%}
+    </div>
+    <div class="nd-plugbuy__copy">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 class="buy__title">{{ s.title }}</h2>
+      {%- if s.details_url != blank -%}<a class="btn btn--outline btn--nochev bundle-more" href="{{ s.details_url }}">{{ s.details_label }}</a>{%- endif -%}
+      <hr>
+      <div class="bundle-info">
+        <h3 class="buy__h">{{ s.info_heading }}</h3>
+        <p class="buy__sub">{{ s.info_text }}</p>
+      </div>
+      <div class="bundle-go">
+        <a class="btn btn--primary btn--nochev bundle-go__btn" href="{{ qc.url | default: '/products/quad-cortex' }}?plugin={{ s.code }}"><span>Quad Cortex {{ s.go_label }}</span></a>
+        <a class="btn btn--outline btn--nochev bundle-go__btn" href="{{ mini.url | default: '/products/quad-cortex-mini' }}?plugin={{ s.code }}"><span>Quad Cortex mini {{ s.go_label }}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="about" class="nd-plugbuy__anchor"></div>
+{% schema %}
+{
+  "name": "Plugin: how to buy",
+  "settings": [
+    { "type": "text", "id": "code", "label": "Plugin code", "info": "3 letters used by the Quad Cortex pages, e.g. pet, goj, cor." },
+    { "type": "image_picker", "id": "image", "label": "Artwork" },
+    { "type": "text", "id": "asset_image", "label": "Artwork (theme asset file name)", "info": "Used when no artwork image is picked." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Plugin" },
+    { "type": "text", "id": "title", "label": "Plugin name" },
+    { "type": "text", "id": "details_label", "label": "Details button", "default": "詳しく見る" },
+    { "type": "text", "id": "details_url", "label": "Details button link", "default": "#about" },
+    { "type": "text", "id": "info_heading", "label": "Heading", "default": "セット販売について" },
+    { "type": "textarea", "id": "info_text", "label": "Text", "default": "このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。" },
+    { "type": "text", "id": "go_label", "label": "Button text after the hardware name", "default": "のページで購入" }
+  ],
+  "presets": [{ "name": "Plugin: how to buy" }]
+}
+{% endschema %}

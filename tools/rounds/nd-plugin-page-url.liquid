@@ -1,0 +1,19 @@
+{%- comment -%}
+  URL of a plugin's explanation page (no buying), from its 3-letter code (the last part of the old bundle handle,
+  e.g. quadcortex-plugin-bundle-pet → pet). Output only, no whitespace.
+{%- endcomment -%}
+{%- case code -%}
+{%- when 'pet' -%}/pages/plugin-petrucci
+{%- when 'goj' -%}/pages/plugin-gojira
+{%- when 'cor' -%}/pages/plugin-cory-wong
+{%- when 'joh' -%}/pages/plugin-john-mayer
+{%- when 'mis' -%}/pages/plugin-misha-mansoor
+{%- when 'tim' -%}/pages/plugin-tim-henson
+{%- when 'rab' -%}/pages/plugin-rabea
+{%- when 'nol' -%}/pages/plugin-nolly
+{%- when 'slo' -%}/pages/plugin-soldano-slo-100
+{%- when 'for' -%}/pages/plugin-fortin-nameless
+{%- when 'par' -%}/pages/plugin-parallax
+{%- when 'pli' -%}/pages/plugin-plini
+{%- else -%}/pages/quad-cortex-and-plugin-bundle
+{%- endcase -%}

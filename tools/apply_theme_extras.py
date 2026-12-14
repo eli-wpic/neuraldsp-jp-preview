@@ -2590,3 +2590,93 @@ t = t.replace(OLD69, NEW69)
 assert OLD69 not in t and NEW69 in t
 p.write_text(t)
 print('round 69 ok')
+
+# ---- round 70 (user 2026-12-14): the "Quad Cortex (mini) + plugin" bundle products are going away. Each plugin gets one
+# explanation page, shared by Quad Cortex and Quad Cortex mini, at /pages/plugin-<name> (template page.plugin-<name>):
+# hero + "how to buy" (both buttons open the hardware page with the plugin chosen) + the explanation sections, all
+# carried over from the Quad Cortex bundle template. No price, no cart. Every theme link to a bundle product now opens
+# the plugin page instead. (Article bodies and the Shopify navigation menus are store content, edited in the admin.)
+R70 = Path(__file__).resolve().parent / 'rounds'
+PLUG = {'pet': 'petrucci', 'goj': 'gojira', 'cor': 'cory-wong', 'joh': 'john-mayer', 'mis': 'misha-mansoor', 'tim': 'tim-henson',
+        'rab': 'rabea', 'nol': 'nolly', 'slo': 'soldano-slo-100', 'for': 'fortin-nameless', 'par': 'parallax', 'pli': 'plini'}
+for f in sorted((R70 / 'assets-70').glob('*.webp')):
+    _sh.copyfile(f, THEME / 'assets' / f.name)
+for n in ('nd-plugin-page-url',):
+    _sh.copyfile(R70 / f'{n}.liquid', THEME / f'snippets/{n}.liquid')
+_sh.copyfile(R70 / 'nd-plugin-buy.liquid', THEME / 'sections/nd-plugin-buy.liquid')
+# nd-feature: compat tag also on plugin pages (setting), not only on bundle products
+p = THEME / 'sections/nd-feature.liquid'; t = p.read_text()
+OLD = "{%- if product.handle contains 'plugin-bundle' and s.heading contains 'について' -%}{%- render 'nd-compat-tag' -%}{%- endif -%}"
+NEW = "{%- assign show_compat = s.compat_tag -%}{%- if product.handle contains 'plugin-bundle' and s.heading contains 'について' -%}{%- assign show_compat = true -%}{%- endif -%}{%- if show_compat -%}{%- render 'nd-compat-tag' -%}{%- endif -%}"
+t = t.replace(OLD, NEW)
+if '"id": "compat_tag"' not in t:
+    i = t.index('"settings": [', t.index('{% schema %}')) + len('"settings": [')
+    t = t[:i] + '\n    { "type": "checkbox", "id": "compat_tag", "label": "Show COMPATIBLE tag (Quad Cortex / mini)", "default": false },' + t[i:]
+assert NEW in t
+p.write_text(t)
+# one page template per plugin, from the Quad Cortex bundle template
+src = {}
+for f in sorted(T.glob('product.*.json')):
+    h, d = load(f.stem)
+    m = d['sections'].get('main', {})
+    hc = m.get('settings', {}).get('hardware_choices') or []
+    if m.get('type') == 'main-product' and hc and hc[0].startswith('quadcortex-plugin-bundle-'):
+        src[hc[0].rsplit('-', 1)[1]] = d
+assert set(src) == set(PLUG), sorted(src)
+for code, name in PLUG.items():
+    d = src[code]; out = {'sections': {}, 'order': []}
+    for k in d['order']:
+        sec = json.loads(json.dumps(d['sections'][k]))
+        if sec['type'] == 'nd-hero':
+            st = sec['settings']; title = re.sub(r'^Quad Cortex( mini)? \+ ', '', st.get('title', ''))
+            st.update(title=title, show_buy=False, button_label='購入する', button_url='#buy')
+            out['sections']['hero'] = sec; out['order'].append('hero')
+        elif sec['type'] == 'main-product':
+            out['sections']['buy'] = {'type': 'nd-plugin-buy', 'settings': {
+                'code': code, 'asset_image': f'plugin-card-{code}.webp', 'eyebrow': 'Plugin', 'title': title,
+                'details_label': '詳しく見る', 'details_url': '#about'}}
+            out['order'].append('buy')
+        else:
+            if sec['type'] == 'nd-feature' and 'について' in sec.get('settings', {}).get('heading', ''):
+                sec['settings']['compat_tag'] = True
+            out['sections'][k] = sec; out['order'].append(k)
+    head = f'/*\n * Plugin explanation page /pages/plugin-{name} (round 70). Nothing is sold here: the buttons open the\n * Quad Cortex / Quad Cortex mini page with this plugin chosen. Built from the Quad Cortex + plugin bundle page.\n */\n'
+    save(f'page.plugin-{name}', head, out)
+# discovery cards: "詳しく見る" opens the plugin page (block setting, filled from the plugin code)
+p = THEME / 'sections/nd-plugin-discovery.liquid'; t = p.read_text()
+OLD = '''{%- if bp != blank -%}<a class="btn btn--primary" href="{{ bp.url }}#details">{{ s.details_label }}</a>{%- endif -%}'''
+NEW = '''{%- if b.page_url != blank -%}<a class="btn btn--primary" href="{{ b.page_url }}">{{ s.details_label }}</a>{%- endif -%}'''
+t = t.replace(OLD, NEW)
+if '"id": "page_url"' not in t:
+    t = t.replace('"id": "plugin_url"', '"id": "page_url", "label": "Plugin page (explanation)" },\n        { "type": "text", "id": "plugin_url"', 1)
+assert NEW in t and '"id": "page_url"' in t
+p.write_text(t)
+def plug_url(handle):
+    return f"/pages/plugin-{PLUG[handle.rsplit('-', 1)[1]]}"
+for f in sorted(T.glob('*.json')):
+    h, d = load(f.stem); before = json.dumps(d, ensure_ascii=False)
+    for sec in d.get('sections', {}).values():
+        if sec.get('type') == 'nd-plugin-discovery':
+            for b in sec.get('blocks', {}).values():
+                pr = b.get('settings', {}).get('product', '')
+                if 'plugin-bundle-' in pr:
+                    b['settings']['page_url'] = plug_url(pr)
+    s2 = re.sub(r'(?:https://neuraldsp\.jp)?/products/quadcortex(?:-mini)?-plugin-bundle-([a-z]+)(?:#details)?',
+                lambda m: f'/pages/plugin-{PLUG[m.group(1)]}', json.dumps(d, ensure_ascii=False))
+    if s2 != before:
+        save(f.stem, h, json.loads(s2))
+# product cards (collections): a bundle product links to its plugin page
+p = THEME / 'snippets/product-card.liquid'; t = p.read_text()
+OLD = '<a class="nd-card" href="{{ product.url }}">'
+NEW = '''{%- assign card_url = product.url -%}{%- if product.handle contains 'plugin-bundle' -%}{%- assign pc = product.handle | split: '-' | last -%}{%- capture card_url -%}{% render 'nd-plugin-page-url', code: pc %}{%- endcapture -%}{%- endif -%}
+<a class="nd-card" href="{{ card_url }}">'''
+t = t.replace(OLD, NEW)
+assert 'card_url' in t
+p.write_text(t)
+p = THEME / 'assets/nd-sections.css'; t = p.read_text()
+MARK, END = '/* round 70: plugin pages */', '/* end round 70 */'
+if MARK in t:
+    t = t[:t.index(MARK)].rstrip() + t[t.index(END) + len(END):]
+t = t.rstrip() + '\n\n' + MARK + '\n' + (R70 / 'r70.css').read_text() + END + '\n'
+p.write_text(t)
+print('round 70 ok')

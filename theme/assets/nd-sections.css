@@ -1172,3 +1172,16 @@ html:not([data-scheme="light"]) :is(.man-fig, .man-fig--line) { background: #fff
 /* (12) note under the hero buttons */
 .nd-hero__note { margin: 18px auto 0; font-size: var(--fs-xs); color: var(--text-2); text-align: center; text-wrap: balance; }
 /* end round 66 */
+
+/* round 70: plugin pages */
+.nd-plugbuy { padding: clamp(48px, 7vw, 96px) 0; }
+.nd-plugbuy__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.nd-plugbuy__art img { width: 100%; height: auto; display: block; }
+.nd-plugbuy__copy { display: grid; gap: 16px; align-content: start; }
+.nd-plugbuy__copy hr { width: 100%; border: 0; border-top: 1px solid var(--line, rgba(127,127,127,.25)); margin: 4px 0; }
+.nd-plugbuy__copy .bundle-more { justify-self: start; }
+.nd-plugbuy__anchor { scroll-margin-top: 80px; }
+@media (max-width: 760px) { .nd-plugbuy__grid { grid-template-columns: 1fr; } }
+.nd-plugbuy .bundle-go { display: grid; gap: 10px; }
+.nd-plugbuy .bundle-go__btn { width: 100%; justify-content: center; min-height: 48px; }
+/* end round 70 */

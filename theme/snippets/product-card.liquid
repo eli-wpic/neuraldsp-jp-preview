@@ -1,5 +1,6 @@
 {%- comment -%} Params: product {%- endcomment -%}
-<a class="nd-card" href="{{ product.url }}">
+{%- assign card_url = product.url -%}{%- if product.handle contains 'plugin-bundle' -%}{%- assign pc = product.handle | split: '-' | last -%}{%- capture card_url -%}{% render 'nd-plugin-page-url', code: pc %}{%- endcapture -%}{%- endif -%}
+<a class="nd-card" href="{{ card_url }}">
   <span class="nd-card__media">
     {% render 'nd-product-thumb', product: product, width: 900 %}
   </span>

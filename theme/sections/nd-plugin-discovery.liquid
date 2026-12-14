@@ -71,7 +71,7 @@
             {%- if b.genres != blank -%}<p class="genres">{{ b.genres }}</p>{%- endif -%}
             <div class="plugin-actions">
               <button type="button" class="btn btn--nochev" data-trial-open="TrialTpl-{{ block.id }}">{{ s.trial_label }}</button>
-              {%- if bp != blank -%}<a class="btn btn--primary" href="{{ bp.url }}#details">{{ s.details_label }}</a>{%- endif -%}
+              {%- if b.page_url != blank -%}<a class="btn btn--primary" href="{{ b.page_url }}">{{ s.details_label }}</a>{%- endif -%}
             </div>
             {%- if s.trial_note != blank -%}<p class="trial-note">{{ s.trial_note }}{%- if b.plugin_url != blank -%} <a class="ext" href="{{ b.plugin_url }}" target="_blank" rel="noopener">{{ s.site_label }}</a>{%- endif -%}</p>{%- endif -%}
           </div>
@@ -179,7 +179,8 @@
     { "type": "image_picker", "id": "image", "label": "Artwork" },
     { "type": "text", "id": "image_url", "label": "Artwork URL" },
     { "type": "text", "id": "youtube_id", "label": "YouTube video ID" },
-    { "type": "text", "id": "plugin_url", "label": "Plugin page (neuraldsp.com)" },
+    { "type": "text", "id": "page_url", "label": "Plugin page (explanation)" },
+        { "type": "text", "id": "plugin_url", "label": "Plugin page (neuraldsp.com)" },
     { "type": "text", "id": "trial_url", "label": "Trial URL override (legacy)" },
     { "type": "header", "content": "14-day trial downloads (blank = 準備中)" },
     { "type": "text", "id": "version", "label": "Version line" },

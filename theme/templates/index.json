@@ -113,7 +113,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-plini",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-plini?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-plini?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-plini"
           }
         },
         "plugin_1": {
@@ -130,7 +131,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-gojira",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-gojira?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-gojira?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-gojira"
           }
         },
         "plugin_2": {
@@ -147,7 +149,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-cory-wong",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-cory-wong?version=1.0.1%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-cory-wong?version=1.0.1%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.1 (X)"
+            "version": "バージョン 1.0.1 (X)",
+            "page_url": "/pages/plugin-cory-wong"
           }
         },
         "plugin_3": {
@@ -163,7 +166,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-john-mayer",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-john-mayer?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-john-mayer?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-john-mayer"
           }
         },
         "plugin_4": {
@@ -179,7 +183,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-misha-mansoor",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-misha-mansoor?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-misha-mansoor?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-misha-mansoor"
           }
         },
         "plugin_5": {
@@ -195,7 +200,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-tim-henson",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-tim-henson?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-tim-henson?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-tim-henson"
           }
         },
         "plugin_6": {
@@ -211,7 +217,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-rabea",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-rabea?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-rabea?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-rabea"
           }
         },
         "plugin_7": {
@@ -227,7 +234,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-petrucci",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-petrucci?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-petrucci?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-petrucci"
           }
         },
         "plugin_8": {
@@ -243,7 +251,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-nolly",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-nolly?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-nolly?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-nolly"
           }
         },
         "plugin_9": {
@@ -259,7 +268,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/soldano-slo-100",
             "win_url": "https://neuraldsp.com/download-confirmation/soldano-slo-100?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/soldano-slo-100?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-soldano-slo-100"
           }
         },
         "plugin_10": {
@@ -275,7 +285,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/fortin-nameless-suite",
             "win_url": "https://neuraldsp.com/download-confirmation/fortin-nameless-suite?version=1.0.1%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/fortin-nameless-suite?version=1.0.1%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.1 (X)"
+            "version": "バージョン 1.0.1 (X)",
+            "page_url": "/pages/plugin-fortin-nameless"
           }
         },
         "plugin_11": {
@@ -291,7 +302,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/parallax",
             "win_url": "https://neuraldsp.com/download-confirmation/parallax?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/parallax?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-parallax"
           }
         }
       },

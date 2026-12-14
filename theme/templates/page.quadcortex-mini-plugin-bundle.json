@@ -35,7 +35,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-mini-Archetype-John_Mayer_X-Product-Card.jpg?v=1791425496",
             "title": "Quad Cortex mini + Archetype: John Mayer X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-joh"
+            "link_url": "/pages/plugin-john-mayer"
           }
         },
         "column_1": {
@@ -44,7 +44,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-mini-Misha_Mansoor-X-Product-Card_1.jpg?v=1791425192",
             "title": "Quad Cortex mini + Archetype: Misha Mansoor X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-mis"
+            "link_url": "/pages/plugin-misha-mansoor"
           }
         },
         "column_2": {
@@ -53,7 +53,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-mini-TimHensonX-Product-Card_1.jpg?v=1791424393",
             "title": "Quad Cortex mini + Archetype: Tim Henson X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-tim"
+            "link_url": "/pages/plugin-tim-henson"
           }
         },
         "column_3": {
@@ -62,7 +62,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-mini-Rabea_X-Product-Card_1.jpg?v=1791424821",
             "title": "Quad Cortex mini + Archetype: Rabea X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-rab"
+            "link_url": "/pages/plugin-rabea"
           }
         },
         "column_4": {
@@ -71,7 +71,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-mini-Petrucci_X-Product-Card_1.jpg?v=1791424217",
             "title": "Quad Cortex mini + Archetype: Petrucci X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-pet"
+            "link_url": "/pages/plugin-petrucci"
           }
         },
         "column_5": {
@@ -80,7 +80,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Archetype-Gojira-X-Product-Card.jpg?v=1791427465",
             "title": "Quad Cortex mini + Archetype: Gojira X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-goj"
+            "link_url": "/pages/plugin-gojira"
           }
         },
         "column_6": {
@@ -89,7 +89,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Fortin-Nameless-Suite-X-Product-Card.jpg?v=1791427096",
             "title": "Quad Cortex mini + Fortin Nameless Suite X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-for"
+            "link_url": "/pages/plugin-fortin-nameless"
           }
         },
         "column_7": {
@@ -98,7 +98,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Archetype-Nolly-X-Product-Card.jpg?v=1791426860",
             "title": "Quad Cortex mini + Archetype: Nolly X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-nol"
+            "link_url": "/pages/plugin-nolly"
           }
         },
         "column_8": {
@@ -107,7 +107,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Parallax-X-Product-Card.jpg?v=1791426573",
             "title": "Quad Cortex mini + Parallax X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-par"
+            "link_url": "/pages/plugin-parallax"
           }
         },
         "column_9": {
@@ -116,7 +116,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Archetype-Plini-X-Product-Card.jpg?v=1791426121",
             "title": "Quad Cortex mini + Archetype: Plini X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-pli"
+            "link_url": "/pages/plugin-plini"
           }
         },
         "column_10": {
@@ -125,7 +125,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Soldano-SLO-100-X-Product-Card.jpg?v=1791426371",
             "title": "Quad Cortex mini + Soldano SLO-100 X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-slo"
+            "link_url": "/pages/plugin-soldano-slo-100"
           }
         },
         "column_11": {
@@ -134,7 +134,7 @@
             "image_url": "https://neuraldsp.jp/cdn/shop/files/Neural-DSP-Quad-Cortex-Mini-Archetype-Cory-Wong-X-Product-Card.jpg?v=1791427292",
             "title": "Quad Cortex mini + Archetype: Cory Wong X",
             "link_label": "詳しく見る",
-            "link_url": "/products/quadcortex-mini-plugin-bundle-cor"
+            "link_url": "/pages/plugin-cory-wong"
           }
         }
       },
@@ -191,7 +191,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-plini",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-plini?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-plini?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-plini"
           }
         },
         "plugin_1": {
@@ -208,7 +209,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-gojira",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-gojira?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-gojira?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-gojira"
           }
         },
         "plugin_2": {
@@ -225,7 +227,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-cory-wong",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-cory-wong?version=1.0.1%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-cory-wong?version=1.0.1%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.1 (X)"
+            "version": "バージョン 1.0.1 (X)",
+            "page_url": "/pages/plugin-cory-wong"
           }
         },
         "plugin_3": {
@@ -241,7 +244,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-john-mayer",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-john-mayer?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-john-mayer?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-john-mayer"
           }
         },
         "plugin_4": {
@@ -257,7 +261,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-misha-mansoor",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-misha-mansoor?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-misha-mansoor?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-misha-mansoor"
           }
         },
         "plugin_5": {
@@ -273,7 +278,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-tim-henson",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-tim-henson?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-tim-henson?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-tim-henson"
           }
         },
         "plugin_6": {
@@ -289,7 +295,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-rabea",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-rabea?version=1.1.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-rabea?version=1.1.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.1.0 (X)"
+            "version": "バージョン 1.1.0 (X)",
+            "page_url": "/pages/plugin-rabea"
           }
         },
         "plugin_7": {
@@ -305,7 +312,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-petrucci",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-petrucci?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-petrucci?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-petrucci"
           }
         },
         "plugin_8": {
@@ -321,7 +329,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/archetype-nolly",
             "win_url": "https://neuraldsp.com/download-confirmation/archetype-nolly?version=1.0.2%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/archetype-nolly?version=1.0.2%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.2 (X)"
+            "version": "バージョン 1.0.2 (X)",
+            "page_url": "/pages/plugin-nolly"
           }
         },
         "plugin_9": {
@@ -337,7 +346,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/soldano-slo-100",
             "win_url": "https://neuraldsp.com/download-confirmation/soldano-slo-100?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/soldano-slo-100?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-soldano-slo-100"
           }
         },
         "plugin_10": {
@@ -353,7 +363,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/fortin-nameless-suite",
             "win_url": "https://neuraldsp.com/download-confirmation/fortin-nameless-suite?version=1.0.1%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/fortin-nameless-suite?version=1.0.1%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.1 (X)"
+            "version": "バージョン 1.0.1 (X)",
+            "page_url": "/pages/plugin-fortin-nameless"
           }
         },
         "plugin_11": {
@@ -369,7 +380,8 @@
             "plugin_url": "https://neuraldsp.com/plugins/parallax",
             "win_url": "https://neuraldsp.com/download-confirmation/parallax?version=1.0.0%20%28X%29&platform=pc",
             "mac_url": "https://neuraldsp.com/download-confirmation/parallax?version=1.0.0%20%28X%29&platform=macOS",
-            "version": "バージョン 1.0.0 (X)"
+            "version": "バージョン 1.0.0 (X)",
+            "page_url": "/pages/plugin-parallax"
           }
         }
       },
