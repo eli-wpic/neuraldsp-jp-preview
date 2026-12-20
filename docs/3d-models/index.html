@@ -30,7 +30,7 @@ const MODELS=[
  {id:'QuadCortexMini',name:'Quad Cortex mini'},
  {id:'NanoCortex',name:'Nano Cortex'}];
 const HOME='-35deg 62deg auto';
-const VIEWS={Front:'0deg 75deg auto',Rear:'180deg 75deg auto',Top:'0deg 0.1deg auto'};
+const VIEWS={Front:'0deg 75deg auto',Rear:'180deg 75deg auto',Top:'0deg 0deg auto'};
 const EMB=window.EMBED||null; // local preview only: base64 data instead of files
 function blobURL(b64,type){const s=atob(b64);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type}));}
 const ENV=EMB?blobURL(EMB.hdr,'application/octet-stream')+'#studio.hdr':'models/studio.hdr';
@@ -39,7 +39,7 @@ const grid=document.getElementById('grid');
 for(const M of MODELS){
  const card=document.createElement('div');card.className='card';
  card.innerHTML=`<h2>${M.name}</h2><div class="stage">
- <model-viewer id="${M.id}" alt="${M.name} 3D model" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" interaction-prompt="none" camera-orbit="${HOME}" tone-mapping="neutral" exposure="1" shadow-intensity="0.8" shadow-softness="1" loading="eager" reveal="auto" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+ <model-viewer id="${M.id}" alt="${M.name} 3D model" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" interaction-prompt="none" camera-orbit="${HOME}" min-camera-orbit="auto 0deg auto" tone-mapping="neutral" exposure="1" shadow-intensity="0.8" shadow-softness="1" loading="eager" reveal="auto" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
  <div class="status" role="status" aria-live="polite"><span class="msg">Loading ${M.name}…</span><div class="bar"><i></i></div><button type="button" class="retry" hidden>Retry</button></div></div>
  <div class="controls" role="group" aria-label="${M.name} view controls">
  <button type="button" data-act="pause" aria-pressed="false">Pause rotation</button>
