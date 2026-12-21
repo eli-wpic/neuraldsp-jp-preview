@@ -238,3 +238,22 @@ a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
 
 /* round 55a: the stepper takes clicks (its parent layer passes the pointer through to the 3D) */
 .qc3d__nav, .qc3d__nav button { pointer-events: auto; }
+/* round 74: 2D hero */
+/* 2D hero: one retail photo per chapter, cross-faded, in the place the 3D model sits */
+.qc3d.is-2d .qc3d__stage { cursor: default; }
+.qc3d.is-2d .qc3d__hint, .qc3d.is-2d .qc3d__poster { display: none; }
+.qc3d__shots { position: absolute; inset: 0; pointer-events: none; }
+.qc3d__shot {
+  position: absolute; right: 4%; top: 50%; width: min(58vw, 980px); max-height: 74svh; height: auto; object-fit: contain; translate: 0 -50%;
+  filter: drop-shadow(0 40px 40px rgba(0,0,0,0.6)); opacity: 0; scale: .97;
+  transition: opacity 600ms var(--ease-out), scale 900ms var(--ease-out);
+}
+.qc3d__shot.is-on { opacity: 1; scale: 1; }
+.qc3d__shot--wide { width: min(54vw, 900px); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .qc3d__shot { right: 50%; translate: 50% 0; top: 17%; width: 88vw; max-height: 38svh; }
+  .qc3d__shot--wide { width: 92vw; top: 22%; }
+}
+@media (prefers-reduced-motion: reduce) { .qc3d__shot { transition: none; scale: 1; } }
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) { .qc3d__shot[data-shot="4"] { right: auto; left: 3%; width: min(44vw, 760px); } } /* 04 copy sits on the right */
+/* end round 74 */

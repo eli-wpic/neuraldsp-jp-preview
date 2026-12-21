@@ -2740,3 +2740,64 @@ for _f in ['templates/page.quad-cortex-manual.json', 'templates/page.quad-cortex
     _p = THEME / _f; _t = _p.read_text(); _t2, _k = _re73.subn(r'CorOS 4\.1\.1', 'CorOS 4.2.0', _t)
     if _k: _p.write_text(_t2); _n73b += _k
 print('round 73b ok', _n73b)
+
+# ---- round 74: homepage hero 2D mode (client 12-21: launch with 2D photos, keep room to bring the 3D back) ----
+# Theme settings → 3D models → "Homepage hero" (3D model / 2D photos). 2D keeps the same hero content, dock, chapters and
+# buy bar, but each chapter cross-fades to a retail photo of the part it describes, and three.js / the .glb links are not
+# loaded at all. The 2D copy of the theme (tools/make_2d_theme.py) is this theme with the setting on 2D.
+import shutil as _sh74, subprocess as _sp74
+_R74 = Path(__file__).resolve().parent / 'rounds'
+_sh74.copyfile(_R74 / 'assets-74/nd-hero-2d.js', THEME / 'assets/nd-hero-2d.js')
+_SHOTS74 = {'qc': 'qc-photo-1-hero qc-screen qc-photo-2 qc-photo-4 qc-three-quarter-1600',
+            'mini': 'mini-photo-2-hero mini-top mini-photo-1 mini-photo-3 mini-three-quarter-1600',
+            'nano': 'nano-photo-1-hero nano-top nano-photo-3 nano-photo-2 nano-three-quarter-1600'}
+def _dim74(f):
+    o = _sp74.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                   str(THEME / 'assets' / f)], capture_output=True, text=True).stdout.strip().split(',')
+    return int(o[0]), int(o[1])
+_snip = ["{%- comment -%} 2D hero photos, one per chapter (00–04), for sections/nd-qc3d.liquid in 2D mode. Written by tools/apply_theme_extras.py round 74. {%- endcomment -%}",
+         "{%- case model -%}"]
+for _k, _v in _SHOTS74.items():
+    _snip.append(f"{{%- when '{_k}' -%}}")
+    for _i, _n in enumerate(_v.split()):
+        _w, _h = _dim74(_n + '.webp'); _wide = ' qc3d__shot--wide' if _w / _h > 2.4 else ''
+        _on = ' is-on' if _i == 0 else ''
+        _ld = '{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}' if _i == 0 else ' loading="lazy"'
+        _snip.append(f"<img class=\"qc3d__shot{_wide}{_on}\" data-shot=\"{_i}\" src=\"{{{{ '{_n}.webp' | asset_url }}}}\" alt=\"\" width=\"{_w}\" height=\"{_h}\"{_ld}>")
+_snip.append("{%- endcase -%}")
+(THEME / 'snippets/nd-hero-2d-shots.liquid').write_text('\n'.join(_snip) + '\n')
+_q = THEME / 'sections/nd-qc3d.liquid'; _t = _q.read_text()
+if 'is-2d' not in _t:
+    _t = _t.replace('<section class="qc3d{% if first_block.type == \'campaign\' %} is-single{% endif %}"',
+                    '<section class="qc3d{% if first_block.type == \'campaign\' %} is-single{% endif %}{% if settings.hero_mode == \'2d\' %} is-2d{% endif %}"', 1)
+    _t = _t.replace('      <canvas aria-label="{{ s.canvas_label | escape }}" role="img"></canvas>\n',
+        "      {%- if settings.hero_mode == '2d' -%}\n"
+        "        {%- for block in section.blocks -%}\n"
+        "          {%- if block.type == 'product' -%}\n"
+        "            <div class=\"qc3d__shots\" data-shots-for=\"{{ forloop.index0 }}\"{% if forloop.index0 != first_id %} hidden{% endif %}>{%- render 'nd-hero-2d-shots', model: block.settings.model, eager: forloop.first -%}</div>\n"
+        "          {%- endif -%}\n"
+        "        {%- endfor -%}\n"
+        "      {%- else -%}\n"
+        "      <canvas aria-label=\"{{ s.canvas_label | escape }}\" role=\"img\"></canvas>\n"
+        "      {%- endif -%}\n", 1)
+    _t = _t.replace("<script type=\"module\" src=\"{{ 'nd-3d.js' | asset_url }}\"></script>",
+        "{%- if settings.hero_mode == '2d' -%}<script src=\"{{ 'nd-hero-2d.js' | asset_url }}\" defer></script>{%- else -%}<script type=\"module\" src=\"{{ 'nd-3d.js' | asset_url }}\"></script>{%- endif -%}", 1)
+    assert _t.count('hero_mode') == 3, 'round 74: nd-qc3d anchors not found'
+    _q.write_text(_t)
+_l = THEME / 'layout/theme.liquid'; _t = _l.read_text()
+if 'hero_mode' not in _t:
+    _a = '  <script type="importmap">'; _b = "  {%- render 'nd-3d-models' -%}\n"
+    assert _a in _t and _b in _t
+    _t = _t.replace(_a, "  {%- unless settings.hero_mode == '2d' -%}\n" + _a, 1).replace(_b, _b + "  {%- endunless -%}\n", 1)
+    _l.write_text(_t)
+_ss = THEME / 'config/settings_schema.json'; _sd = json.loads(_ss.read_text())
+for _g in _sd:
+    if _g.get('name') == '3D models' and not any(x.get('id') == 'hero_mode' for x in _g['settings']):
+        _g['settings'].insert(1, {"type": "select", "id": "hero_mode", "label": "Homepage hero",
+            "options": [{"value": "3d", "label": "3D model"}, {"value": "2d", "label": "2D photos"}], "default": "3d",
+            "info": "2D photos: the same hero story with a retail photo per chapter, without loading the 3D models. Switch back to 3D model when the models are ready."})
+_ss.write_text(json.dumps(_sd, ensure_ascii=False, indent=2) + '\n')
+_c = THEME / 'assets/nd-qc3d.css'; _t = _c.read_text(); _M = '/* round 74: 2D hero */'
+_t = _t.split('\n' + _M)[0].rstrip('\n') + '\n' + _M + '\n' + (_R74 / 'r74.css').read_text().strip() + '\n/* end round 74 */\n'
+_c.write_text(_t)
+print('round 74 ok')

@@ -8,7 +8,7 @@ base = f'/{repo}/'
 if not (src / 'index.html').is_file():
     sys.exit(f'{src} is empty or missing; render the preview first (nothing was changed)')
 # folders in docs/ that are published by hand, not rendered from .preview (e.g. the 3D model preview page): kept as they are
-KEEP = ['3d-models']
+KEEP = ['3d-models', '2d']  # 2d/ = the 2D theme preview, written by tools/build_preview_2d.sh
 import tempfile
 _kept = tempfile.mkdtemp()
 for k in KEEP:

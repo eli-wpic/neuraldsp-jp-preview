@@ -143,3 +143,9 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - "Cortex Control" was renamed "Quad Cortex Control" in the menu, the support index, the homepage, the Cortex Control/account pages, the QC FAQ and the MIDI calculator (46 places).
 - Not changed: the user manuals (still versioned CorOS 4.1.1), the English Cortex Control manual, install folder paths, and old "Cortex Control 4.x" news titles.
 - 73b: manual version lines CorOS 4.1.1 → 4.2.0 (user request; manual body text unchanged).
+
+## Round 74 — 2D homepage hero + 2D theme (2026-12-21)
+- Client agreed to launch with 2D product photos and bring the 3D back later. New theme setting: 3D models → Homepage hero (3D model / 2D photos).
+- 2D keeps the same hero story, dock, chapters 00–04 and buy bar; each chapter cross-fades to a retail photo of that part (front, screen/top, footswitches, I/O, three-quarter). three.js and the .glb files are not loaded.
+- `tools/make_2d_theme.py` → `neuraldsp-jp-theme-2d/` + `neuraldsp-jp-theme-2d.zip` (main theme with the setting on 2D). `tools/build_preview_2d.sh` → GitHub /neuraldsp-jp-preview/2d/.
+- The main theme (default 3D) is unchanged in behaviour.

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-scheme="dark" data-ctone="dark">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="canonical" href="/neuraldsp-jp-preview/2d/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>Archetype: Petrucci X &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script><style>
+  html[data-season="hatsuuri"] { --s-bg: #0c0b09; --s-bg-rgb: 12, 11, 9; --s-accent: #c9a55a; --s-ink: #2a2008; }
+  html[data-season="sakura"] { --s-bg: #120a0e; --s-bg-rgb: 18, 10, 14; --s-accent: #d98fa6; --s-ink: #3a1220; }
+  html[data-season="hanabi"] { --s-bg: #070b1a; --s-bg-rgb: 7, 11, 26; --s-accent: #ffb547; --s-ink: #2a1a00; }
+  html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
+  html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
+  html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-bg) 45%, #050506); }
+  html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 2%, #fff); }
+  html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
+  html:not([data-season]) .nd-season-only { display: none !important; }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement, c = false, th = "hanabi";
+    var st = null, en = null;
+    var ok = ['hatsuuri', 'sakura', 'hanabi', 'blackfriday', 'yearend', 'custom'], s = null;
+    var q = new URLSearchParams(location.search).get('theme');
+    try {
+      if (q === 'off') sessionStorage.removeItem('nd-season');
+      else if (q) sessionStorage.setItem('nd-season', q);
+      s = sessionStorage.getItem('nd-season');
+    } catch (e) { s = q && q !== 'off' ? q : null; }
+    if (s === 'on') s = th;
+    if (!s && c) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); /* Japan date */
+      if ((!st || today >= st) && (!en || today <= en)) s = th;
+    }
+    if (ok.indexOf(s) > -1) h.dataset.season = s;
+  })();
+</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/2d/assets/nd-base.css?v=86f08b27">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/2d/assets/nd-sections.css?v=0374285f">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/2d/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/2d/assets/nd-polish.css?v=17d14808"><script>
+    window.ndTheme = {
+      routes: { cart: "/neuraldsp-jp-preview/2d/cart", cartAdd: "/neuraldsp-jp-preview/2d/cart/add.js", root: "/neuraldsp-jp-preview/2d/" },
+      strings: { addError: "カートに追加できませんでした。時間をおいて再度お試しください。" }
+    };
+  </script>
+  
+<!-- nd-manual-light (round 66) --></head>
+<body class="template-page-plugin-petrucci"><div class="nd-strip nd-season-only" data-strip><div><b class="nd-strip__name" data-pv="label"></b>
+    <span class="nd-strip__text" data-pv="strip"></span></div></div><div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <style>.nd-sban__sample{position:absolute;top:12px;right:14px;z-index:2;padding:3px 8px;border-radius:4px;background:#fff;color:#0b0b0b;font-size:11px;font-weight:600;pointer-events:none}</style>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+        /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
+        var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
+        if (!media || !css || media.dataset.pv === s || media.querySelector('template')) return;
+        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
+        media.innerHTML = ['d', 'm'].map(function (k) {
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=61';
+          return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
+        }).join('') + '';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sbg--one');
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script><div class="nd-colorbar" role="group" aria-label="サイトの色">
+      <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
+      <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button>
+    </div>
+    <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
+  <div id="shopify-section-header" class="shopify-section"><header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/neuraldsp-jp-preview/2d/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"></a>
+
+    <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/2d/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/2d/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/2d/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/2d/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/2d/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+            </div><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/2d/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/minipsu-photo-1.webp?v=38eb8ddd" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+            </div><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/2d/pages/shopping-guide" >サポート</a></nav>
+
+    <div class="header-icons">
+      <a class="icon-btn hide-sm" href="/neuraldsp-jp-preview/2d/search" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><a class="icon-btn hide-sm header-login" href="https://neuraldsp.jp/account"><span class="header-login__label">ログイン</span></a><a class="icon-btn header-cart" href="/neuraldsp-jp-preview/2d/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="header-cart__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="MobileNav" data-menu-toggle><span class="menu-toggle__open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-toggle__close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
+          <p class="mobile-nav__label">ハードウェア</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/2d/products/quad-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/2d/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/2d/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/2d/products/nano-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/2d/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
+        </div><div class="mobile-nav__section">
+          <p class="mobile-nav__label">アクセサリー</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/2d/products/gig-case">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/2d/assets/minipsu-photo-1.webp?v=38eb8ddd" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
+        </div><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/2d/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/2d/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
+
+
+</div>
+  <main id="MainContent" role="main" tabindex="-1">
+    <div id="shopify-section-hero" class="shopify-section"><section class="nd-hero" data-hero style="--overlay: 0.45">
+  <div class="nd-hero__film" data-hero-film-stage hidden></div>
+  <div class="nd-hero__bg" aria-hidden="true"><video src="https://videos.ctfassets.net/8puu65w27ud0/5YkUhRzSPSci70gETEUTKX/ae9777b99bc290031e6b14b3c13b7c5d/a_jp-background-video.mp4" autoplay muted loop playsinline></video></div><div class="nd-hero__copy container"><h1 class="nd-hero__title nd-hero__title--long">Archetype: Petrucci X</h1><p class="nd-hero__sub">繊細なクリーンから、重厚で力強いリードトーンまで。John Petrucci のシグネチャーサウンドを自在に。</p><div class="nd-hero__ctas"><button class="btn btn--nochev" type="button" data-hero-film="XD5mratZFWE" data-hero-film-mp4="" data-close="✕ 閉じる" aria-pressed="false">▶ フル動画を見る</button><a class="btn" href="#buy">購入する</a></div><p class="nd-hero__note">※ プラグインは Quad Cortex / Quad Cortex mini とのセット販売のみです。単品ではご購入いただけません。</p></div>
+</section>
+
+
+</div><div id="shopify-section-buy" class="shopify-section"><section class="nd-plugbuy" id="buy">
+  <div class="container nd-plugbuy__grid">
+    <div class="nd-plugbuy__art"><img src="/neuraldsp-jp-preview/2d/assets/plugin-card-pet.webp?v=3e0ef5bb" alt="Archetype: Petrucci X" width="1600" height="800" loading="lazy"></div>
+    <div class="nd-plugbuy__copy"><p class="eyebrow">Plugin</p><h2 class="buy__title">Archetype: Petrucci X</h2><a class="btn btn--outline btn--nochev bundle-more" href="#about">詳しく見る</a><hr>
+      <div class="bundle-info">
+        <h3 class="buy__h">セット販売について</h3>
+        <p class="buy__sub">このプラグインは Quad Cortex または Quad Cortex mini とのセット販売です。プラグイン単品ではご購入いただけません。本体のページでこのプラグインを選んでご購入ください。</p>
+      </div>
+      <div class="bundle-go">
+        <a class="btn btn--primary btn--nochev bundle-go__btn" href="/neuraldsp-jp-preview/2d/products/quad-cortex?plugin=pet"><span>Quad Cortex のページで購入</span></a>
+        <a class="btn btn--outline btn--nochev bundle-go__btn" href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini?plugin=pet"><span>Quad Cortex mini のページで購入</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="about" class="nd-plugbuy__anchor"></div>
+
+</div><div id="shopify-section-petrucci_about" class="shopify-section"><section class="nd-feature nd-feature--center">
+  <div class="container nd-feature__grid"><div class="nd-feature__copy"><p class="nd-compat" aria-label="Quad Cortex・Quad Cortex mini 対応">
+  <i class="nd-compat__dot" aria-hidden="true"></i>
+  <svg class="nd-compat__dev" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="2.5"/><rect x="5" y="3.5" width="12" height="5.5" rx="0.8"/><circle cx="5" cy="12" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="13" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+  <svg class="nd-compat__dev" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="3" width="20" height="10" rx="2.5"/><rect x="6" y="5" width="10" height="6" rx="0.8"/><circle cx="3.6" cy="8" r="1"/><circle cx="18.4" cy="8" r="1"/></svg>
+  <span>COMPATIBLE</span>
+</p>
+<h2 class="nd-feature__title">Archetype: Petrucci Xについて</h2><div class="nd-prose"><p>John Petrucciは、何十年にもわたりプログレッシブミュージックとギター音楽の最前線に立ち、現代のギタリストに求められるものを再定義してきました。その卓越したテクニックと音楽的センスによって生み出される楽曲は、何世代ものミュージシャンに影響を与え、これまで可能だと考えられてきた表現の限界を押し広げ続けています。</p><p>その輝かしいキャリアとサウンドを、John自身が求めるレベルのソフトウェアツールへと凝縮することは、Neural DSPにとってこれまでで最も困難な挑戦のひとつでした。</p><p>Johnのトーンのあらゆるニュアンスを追求した4種類のアンプをはじめ、Wah、Compressor、Overdrive、Phaser/Vibe、Chorus、Flanger、Stereo Delay、Reverbなど、多彩なサウンドメイキングツールを搭載。さらにTranspose &amp; Doublerなど、演奏や制作の可能性を広げる機能も備えています。</p><p>誇りを持ってご紹介します。<br/><strong>Archetype: Petrucci X。</strong></p></div><div class="nd-feature__ctas"><a class="btn btn--primary" href="https://neuraldsp.com/plugins/archetype-petrucci" target="_blank" rel="noopener">詳しく見る</a></div></div></div>
+</section>
+
+
+</div><div id="shopify-section-petrucci_sysreq" class="shopify-section"><section class="nd-feature nd-feature--media-right">
+  <div class="container nd-feature__grid"><div class="nd-feature__copy"><h2 class="nd-feature__title">システム要件</h2><span class="nd-sep" aria-hidden="true"></span><div class="nd-prose"><p>Archetype: Petrucci X は、以下の形式で提供されています：</p><p>64ビット VST2 / VST3 / AU / AAX / スタンドアロン（Standalone）</p><p>Windows および Mac の最新OSとの互換性に対応しており、Apple Silicon（ネイティブ対応）でも動作します。</p><p>システム要件の詳細については、<a href="https://support.neuraldsp.com/help" rel="noopener" target="_blank">サポートページ</a>をご覧ください。</p><p>使用には 無料の <a href="https://www.ilok.com/#!license-manager" rel="noopener" target="_blank">iLok License Manager</a> および iLok アカウント が必要です。</p></div></div><div class="nd-feature__media"><img src="/neuraldsp-jp-preview/2d/assets/pl-petrucci-system-requirements.webp?v=b6175bb6" width="1304" height="2402" alt="Archetype: Petrucci X システム要件" loading="lazy" decoding="async"></div></div>
+</section>
+
+
+</div><div id="shopify-section-petrucci_gs" class="shopify-section"><section class="nd-feature nd-feature--center">
+  <div class="container nd-feature__grid"><div class="nd-feature__copy"><h2 class="nd-feature__title">プラグインを始めましょう！</h2><div class="nd-prose"><p>「はじめての方へ」ガイドでは、<br/>プラグインの使い方に必要なすべての基本を学ぶことができます。</p></div><div class="nd-feature__ctas"><a class="btn btn--primary" href="/neuraldsp-jp-preview/2d/pages/plugin-beginners-guide">詳しく見る</a></div></div></div>
+</section>
+
+
+</div>
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="/neuraldsp-jp-preview/2d/">
+          <img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26" loading="lazy">
+          <span class="logo__region">JAPAN</span>
+        </a></div><div >
+          <h4>製品</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/2d/products/nano-cortex">Nano Cortex</a></li><li><a href="/neuraldsp-jp-preview/2d/products/quad-cortex">Quad Cortex</a></li><li><a href="/neuraldsp-jp-preview/2d/products/quad-cortex-mini">Quad Cortex mini</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-and-plugin-bundle">Quad Cortex + Plugin</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-mini-plugin">Quad Cortex mini + Plugin</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/accessory">Accessory</a></li></ul>
+        </div><div >
+          <h4>サポート</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-manual">Quad Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/quad-cortex-mini-manual">Quad Cortex mini マニュアル</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/nano-cortex-manual">Nano Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/shopping-guide">お買い物ガイド</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/support-qc-faq">Quad Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/support-nano-faq">Nano Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/support#troubleshooting">トラブルシューティング</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/contact">お問い合わせ</a></li></ul>
+        </div><div >
+          <h4>法的事項</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/2d/pages/terms-of-service">利用規約</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/hardware-warranty-policy">保証ポリシー</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/refund-policy">返金ポリシー</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/terms-of-use-cortex-cloud">Cortex Cloud 利用規約</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/privacy-policy">プライバシーポリシー</a></li><li><a href="/neuraldsp-jp-preview/2d/pages/legal-notice">特定商取引法に基づく表記</a></li></ul>
+        </div></div>
+
+    <div class="site-footer__bottom">
+      <div class="social"><a class="icon-btn" href="https://x.com/NeuraldspJapan" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="icon-btn" href="https://www.youtube.com/channel/UCjLErxPQl71bralJAH8K_9w" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a class="icon-btn" href="https://lin.ee/Ayk4amH7" aria-label="LINE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.5 14.2 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2 -.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a></div><ul class="payment-icons" aria-label="お支払い方法"><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">VISA</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="master"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1a1a1a" text-anchor="middle">Mastercard</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="american_express"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">AMEX</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="jcb"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">JCB</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="apple_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">Pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="google_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">G Pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="shopify_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">shop</text></svg></li></ul><span class="site-footer__copy">© 2026 Neural DSP 日本公式オンラインストア, All rights reserved.</span>
+    </div><p class="site-footer__legal">Neural DSP®, Neural Capture®, Capture®, Quad Cortex®, Archetype®, Algorithmically Perfect®, and Nameless® are registered trademarks of Neural DSP Technologies Oy.</p></div>
+</footer>
+
+
+</div>
+  <script type="module" src="/neuraldsp-jp-preview/2d/assets/core.js?v=1470903f"></script>
+  <script type="module" src="/neuraldsp-jp-preview/2d/assets/nd-jabreak.js?v=3aefb38b"></script>
+<!-- nd-wordmark (round 64) -->
+<script>(function(){var re=/^quad\s*cortex\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\s+/g," ").trim()))return;el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>
+<!-- nd-mini-lowercase (round 65) -->
+<script>(function(){var re=/\bmini\b/i;document.querySelectorAll("body *:not(script):not(style):not(.nd-wm)").forEach(function(el){var tt=getComputedStyle(el).textTransform;if(tt!=="uppercase"&&tt!=="capitalize")return;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!re.test(n.data))return;var f=document.createDocumentFragment();n.data.split(/(\bmini\b)/i).forEach(function(s){if(!s)return;if(re.test(s)&&s.length===4){var sp=document.createElement("span");sp.className="nd-lc";sp.textContent="mini";f.appendChild(sp);}else f.appendChild(document.createTextNode(s));});el.replaceChild(f,n);});});})();</script>
+</body>
+</html>

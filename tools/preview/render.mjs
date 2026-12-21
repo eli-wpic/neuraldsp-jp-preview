@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const THEME = process.argv[2];
 const OUT = process.argv[3];
+const HERO_MODE = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(THEME, 'config/settings_data.json'), 'utf8')); const c = typeof d.current === 'string' ? (d.presets || {})[d.current] || {} : d.current || {}; return c.hero_mode || '3d'; } catch { return '3d'; } })();
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
 const ja = JSON.parse(fs.readFileSync(path.join(THEME, 'locales/ja.json'), 'utf8'));
 
@@ -73,7 +74,7 @@ const CAMPAIGN_PRESETS = {
   bf: { campaign_label: 'BLACK FRIDAY', campaign_bg: '#050505', campaign_accent: '#cb2b1e', campaign_strip_text: '開催日程は近日公開', campaign_countdown_label: '終了まで' },
 };
 const CP = CAMPAIGN_PRESETS[process.env.CAMPAIGN_THEME || 'bf'];
-const engine = new Liquid({ root: [path.join(THEME, 'snippets')], extname: '.liquid', strictFilters: false, strictVariables: false, jsTruthy: false, globals: { settings: { video_files: process.env.VIDEO_FILES || '', color_scheme: 'dark', color_bar: true, nd_preview: true, glb_qc: '/assets/nd-qc.glb', glb_mini: '/assets/nd-mini.glb', glb_nano: '/assets/nd-nano.glb', campaign_on: false, campaign_theme: 'hanabi', campaign_accent: '#7fd1c4' } } }); // settings are global in Shopify, also inside {% render %}
+const engine = new Liquid({ root: [path.join(THEME, 'snippets')], extname: '.liquid', strictFilters: false, strictVariables: false, jsTruthy: false, globals: { settings: { video_files: process.env.VIDEO_FILES || '', color_scheme: 'dark', color_bar: true, nd_preview: true, glb_qc: '/assets/nd-qc.glb', glb_mini: '/assets/nd-mini.glb', glb_nano: '/assets/nd-nano.glb', campaign_on: false, campaign_theme: 'hanabi', campaign_accent: '#7fd1c4', hero_mode: HERO_MODE } } }); // settings are global in Shopify, also inside {% render %}
 const yen = (c) => '¥' + Math.round(Number(c || 0) / 100).toLocaleString('ja-JP');
 const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
 const imgSrc = (o, w) => {
@@ -180,7 +181,7 @@ async function renderPage(tplName, outFile, extra = {}) {
     request: { host: 'localhost', locale: { iso_code: 'ja' }, page_type: tplName.split('.')[0] },
     cart: { item_count: 0, currency: { iso_code: 'JPY' } },
     localization: { available_countries: [], available_languages: [] },
-    settings: { video_files: process.env.VIDEO_FILES || '', color_scheme: 'dark', color_bar: true, nd_preview: true, glb_qc: '/assets/nd-qc.glb', glb_mini: '/assets/nd-mini.glb', glb_nano: '/assets/nd-nano.glb', campaign_on: false, campaign_theme: 'hanabi', campaign_accent: '#7fd1c4' }, linklists, collections: collectionsList, blogs, all_products: products,
+    settings: { video_files: process.env.VIDEO_FILES || '', color_scheme: 'dark', color_bar: true, nd_preview: true, glb_qc: '/assets/nd-qc.glb', glb_mini: '/assets/nd-mini.glb', glb_nano: '/assets/nd-nano.glb', campaign_on: false, campaign_theme: 'hanabi', campaign_accent: '#7fd1c4', hero_mode: HERO_MODE }, linklists, collections: collectionsList, blogs, all_products: products,
     template: { name: tplName.split('.')[0], suffix: tplName.split('.')[1] || '', toString() { return tplName; } },
     canonical_url: '/', current_page: 1, page_title: extra.title || 'Neural DSP Japan', ...extra,
   };
