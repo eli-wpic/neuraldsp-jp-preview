@@ -2690,3 +2690,10 @@ for n, fix in (('nd-support-nano-faq', lambda t: t.replace('全デバイスの�
     assert 'href="#"' not in t, n
     p.write_text(t)
 print('round 71 ok')
+
+# ---- round 72 (2026-12-21): the 3D lighting is packed from Neural's CURRENT studio.hdr every run (it had been packed once
+# from an older, darker .hdr, so chrome footswitches/knobs looked black next to Neural's model-viewer page).
+_sp.run([sys.executable, str(Path(__file__).resolve().parent / 'hdr_to_png.py'),
+         str(Path(__file__).resolve().parent / 'preview/models/studio.hdr'), str(THEME / 'assets/nd-studio-rgbe.png')],
+        check=True, stdout=_sp.DEVNULL)
+print('round 72 ok')

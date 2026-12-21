@@ -136,3 +136,4 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 ## New 3D models from Neural (2026-12-21)
 - "NeuralDSP 3D - website upload.zip": QuadCortex/QuadCortexMini/NanoCortex.glb replace nd-qc/nd-mini/nd-nano.glb (preview + GitHub Pages default copy + 3d-models-for-shopify/; old ones in 3d-models-for-shopify/previous-2026-12-08/). studio.hdr unchanged. Viewer untouched (materials, lighting, tone mapping as supplied); checked on the homepage 3D section for all three.
 - tools/build_preview.sh: the preview build steps now live in the repo.
+- Round 72: assets/nd-studio-rgbe.png had been packed from an older, darker studio.hdr (mean 1.33 vs 1.47, peak 6.3 vs 9.1), so chrome footswitches/knobs rendered black compared with Neural's model-viewer page. It is now re-packed from the current studio.hdr (tools/preview/models/studio.hdr) on every extras run; decoded values match the .hdr exactly.
