@@ -33,8 +33,8 @@ const HOME='-35deg 62deg auto';
 const VIEWS={Front:'0deg 75deg auto',Rear:'180deg 75deg auto',Top:'0deg 0deg auto'};
 const EMB=window.EMBED||null; // local preview only: base64 data instead of files
 function blobURL(b64,type){const s=atob(b64);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type}));}
-const ENV=EMB?blobURL(EMB.hdr,'application/octet-stream')+'#studio.hdr':'models/studio.hdr';
-function src(id,bust){return EMB?blobURL(EMB[id],'model/gltf-binary')+'#'+id+'.glb':'models/'+id+'.glb'+(bust?'?r='+Date.now():'');}
+const ENV=EMB?blobURL(EMB.hdr,'application/octet-stream')+'#studio.hdr':'models/studio.hdr?v=20261221#studio.hdr';
+function src(id,bust){return EMB?blobURL(EMB[id],'model/gltf-binary')+'#'+id+'.glb':'models/'+id+'.glb?v=20261221'+(bust?'&r='+Date.now():'');}
 const grid=document.getElementById('grid');
 for(const M of MODELS){
  const card=document.createElement('div');card.className='card';
