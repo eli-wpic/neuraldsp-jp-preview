@@ -132,3 +132,7 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - Fixed: /collections showed 8 empty cards (preview renderer passed collections as an object; Shopify unaffected).
 - Fixed: placeholder href="#" links imported from the live support FAQs — Nano "こちら" → /pages/support-nano-device-list; the 6 CorOS 3.0.0 video titles are plain text until Neural sends the video URLs.
 - Open (need Neural): neuraldsp.com/profile and neuraldsp.com/dmca return 404; thesycon.de latency checker page is gone (Windows optimisation guide).
+
+## New 3D models from Neural (2026-12-21)
+- "NeuralDSP 3D - website upload.zip": QuadCortex/QuadCortexMini/NanoCortex.glb replace nd-qc/nd-mini/nd-nano.glb (preview + GitHub Pages default copy + 3d-models-for-shopify/; old ones in 3d-models-for-shopify/previous-2026-12-08/). studio.hdr unchanged. Viewer untouched (materials, lighting, tone mapping as supplied); checked on the homepage 3D section for all three.
+- tools/build_preview.sh: the preview build steps now live in the repo.
