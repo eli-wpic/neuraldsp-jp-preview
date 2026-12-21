@@ -137,3 +137,8 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - "NeuralDSP 3D - website upload.zip": QuadCortex/QuadCortexMini/NanoCortex.glb replace nd-qc/nd-mini/nd-nano.glb (preview + GitHub Pages default copy + 3d-models-for-shopify/; old ones in 3d-models-for-shopify/previous-2026-12-08/). studio.hdr unchanged. Viewer untouched (materials, lighting, tone mapping as supplied); checked on the homepage 3D section for all three.
 - tools/build_preview.sh: the preview build steps now live in the repo.
 - Round 72: assets/nd-studio-rgbe.png had been packed from an older, darker studio.hdr (mean 1.33 vs 1.47, peak 6.3 vs 9.1), so chrome footswitches/knobs rendered black compared with Neural's model-viewer page. It is now re-packed from the current studio.hdr (tools/preview/models/studio.hdr) on every extras run; decoded values match the .hdr exactly.
+
+## Round 73 — CorOS / Quad Cortex Control 4.2.0 (2026-12-21)
+- Quad Cortex and Quad Cortex mini product pages: the CorOS update block is now 4.2.0 (bullets from the JP article /blogs/news/coros-quad-cortex-control-4-2-0, the article image replaces the 4.1.0 video, and the button links to that article).
+- "Cortex Control" was renamed "Quad Cortex Control" in the menu, the support index, the homepage, the Cortex Control/account pages, the QC FAQ and the MIDI calculator (46 places).
+- Not changed: the user manuals (still versioned CorOS 4.1.1), the English Cortex Control manual, install folder paths, and old "Cortex Control 4.x" news titles.

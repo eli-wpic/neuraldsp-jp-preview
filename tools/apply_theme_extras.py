@@ -2697,3 +2697,39 @@ _sp.run([sys.executable, str(Path(__file__).resolve().parent / 'hdr_to_png.py'),
          str(Path(__file__).resolve().parent / 'preview/models/studio.hdr'), str(THEME / 'assets/nd-studio-rgbe.png')],
         check=True, stdout=_sp.DEVNULL)
 print('round 72 ok')
+
+# ---- round 73: CorOS / Quad Cortex Control 4.2.0 (neuraldsp.jp/blogs/news/coros-quad-cortex-control-4-2-0) ----
+# Product-page update blocks move from 4.1.0 to 4.2.0 (bullets trace to the JP article; no 4.2.0 video exists, so the
+# article's own image replaces the 4.1.0 YouTube). "Cortex Control" was renamed "Quad Cortex Control": rename it in live
+# labels/copy, but leave versioned manuals (CorOS 4.1.1), install paths and historical "Cortex Control 4.x" titles alone.
+import re as _re73, json as _json73
+_U73 = '/blogs/news/coros-quad-cortex-control-4-2-0'
+_IMG73 = 'https://neuraldsp.jp/cdn/shop/articles/Neural-DSP-QC-family-420-2400.jpg?v=1797576355'
+_LI73 = ['18種の無料バーチャルデバイスを追加（ギターアンプ4機種、Drawbar Organ Synth、Poly Octaver Ensemble、Harmony Reverb、Cielo (ST) など）',
+         'ベース専用エフェクト4種（モディファイドコーラス、ファズ、オートワウ、9バンドグラフィックEQ）を追加',
+         '外部MIDIコントローラーから、プリセットの送り／戻しやGridのバイパス、Output Mute／Soloを操作可能に',
+         '新しいリレーティブMIDI CCメッセージタイプで、ロータリーエンコーダーからパラメーターを操作可能に',
+         'フルスクリーンの新しいメインメニュー（ショートカットを最大9つ固定）',
+         'Cortex Controlは「Quad Cortex Control」に名称を変更']
+_BODY73 = '<ul>' + ''.join(f'<li>{x}</li>' for x in _LI73) + '</ul>'
+for _f in ['templates/product.quad-cortex.json', 'templates/product.quad-cortex-mini.json']:
+    _p = THEME / _f; _t = _p.read_text()
+    _m = _re73.match(r'\s*/\*.*?\*/\s*', _t, _re73.S); _head = _m.group(0) if _m else ''
+    _d = _json73.loads(_t[len(_head):])
+    for _s in _d['sections'].values():
+        _st = _s.get('settings', {})
+        if 'CorOS 4.' in str(_st.get('heading', '')) and 'を公開しました' in str(_st.get('heading', '')):
+            _st['heading'] = 'CorOS 4.2.0を公開しました'; _st['button_url'] = _U73; _st['image_url'] = _IMG73
+            if _s['type'] == 'nd-update':
+                _st['youtube_id'] = ''; _st['list_heading'] = '4.2.0の新機能'; _st['body'] = _BODY73
+            else:
+                _st['body'] = '<h3>4.2.0の新機能</h3>' + _BODY73
+    _p.write_text(_head + _json73.dumps(_d, ensure_ascii=False, indent=2) + '\n')
+_RN73 = _re73.compile(r'(?<!Quad )(?<![\w/\\])Cortex Control(?!\s?\d)(?!は「Quad Cortex Control」)')
+_n73 = 0
+for _f in ['sections/header-group.json', 'snippets/nd-support-index.liquid', 'snippets/nd-support-qc-faq.liquid',
+           'snippets/nd-support-qc-midi-pc-calculator.liquid', 'templates/index.json', 'templates/page.neuraldsp-account.json',
+           'templates/page.cortex-control.json', 'templates/product.quad-cortex.json', 'templates/product.quad-cortex-mini.json']:
+    _p = THEME / _f; _t = _p.read_text(); _t2, _k = _RN73.subn('Quad Cortex Control', _t)
+    if _k: _p.write_text(_t2); _n73 += _k
+print('round 73 ok', _n73, 'renames')
