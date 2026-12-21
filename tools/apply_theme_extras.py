@@ -2733,3 +2733,10 @@ for _f in ['sections/header-group.json', 'snippets/nd-support-index.liquid', 'sn
     _p = THEME / _f; _t = _p.read_text(); _t2, _k = _RN73.subn('Quad Cortex Control', _t)
     if _k: _p.write_text(_t2); _n73 += _k
 print('round 73 ok', _n73, 'renames')
+# round 73b: user asked to show 4.2.0 on the manuals too (version lines only; manual body unchanged)
+_n73b = 0
+for _f in ['templates/page.quad-cortex-manual.json', 'templates/page.quad-cortex-mini-manual.json', 'templates/page.user-manuals.json',
+           'snippets/nd-manual-quad-cortex.liquid', 'snippets/nd-manual-quad-cortex-mini.liquid', 'sections/nd-manual.liquid']:
+    _p = THEME / _f; _t = _p.read_text(); _t2, _k = _re73.subn(r'CorOS 4\.1\.1', 'CorOS 4.2.0', _t)
+    if _k: _p.write_text(_t2); _n73b += _k
+print('round 73b ok', _n73b)

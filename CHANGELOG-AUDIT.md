@@ -142,3 +142,4 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - Quad Cortex and Quad Cortex mini product pages: the CorOS update block is now 4.2.0 (bullets from the JP article /blogs/news/coros-quad-cortex-control-4-2-0, the article image replaces the 4.1.0 video, and the button links to that article).
 - "Cortex Control" was renamed "Quad Cortex Control" in the menu, the support index, the homepage, the Cortex Control/account pages, the QC FAQ and the MIDI calculator (46 places).
 - Not changed: the user manuals (still versioned CorOS 4.1.1), the English Cortex Control manual, install folder paths, and old "Cortex Control 4.x" news titles.
+- 73b: manual version lines CorOS 4.1.1 → 4.2.0 (user request; manual body text unchanged).
