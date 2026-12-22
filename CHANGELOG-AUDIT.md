@@ -149,3 +149,4 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 2D keeps the same hero story, dock, chapters 00–04 and buy bar; each chapter cross-fades to a retail photo of that part (front, screen/top, footswitches, I/O, three-quarter). three.js and the .glb files are not loaded.
 - `tools/make_2d_theme.py` → `neuraldsp-jp-theme-2d/` + `neuraldsp-jp-theme-2d.zip` (main theme with the setting on 2D). `tools/build_preview_2d.sh` → GitHub /neuraldsp-jp-preview/2d/.
 - The main theme (default 3D) is unchanged in behaviour.
+- 74b: 2D hero uses only the retail photos (front → screen → footswitches → I/O → buy), sized per device and to real relative size (QC 1, mini 0.79, Nano 0.5); no overlap with copy at 390/820/1440/2000.

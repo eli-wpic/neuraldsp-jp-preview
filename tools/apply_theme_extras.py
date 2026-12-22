@@ -2748,9 +2748,12 @@ print('round 73b ok', _n73b)
 import shutil as _sh74, subprocess as _sp74
 _R74 = Path(__file__).resolve().parent / 'rounds'
 _sh74.copyfile(_R74 / 'assets-74/nd-hero-2d.js', THEME / 'assets/nd-hero-2d.js')
-_SHOTS74 = {'qc': 'qc-photo-1-hero qc-screen qc-photo-2 qc-photo-4 qc-three-quarter-1600',
-            'mini': 'mini-photo-2-hero mini-top mini-photo-1 mini-photo-3 mini-three-quarter-1600',
-            'nano': 'nano-photo-1-hero nano-top nano-photo-3 nano-photo-2 nano-three-quarter-1600'}
+# only Neural's retail photos (Quad Cortext Photos / Quad Cortex Mini / Nano Cortex Retail folders = assets/*-photo-N.webp);
+# chapters walk round the unit: front → screen → footswitches → I/O → buy
+_SHOTS74 = {'qc': 'qc-photo-1-hero qc-photo-2 qc-photo-3 qc-photo-4 qc-photo-5',
+            'mini': 'mini-photo-2-hero mini-photo-2 mini-photo-1 mini-photo-3 mini-photo-4',
+            'nano': 'nano-photo-1-hero nano-photo-1 nano-photo-3 nano-photo-2 nano-photo-5'}
+_SCALE74 = {'qc': '1', 'mini': '0.79', 'nano': '0.5'}  # real relative size, same as the hero dock
 def _dim74(f):
     o = _sp74.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
                    str(THEME / 'assets' / f)], capture_output=True, text=True).stdout.strip().split(',')
@@ -2760,10 +2763,10 @@ _snip = ["{%- comment -%} 2D hero photos, one per chapter (00–04), for section
 for _k, _v in _SHOTS74.items():
     _snip.append(f"{{%- when '{_k}' -%}}")
     for _i, _n in enumerate(_v.split()):
-        _w, _h = _dim74(_n + '.webp'); _wide = ' qc3d__shot--wide' if _w / _h > 2.4 else ''
+        _w, _h = _dim74(_n + '.webp'); _wide = ''
         _on = ' is-on' if _i == 0 else ''
         _ld = '{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}' if _i == 0 else ' loading="lazy"'
-        _snip.append(f"<img class=\"qc3d__shot{_wide}{_on}\" data-shot=\"{_i}\" src=\"{{{{ '{_n}.webp' | asset_url }}}}\" alt=\"\" width=\"{_w}\" height=\"{_h}\"{_ld}>")
+        _snip.append(f"<img class=\"qc3d__shot{_wide}{_on}\" style=\"--s: {_SCALE74[_k]}\" data-shot=\"{_i}\" src=\"{{{{ '{_n}.webp' | asset_url }}}}\" alt=\"\" width=\"{_w}\" height=\"{_h}\"{_ld}>")
 _snip.append("{%- endcase -%}")
 (THEME / 'snippets/nd-hero-2d-shots.liquid').write_text('\n'.join(_snip) + '\n')
 _q = THEME / 'sections/nd-qc3d.liquid'; _t = _q.read_text()
