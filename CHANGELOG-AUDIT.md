@@ -152,3 +152,4 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 74b: 2D hero uses only the retail photos (front → screen → footswitches → I/O → buy), sized per device and to real relative size (QC 1, mini 0.79, Nano 0.5); no overlap with copy at 390/820/1440/2000.
 - 74c: 2D hero photo starts 64px after the copy column on every desktop width (aligned to the 1280px page); ending card (04) = front photo for all three units.
 - Preview blog refreshed from the live feed: adds "CorOS／Quad Cortex Control 4.2.0 リリース" and "MESA/Boogie Mark IIC+ Suite X". Preview renderer now strips the feed's CDATA wrapper (a stray "]]>" showed at the end of every preview article; the live store was not affected).
+- 74d: 2D hero on desktop lines up with the 1280px page (logo, copy, 00–04 buttons, スキップ, buy bar); photo centred between copy and buttons. 3D theme keeps its edge-pinned buttons.

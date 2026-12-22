@@ -10,14 +10,20 @@
   transition: opacity 600ms var(--ease-out), scale 900ms var(--ease-out);
 }
 .qc3d__shot.is-on { opacity: 1; scale: 1; }
-/* desktop: the photo starts a fixed 64px after the copy column (same 1280px page width as the copy), so the gap is the same
-   on every screen and every unit sits right next to the copy. 04: copy on the right, photo on the left. */
+/* desktop: everything sits on the same 1280px page width as the logo and the sections below (--col = page margin).
+   The photo is centred in the space between the copy and the 00–04 buttons; smaller units (mini, Nano) stay centred
+   there at their real relative size. 04: copy on the right, photo centred in the space on the left. */
 @media (min-width: 861px) and (min-aspect-ratio: 1/1) {
-  .qc3d__shot { --col: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); --box: min(34vw, 520px);
-    right: auto; translate: 0 -50%; width: calc(var(--box) * var(--s, 1));
-    left: calc(var(--col) + min(520px, 42vw) + 64px); }
-  .qc3d__shot[data-shot="0"] { left: calc(var(--col) + min(600px, 46vw) + 64px); } /* 00 copy column is wider */
-  .qc3d__shot[data-shot="4"] { left: auto; right: calc(var(--col) + 64px + min(520px, 42vw) + 64px); } /* 04: right next to the copy */
+  .qc3d.is-2d { --col: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); --cw: min(520px, 42vw); }
+  .qc3d.is-2d .qc3d__nav { right: var(--col) !important; }
+  .qc3d.is-2d .qc3d__skip { right: var(--col); }
+  body:has(.qc3d.is-2d) .qc3d__buybar { left: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); }
+  .qc3d__shot { --a: calc(var(--col) + var(--cw) + 64px); --space: calc(100vw - var(--col) - 84px - var(--a));
+    --w: calc(min(var(--space), 560px) * var(--s, 1));
+    right: auto; top: 50%; translate: 0 -50%; width: var(--w); max-height: calc(52svh * var(--s, 1));
+    left: calc(var(--a) + (var(--space) - var(--w)) / 2); }
+  .qc3d__shot[data-shot="0"] { --cw: min(600px, 46vw); } /* 00 copy column is wider */
+  .qc3d__shot[data-shot="4"] { --a: var(--col); --space: calc(100vw - 2 * var(--col) - 128px - var(--cw)); }
 }
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .qc3d__shot { right: 50%; translate: 50% -50%; top: 30%; width: calc(min(76vw, 440px) * var(--s, 1)); max-height: calc(28svh * var(--s, 1)); }
