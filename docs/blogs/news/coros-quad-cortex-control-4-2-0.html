@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja" class="no-js" data-scheme="dark" data-ctone="dark">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0c">
+  <link rel="canonical" href="/neuraldsp-jp-preview/"><link rel="icon" type="image/png" href="https://neuraldsp.jp/cdn/shop/files/favicon_4f068bde-5d8b-411d-80a6-81475b1c801a.png"><title>CorOS／Quad Cortex Control 4.2.0 リリース：18種の無料バーチャルデバイスを追加、MIDIコントロールも拡張 &ndash; Neural DSP 日本公式オンラインストア</title><script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet"><script>(function(){var h=document.documentElement;try{var s=localStorage.getItem('nd-scheme');if(s==='light'||s==='dark')h.dataset.scheme=s}catch(e){}})()</script><style>
+  html[data-season="hatsuuri"] { --s-bg: #0c0b09; --s-bg-rgb: 12, 11, 9; --s-accent: #c9a55a; --s-ink: #2a2008; }
+  html[data-season="sakura"] { --s-bg: #120a0e; --s-bg-rgb: 18, 10, 14; --s-accent: #d98fa6; --s-ink: #3a1220; }
+  html[data-season="hanabi"] { --s-bg: #070b1a; --s-bg-rgb: 7, 11, 26; --s-accent: #ffb547; --s-ink: #2a1a00; }
+  html[data-season="blackfriday"] { --s-bg: #000000; --s-bg-rgb: 0, 0, 0; --s-accent: #cb2b1e; --s-ink: #ffffff; }
+  html[data-season="yearend"] { --s-bg: #08130f; --s-bg-rgb: 8, 19, 15; --s-accent: #c8ccd0; --s-ink: #111111; }
+  html[data-season="custom"] { --s-accent: #7fd1c4; --s-ink: #111111; }
+  html[data-season][data-scheme="dark"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-bg) 45%, #050506); }
+  html[data-season][data-scheme="dark"] { --s-text: var(--s-accent); --badge-bg: #fff; --badge-fg: #0b0b0b; }
+  html[data-season][data-scheme="light"]:not([data-season="custom"]) { --bg: color-mix(in srgb, var(--s-accent) 2%, #fff); }
+  html[data-season][data-scheme="light"] { --s-text: color-mix(in srgb, var(--s-accent) 60%, #000); --badge-bg: #111214; --badge-fg: #fff; }
+  html:not([data-season]) .nd-season-only { display: none !important; }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement, c = false, th = "hanabi";
+    var st = null, en = null;
+    var ok = ['hatsuuri', 'sakura', 'hanabi', 'blackfriday', 'yearend', 'custom'], s = null;
+    var q = new URLSearchParams(location.search).get('theme');
+    try {
+      if (q === 'off') sessionStorage.removeItem('nd-season');
+      else if (q) sessionStorage.setItem('nd-season', q);
+      s = sessionStorage.getItem('nd-season');
+    } catch (e) { s = q && q !== 'off' ? q : null; }
+    if (s === 'on') s = th;
+    if (!s && c) {
+      var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); /* Japan date */
+      if ((!st || today >= st) && (!en || today <= en)) s = th;
+    }
+    if (ok.indexOf(s) > -1) h.dataset.season = s;
+  })();
+</script>
+<link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-base.css?v=86f08b27">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-sections.css?v=0374285f">
+  <link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-home.css?v=52ae19e8"><link rel="stylesheet" href="/neuraldsp-jp-preview/assets/nd-polish.css?v=17d14808"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script><script>window.ND_GLB={"qc":"/neuraldsp-jp-preview/assets/nd-qc.glb?v=957bbfe3","mini":"/neuraldsp-jp-preview/assets/nd-mini.glb?v=9b3062de","nano":"/neuraldsp-jp-preview/assets/nd-nano.glb?v=796d0312",env:"/neuraldsp-jp-preview/assets/nd-studio-rgbe.png?v=7376c00b"};</script>
+<script>
+    window.ndTheme = {
+      routes: { cart: "/neuraldsp-jp-preview/cart", cartAdd: "/neuraldsp-jp-preview/cart/add.js", root: "/neuraldsp-jp-preview/" },
+      strings: { addError: "カートに追加できませんでした。時間をおいて再度お試しください。" }
+    };
+  </script>
+  
+<!-- nd-manual-light (round 66) --></head>
+<body class="template-article"><div class="nd-strip nd-season-only" data-strip><div><b class="nd-strip__name" data-pv="label"></b>
+    <span class="nd-strip__text" data-pv="strip"></span></div></div><div class="nd-season-pick">
+    <label>テーマ（プレビュー）
+      <select data-season-pick>
+        <option value="off">オフ（通常）</option>
+        <option value="hatsuuri">初売り</option>
+        <option value="sakura">Sakura（新生活）</option>
+        <option value="hanabi">Hanabi（夏フェス）</option>
+        <option value="blackfriday">Black Friday</option>
+        <option value="yearend">年末</option>
+        <option value="custom">Campaign（カスタム）</option>
+      </select>
+    </label>
+  </div>
+  <style>.nd-sban__sample{position:absolute;top:12px;right:14px;z-index:2;padding:3px 8px;border-radius:4px;background:#fff;color:#0b0b0b;font-size:11px;font-weight:600;pointer-events:none}</style>
+  <script>
+    (function () {
+      /* preview only: sample strip/banner wording per theme so reviewers can see the layout (not real offers) */
+      var T = {
+        hatsuuri: ['初売り', '1/1 – 1/7', '初売り', '新しい一年を、新しいリグで。', '2027年1月1日 – 1月7日'],
+        sakura: ['新生活キャンペーン', '3/15 – 4/15', '新生活キャンペーン', '春から、はじめよう。', '3月15日 – 4月15日'],
+        hanabi: ['夏フェス', '8/1 – 8/31', '夏フェス', '夏のステージへ。', '8月1日 – 8月31日'],
+        blackfriday: ['BLACK FRIDAY', '11/27 – 12/1', 'BLACK FRIDAY', '年に一度のチャンス。', '11月27日 – 12月1日'],
+        yearend: ['年末キャンペーン', '12/15 – 12/31', '年末キャンペーン', '今年の締めくくりに。', '12月15日 – 12月31日'],
+        custom: ['クリエイター・ウィーク', '開催中', 'クリエイター・ウィーク', 'アーティストのリグを、そのまま。', '期間限定']
+      };
+      var h = document.documentElement, sel = document.querySelector('[data-season-pick]');
+      function fill(s) {
+        var t = T[s]; if (!t) return;
+        var map = { label: t[0], strip: t[1], eyebrow: t[2], heading: t[3], dates: t[4], button: 'キャンペーンを見る' };
+        document.querySelectorAll('[data-pv]').forEach(function (el) { if (map[el.dataset.pv] != null) el.textContent = map[el.dataset.pv]; });
+        /* example banners made from the product photos (GitHub preview only; never in the Shopify theme — designers supply the real ones) */
+        var media = document.querySelector('.nd-sban__media'), css = document.querySelector('link[href*="nd-base"]');
+        if (!media || !css || media.dataset.pv === s || media.querySelector('template')) return;
+        var base = css.href.replace(/nd-base[^\/]*$/, ''), vid = false;
+        media.innerHTML = ['d', 'm'].map(function (k) {
+          var src = base + 'nd-pv-ban-' + s + '-' + k + (vid ? '.mp4' : '.jpg') + '?v=61';
+          return vid ? '<video class="nd-sban__v nd-sban__' + k + '" src="' + src + '" autoplay muted loop playsinline></video>' : '<img class="nd-sban__' + k + '" src="' + src + '" alt="">';
+        }).join('') + '';
+        media.dataset.pv = s; media.parentNode.classList.remove('nd-sbg--one');
+      }
+      function set(s) {
+        if (s === 'off') { delete h.dataset.season; try { sessionStorage.removeItem('nd-season'); } catch (e) {} }
+        else { h.dataset.season = s; try { sessionStorage.setItem('nd-season', s); } catch (e) {} fill(s); }
+      }
+      sel.value = h.dataset.season || 'off';
+      document.addEventListener('DOMContentLoaded', function () { if (h.dataset.season) fill(h.dataset.season); });
+      sel.addEventListener('change', function () { set(sel.value); });
+    })();
+  </script><div class="nd-colorbar" role="group" aria-label="サイトの色">
+      <span class="nd-colorbar__label" aria-hidden="true">カラー</span>
+      <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="ダーク" title="ダーク"><i aria-hidden="true"></i></button>
+      <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="ホワイト" title="ホワイト"><i aria-hidden="true"></i></button>
+    </div>
+    <script>(function(){var h=document.documentElement,b=document.querySelectorAll('[data-scheme-set]');function sync(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.schemeSet===h.dataset.scheme)})}b.forEach(function(x){x.addEventListener('click',function(){h.dataset.scheme=x.dataset.schemeSet;try{if(h.dataset.campaign==='live')sessionStorage.setItem('nd-scheme-c',x.dataset.schemeSet);else localStorage.setItem('nd-scheme',x.dataset.schemeSet)}catch(e){}sync();document.dispatchEvent(new CustomEvent('nd:scheme'))})});sync()})();</script><a class="visually-hidden" href="#MainContent">本文へスキップ</a>
+  <div id="shopify-section-header" class="shopify-section"><header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/neuraldsp-jp-preview/" aria-label="Neural DSP 日本公式オンラインストア"><img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26"></a>
+
+    <nav class="nav" aria-label="メインメニュー"><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-hw" data-mega-trigger>ハードウェア <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-hw" style="--n: 3"><a href="/neuraldsp-jp-preview/products/quad-cortex"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex</strong><span><span class="yen">¥279,000</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini</strong><span><span class="yen">¥219,000</span></span></a><a href="/neuraldsp-jp-preview/products/nano-cortex"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"><strong>Nano Cortex</strong><span><span class="yen">¥89,800</span></span></a></div>
+            </div><div class="nav__item" >
+              <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-acc" data-mega-trigger>アクセサリー <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><div class="mega mega--list" id="Mega-acc" style="--n: 3"><a href="/neuraldsp-jp-preview/products/gig-case"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"><strong>Gig Case</strong><span><span class="yen">¥19,900</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=38eb8ddd" alt="" width="240" height="150" loading="lazy"><strong>Quad Cortex mini 用電源アダプター（PSU）</strong><span><span class="yen">¥4,950</span></span></a></div>
+            </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle" >Plugin</a><a href="/neuraldsp-jp-preview/pages/shopping-guide" >サポート</a></nav>
+
+    <div class="header-icons">
+      <a class="icon-btn hide-sm" href="/neuraldsp-jp-preview/search" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a><a class="icon-btn hide-sm header-login" href="https://neuraldsp.jp/account"><span class="header-login__label">ログイン</span></a><a class="icon-btn header-cart" href="/neuraldsp-jp-preview/cart" aria-label="カート">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="header-cart__count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="MobileNav" data-menu-toggle><span class="menu-toggle__open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="menu-toggle__close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="MobileNav" aria-label="モバイルメニュー"><div class="mobile-nav__section">
+          <p class="mobile-nav__label">ハードウェア</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/quad-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 1" src="/neuraldsp-jp-preview/assets/qc-photo-1.webp?v=dacf46d1" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex</strong><small><span class="yen">¥279,000</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.79" src="/neuraldsp-jp-preview/assets/mini-photo-2.webp?v=72fac54b" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini</strong><small><span class="yen">¥219,000</span></small></a><a href="/neuraldsp-jp-preview/products/nano-cortex">
+              <span class="mobile-nav__thumb"><img class="nd-cutout nd-scaled" style="--s: 0.5" src="/neuraldsp-jp-preview/assets/nano-photo-1.webp?v=82ed4b37" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Nano Cortex</strong><small><span class="yen">¥89,800</span></small></a></div>
+        </div><div class="mobile-nav__section">
+          <p class="mobile-nav__label">アクセサリー</p>
+          <div class="mobile-nav__products"><a href="/neuraldsp-jp-preview/products/gig-case">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/gigcase-hq-front45.webp?v=8eb77177" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Gig Case</strong><small><span class="yen">¥19,900</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/psu-hero.webp?v=5ef8cc58" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a><a href="/neuraldsp-jp-preview/products/quad-cortex-mini-psu">
+              <span class="mobile-nav__thumb"><img class="nd-cutout" src="/neuraldsp-jp-preview/assets/minipsu-photo-1.webp?v=38eb8ddd" alt="" width="240" height="150" loading="lazy"></span>
+              <strong>Quad Cortex mini 用電源アダプター（PSU）</strong><small><span class="yen">¥4,950</span></small></a></div>
+        </div><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Plugin <span>→</span></a><a href="/neuraldsp-jp-preview/pages/shopping-guide">サポート <span>→</span></a><a href="/neuraldsp-jp-preview/search">検索 <span>→</span></a><a href="https://neuraldsp.jp/account">ログイン <span>→</span></a></nav>
+
+
+</div>
+  <main id="MainContent" role="main" tabindex="-1">
+    <div id="shopify-section-main" class="shopify-section"><article class="nd-article">
+  <header class="nd-page-head"><div class="container">
+    <p class="crumbs"><a href="/neuraldsp-jp-preview/blogs/news">Latest News</a></p>
+    <h1>CorOS／Quad Cortex Control 4.2.0 リリース：18種の無料バーチャルデバイスを追加、MIDIコントロールも拡張</h1>
+    <time datetime="2026-12-18">2026.12.18</time>
+  </div></header><div class="container nd-article__hero"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-QC-family-420-2400.png?v=1797576337&width=2000" alt="CorOS／Quad Cortex Control 4.2.0 リリース：18種の無料バーチャルデバイスを追加、MIDIコントロールも拡張" loading="lazy"></div><section class="nd-html nd-html--narrow"><div class="container"><div class="nd-prose nd-prose--table"><p><meta charset="utf-8"></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-QC-family-420-2400.png?v=1797576337" alt=""></p>
+<p dir="ltr">Quad CortexとQuad Cortex miniに、ギターアンプ4機種、Drawbar Organ Synth、新しいピッチ系・リバーブ系エフェクト、刷新されたメインメニューが加わりました。</p>
+<p dir="ltr">Neural DSPは、CorOS 4.2.0およびQuad Cortex Control 4.2.0をリリースしました。今回のアップデートでは、<a href="https://neuraldsp.jp/products/quad-cortex">Quad Cortex</a>と<a href="https://neuraldsp.jp/products/quad-cortex-mini">Quad Cortex mini</a>に18種の無料バーチャルデバイスを追加しました。あわせて、本体と対応ハードウェア／ソフトウェアとのMIDIコントロールを拡張し、ショートカットをカスタマイズできるフルスクリーンのメインメニューも導入しています。</p>
+<p dir="ltr">「私たちは常に、ミュージシャンが今お持ちのハードウェアで、より自由に音楽を創れる方法を探しています」と、Neural DSPのCPO兼共同創業者、Francisco Cresp（フランシスコ・クレスプ）は語ります。「CorOS 4.2.0では、従来のギターやベースの枠を超える新しいサウンドを追加しました。Quad Cortexをリグ全体とどう連携させるかも、より細かくコントロールできます。さらに、毎日使うツールにもすばやくアクセスできるようになりました。」</p>
+<p dir="ltr"><strong>18種の新バーチャルデバイス</strong></p>
+<p dir="ltr">新しいギターアンプには、Rockman X100®にインスパイアされた「Rocklad 100」と、Fender® Tweed Deluxe® '57にインスパイアされた「US DLX Tweed 57」が登場します。さらに、Cornford® Hellcat®にインスパイアされた「Corn Vixen」と、Fender® Bassman Tweed®にインスパイアされた「US Tweed Basslad Reissue」もラインナップに加わりました。</p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Rocklad_100_QC.jpg?v=1797393129" alt=""></p>
+<p dir="ltr"><span>「Drawbar </span><span>Organ Synth」は、Neural </span><span>DSP独自の技術でギターの信号をオルガンサウンドに変換</span><span>します。インタラクティブなドローバーで倍音を個</span><span>別に調整でき、ロータリースピーカーのシミュレー</span><span>ションも内蔵しています。新しいピッチ系・リバーブ系エフェクトも2</span><span>つ登場しました。4つのオクターブボイスを組み合わせた</span><span>「Poly Octaver Ensemble」</span><span>と、個別にピッチシフトした2つのレイヤーを加え</span><span>る「Harmony Reverb」です。Harmony </span><span>Reverbは、選択したキーとスケールに追従させ</span><span>ることもできます。「Cielo (ST)」は、</span><span>Strymon® BigSky®のCloudモ</span><span>ードにインスパイアされた、空間的な広がりのあるリバー</span><span>ブです。</span></p>
+<p dir="ltr"><span><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Drawbar_Organ_Synth_QC.png?v=1797393131" alt="" width="318" height="191">  <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Harmony_Reverb_QC.png?v=1797393131" alt="" width="317" height="190"></span></p>
+<p dir="ltr"><span>CorOS 4.2.0では、ベース専用に設計された4</span><span>種のエフェクト（モディファイドコーラス、ファズ</span><span>、オートワウ、9バンドグラフィックEQ）も追加</span><span>されました。そのほか、アナログスタイルのコーラス／ビブラート</span><span>デバイスと、4種のコンプレッサーおよびAdapt</span><span>ive Gateのステレオサイドチェイン版も加</span><span>わっています。</span></p>
+<p dir="ltr"><span><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Bass_Auto_Wah_QC.png?v=1797393132" alt="" width="228" height="137"> <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Chief_CE2_Bass_Mod_QC.png?v=1797393131" alt="" width="228" height="137"></span><span> <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Soviet_Fuzz_Mod_QC.png?v=1797393131" alt="" width="229" height="137"></span></p>
+<p dir="ltr"><strong><span>MIDIコントロールの拡張</span></strong></p>
+<p dir="ltr"><span>CorOS 4.2.0により、Quad CortexとQuad</span><span> Cortex miniを外部のMIDI対応ハードウ</span><span>ェアやソフトウェアと、より柔軟に連携できるよう</span><span>になりました。</span></p>
+<p dir="ltr"><span>外部MIDIコントローラーか</span><span>ら、プリセットの送り／戻しと、Looper X </span><span>Parameter Editorの開閉ができるように</span><span>なりました。Gridの全4列で、Input </span><span>Gateのバイパス、バーチャルデバイスのバイパ</span><span>ス、Output Mute、Output Soloも個別</span><span>にコントロールできます。新しいリレーティブMI</span><span>DI CCメッセージタイプにより、フットスイッ</span><span>チのロータリーエンコーダーで、Neural </span><span>DSPプラグインを含む対応ハードウェア／ソフトウェア</span><span>のパラメーターを操作できます。エンコーダーアク</span><span>セラレーションにも対応し、すばやく回すと値を大</span><span>きく変えられます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/CorOS_420_Preset_CC.png?v=1797393129" alt=""></p>
+<p dir="ltr"><span>さらに、</span><span>DAWに直接ドラッグできるMIDIクリップ集も</span><span>用意しました。プリセットやシーンの切り替え、個別デバイ</span><span>スのオン／オフなどを、コマンドを一から組まずに</span><span>自動化できます。</span></p>
+<p dir="ltr"><strong><span>メインメニューの刷新とワークフローの改善</span></strong></p>
+<p dir="ltr"><span>新しいメインメニューはフルスクリーン表示</span><span>になり、設定項目がわかりやすいカテゴリーに整理</span><span>されました。よく使う項目は最大9つまでショート</span><span>カットとして固定でき、最後に開いたカテゴリーも</span><span>記憶されます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Full_Screen_Settings_1.png?v=1797393131" alt=""></p>
+<p dir="ltr"><span>CorOS 4.2.0ではさらに、Transparent </span><span>Blendがステレオ入力に対応しました。また、4種あ</span><span>ったUS Tweed Bassladのバリエー</span><span>ションは、4つのモードを切り替えられる1つの「</span><span>US Tweed Basslad Reissue」</span><span>デバイスに統合されました。旧バージョンのDev</span><span>ice Presetsは引き続きご利用いただけ</span><span>ます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/US_Tweed_Basslad_Reissue_1_QC.png?v=1797393132" alt=""></p>
+<p dir="ltr"><strong><span>Quad Cortex Control 4.2.0の新機能</span></strong></p>
+<p dir="ltr"><span>デスクトップアプリケーショ</span><span>ン「Cortex Control」は「Quad</span><span> Cortex Control」に名称を変更しました。アイコ</span><span>ンも、Quad Cortex本体のデザインをモチ</span><span>ーフにした新しいものになっています。</span></p>
+<p dir="ltr"><span>Quad Cortex Control </span><span>4.2.0は、CorOS 4.2.0で拡張されたMIDI機</span><span>能に対応しています。プリセットナビゲーション、G</span><span>ridとLooper Xのコントロール、新しい</span><span>リレーティブMIDI CCメッセージタイプなど</span><span>が使えます。I/O SettingsからMIDIポートの</span><span>パラメーターを直接設定できるようになり、整理さ</span><span>れたMIDI Settingsメニューで入出力</span><span>オプションも見つけやすくなりました。</span></p>
+<p dir="ltr"><strong><span>提供情報</span></strong></p>
+<p dir="ltr"><span>CorOS 4.2.0とQuad </span><span>Cortex Control 4.2.0は現在ご</span><span>利用いただけます。あわせて、Quad </span><span>Cortex／Quad Cortex mini用のWindows®ドライバー バージョン6.14.0もリリースされました。両デバイス向けの改善と修正が含まれています。本体のアップデートと、最新のデスクトップインストーラーおよびWindowsドライバーのダウンロードは、</span><a href="https://neuraldsp.com/downloads"><span>Neural DSPダウンロードページ（グローバルサイト）</span></a><span>から行えます。</span></p></div></div></section>
+  <div class="container nd-article__back"><a class="link-arrow" href="/neuraldsp-jp-preview/blogs/news">一覧に戻る <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+</article>
+
+</div>
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="/neuraldsp-jp-preview/">
+          <img src="https://neuraldsp.jp/cdn/shop/files/full_white.png?v=1768447326&width=320" alt="Neural DSP 日本公式オンラインストア" width="85" height="26" loading="lazy">
+          <span class="logo__region">JAPAN</span>
+        </a></div><div >
+          <h4>製品</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/products/nano-cortex">Nano Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex">Quad Cortex</a></li><li><a href="/neuraldsp-jp-preview/products/quad-cortex-mini">Quad Cortex mini</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-and-plugin-bundle">Quad Cortex + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-plugin">Quad Cortex mini + Plugin</a></li><li><a href="/neuraldsp-jp-preview/pages/accessory">Accessory</a></li></ul>
+        </div><div >
+          <h4>サポート</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-manual">Quad Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/quad-cortex-mini-manual">Quad Cortex mini マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/nano-cortex-manual">Nano Cortex マニュアル</a></li><li><a href="/neuraldsp-jp-preview/pages/shopping-guide">お買い物ガイド</a></li><li><a href="/neuraldsp-jp-preview/pages/support-qc-faq">Quad Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support-nano-faq">Nano Cortex® F.A.Q.</a></li><li><a href="/neuraldsp-jp-preview/pages/support#troubleshooting">トラブルシューティング</a></li><li><a href="/neuraldsp-jp-preview/pages/contact">お問い合わせ</a></li></ul>
+        </div><div >
+          <h4>法的事項</h4>
+          <ul><li><a href="/neuraldsp-jp-preview/pages/terms-of-service">利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/hardware-warranty-policy">保証ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/refund-policy">返金ポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/terms-of-use-cortex-cloud">Cortex Cloud 利用規約</a></li><li><a href="/neuraldsp-jp-preview/pages/privacy-policy">プライバシーポリシー</a></li><li><a href="/neuraldsp-jp-preview/pages/legal-notice">特定商取引法に基づく表記</a></li></ul>
+        </div></div>
+
+    <div class="site-footer__bottom">
+      <div class="social"><a class="icon-btn" href="https://x.com/NeuraldspJapan" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.5z"/></svg></a><a class="icon-btn" href="https://www.youtube.com/channel/UCjLErxPQl71bralJAH8K_9w" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a><a class="icon-btn" href="https://lin.ee/Ayk4amH7" aria-label="LINE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.5 14.2 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.4H6.3c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2 -.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a></div><ul class="payment-icons" aria-label="お支払い方法"><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">VISA</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="master"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1a1a1a" text-anchor="middle">Mastercard</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="american_express"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">AMEX</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="jcb"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">JCB</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="apple_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">Pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="google_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">G Pay</text></svg></li><li><svg viewBox="0 0 38 24" width="38" height="24" role="img" aria-label="shopify_pay"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d9d9d9"/><text x="19" y="15.5" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1a1a1a" text-anchor="middle">shop</text></svg></li></ul><span class="site-footer__copy">© 2026 Neural DSP 日本公式オンラインストア, All rights reserved.</span>
+    </div><p class="site-footer__legal">Neural DSP®, Neural Capture®, Capture®, Quad Cortex®, Archetype®, Algorithmically Perfect®, and Nameless® are registered trademarks of Neural DSP Technologies Oy.</p></div>
+</footer>
+
+
+</div>
+  <script type="module" src="/neuraldsp-jp-preview/assets/core.js?v=1470903f"></script>
+  <script type="module" src="/neuraldsp-jp-preview/assets/nd-jabreak.js?v=3aefb38b"></script>
+<!-- nd-wordmark (round 64) -->
+<script>(function(){var re=/^quad\s*cortex\s*mini$/i,sel=".display,.buy__title,.nd-hero__title,.headline-en,.chapter__title,h1,h2";document.querySelectorAll(sel).forEach(function(el){if(el.querySelector("img,svg")||!re.test(el.textContent.replace(/\s+/g," ").trim()))return;el.innerHTML="Quad Cortex <b>mini</b>";el.classList.add("nd-wm");});})();</script>
+<!-- nd-mini-lowercase (round 65) -->
+<script>(function(){var re=/\bmini\b/i;document.querySelectorAll("body *:not(script):not(style):not(.nd-wm)").forEach(function(el){var tt=getComputedStyle(el).textTransform;if(tt!=="uppercase"&&tt!=="capitalize")return;[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType!==3||!re.test(n.data))return;var f=document.createDocumentFragment();n.data.split(/(\bmini\b)/i).forEach(function(s){if(!s)return;if(re.test(s)&&s.length===4){var sp=document.createElement("span");sp.className="nd-lc";sp.textContent="mini";f.appendChild(sp);}else f.appendChild(document.createTextNode(s));});el.replaceChild(f,n);});});})();</script>
+</body>
+</html>

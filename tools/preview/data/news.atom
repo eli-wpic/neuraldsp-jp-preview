@@ -4,10 +4,83 @@
   <link rel="alternate" type="text/html" href="https://neuraldsp.jp/blogs/news"/>
   <link rel="self" type="application/atom+xml" href="https://neuraldsp.jp/blogs/news.atom"/>
   <title>Neural DSP 日本公式オンラインストア - news</title>
-  <updated>2026-11-27T16:00:00+09:00</updated>
+  <updated>2026-12-18T16:59:48+09:00</updated>
   <author>
     <name>Neural DSP 日本公式オンラインストア</name>
   </author>
+  <entry>
+    <id>https://neuraldsp.jp/blogs/news/coros-quad-cortex-control-4-2-0</id>
+    <published>2026-12-18T16:59:48+09:00</published>
+    <updated>2026-12-18T17:02:09+09:00</updated>
+    <link rel="alternate" type="text/html" href="https://neuraldsp.jp/blogs/news/coros-quad-cortex-control-4-2-0"/>
+    <title>CorOS／Quad Cortex Control 4.2.0 リリース：18種の無料バーチャルデバイスを追加、MIDIコントロールも拡張</title>
+    <author>
+      <name>NeuralDSP WPIC</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p><meta charset="utf-8"></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Neural-DSP-QC-family-420-2400.png?v=1797576337" alt=""></p>
+<p dir="ltr">Quad CortexとQuad Cortex miniに、ギターアンプ4機種、Drawbar Organ Synth、新しいピッチ系・リバーブ系エフェクト、刷新されたメインメニューが加わりました。</p>
+<p dir="ltr">Neural DSPは、CorOS 4.2.0およびQuad Cortex Control 4.2.0をリリースしました。今回のアップデートでは、<a href="https://neuraldsp.jp/products/quad-cortex">Quad Cortex</a>と<a href="https://neuraldsp.jp/products/quad-cortex-mini">Quad Cortex mini</a>に18種の無料バーチャルデバイスを追加しました。あわせて、本体と対応ハードウェア／ソフトウェアとのMIDIコントロールを拡張し、ショートカットをカスタマイズできるフルスクリーンのメインメニューも導入しています。</p>
+<p dir="ltr">「私たちは常に、ミュージシャンが今お持ちのハードウェアで、より自由に音楽を創れる方法を探しています」と、Neural DSPのCPO兼共同創業者、Francisco Cresp（フランシスコ・クレスプ）は語ります。「CorOS 4.2.0では、従来のギターやベースの枠を超える新しいサウンドを追加しました。Quad Cortexをリグ全体とどう連携させるかも、より細かくコントロールできます。さらに、毎日使うツールにもすばやくアクセスできるようになりました。」</p>
+<p dir="ltr"><strong>18種の新バーチャルデバイス</strong></p>
+<p dir="ltr">新しいギターアンプには、Rockman X100®にインスパイアされた「Rocklad 100」と、Fender® Tweed Deluxe® '57にインスパイアされた「US DLX Tweed 57」が登場します。さらに、Cornford® Hellcat®にインスパイアされた「Corn Vixen」と、Fender® Bassman Tweed®にインスパイアされた「US Tweed Basslad Reissue」もラインナップに加わりました。</p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Rocklad_100_QC.jpg?v=1797393129" alt=""></p>
+<p dir="ltr"><span>「Drawbar </span><span>Organ Synth」は、Neural </span><span>DSP独自の技術でギターの信号をオルガンサウンドに変換</span><span>します。インタラクティブなドローバーで倍音を個</span><span>別に調整でき、ロータリースピーカーのシミュレー</span><span>ションも内蔵しています。新しいピッチ系・リバーブ系エフェクトも2</span><span>つ登場しました。4つのオクターブボイスを組み合わせた</span><span>「Poly Octaver Ensemble」</span><span>と、個別にピッチシフトした2つのレイヤーを加え</span><span>る「Harmony Reverb」です。Harmony </span><span>Reverbは、選択したキーとスケールに追従させ</span><span>ることもできます。「Cielo (ST)」は、</span><span>Strymon® BigSky®のCloudモ</span><span>ードにインスパイアされた、空間的な広がりのあるリバー</span><span>ブです。</span></p>
+<p dir="ltr"><span><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Drawbar_Organ_Synth_QC.png?v=1797393131" alt="" width="318" height="191">  <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Harmony_Reverb_QC.png?v=1797393131" alt="" width="317" height="190"></span></p>
+<p dir="ltr"><span>CorOS 4.2.0では、ベース専用に設計された4</span><span>種のエフェクト（モディファイドコーラス、ファズ</span><span>、オートワウ、9バンドグラフィックEQ）も追加</span><span>されました。そのほか、アナログスタイルのコーラス／ビブラート</span><span>デバイスと、4種のコンプレッサーおよびAdapt</span><span>ive Gateのステレオサイドチェイン版も加</span><span>わっています。</span></p>
+<p dir="ltr"><span><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Bass_Auto_Wah_QC.png?v=1797393132" alt="" width="228" height="137"> <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Chief_CE2_Bass_Mod_QC.png?v=1797393131" alt="" width="228" height="137"></span><span> <img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Soviet_Fuzz_Mod_QC.png?v=1797393131" alt="" width="229" height="137"></span></p>
+<p dir="ltr"><strong><span>MIDIコントロールの拡張</span></strong></p>
+<p dir="ltr"><span>CorOS 4.2.0により、Quad CortexとQuad</span><span> Cortex miniを外部のMIDI対応ハードウ</span><span>ェアやソフトウェアと、より柔軟に連携できるよう</span><span>になりました。</span></p>
+<p dir="ltr"><span>外部MIDIコントローラーか</span><span>ら、プリセットの送り／戻しと、Looper X </span><span>Parameter Editorの開閉ができるように</span><span>なりました。Gridの全4列で、Input </span><span>Gateのバイパス、バーチャルデバイスのバイパ</span><span>ス、Output Mute、Output Soloも個別</span><span>にコントロールできます。新しいリレーティブMI</span><span>DI CCメッセージタイプにより、フットスイッ</span><span>チのロータリーエンコーダーで、Neural </span><span>DSPプラグインを含む対応ハードウェア／ソフトウェア</span><span>のパラメーターを操作できます。エンコーダーアク</span><span>セラレーションにも対応し、すばやく回すと値を大</span><span>きく変えられます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/CorOS_420_Preset_CC.png?v=1797393129" alt=""></p>
+<p dir="ltr"><span>さらに、</span><span>DAWに直接ドラッグできるMIDIクリップ集も</span><span>用意しました。プリセットやシーンの切り替え、個別デバイ</span><span>スのオン／オフなどを、コマンドを一から組まずに</span><span>自動化できます。</span></p>
+<p dir="ltr"><strong><span>メインメニューの刷新とワークフローの改善</span></strong></p>
+<p dir="ltr"><span>新しいメインメニューはフルスクリーン表示</span><span>になり、設定項目がわかりやすいカテゴリーに整理</span><span>されました。よく使う項目は最大9つまでショート</span><span>カットとして固定でき、最後に開いたカテゴリーも</span><span>記憶されます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Full_Screen_Settings_1.png?v=1797393131" alt=""></p>
+<p dir="ltr"><span>CorOS 4.2.0ではさらに、Transparent </span><span>Blendがステレオ入力に対応しました。また、4種あ</span><span>ったUS Tweed Bassladのバリエー</span><span>ションは、4つのモードを切り替えられる1つの「</span><span>US Tweed Basslad Reissue」</span><span>デバイスに統合されました。旧バージョンのDev</span><span>ice Presetsは引き続きご利用いただけ</span><span>ます。</span></p>
+<p dir="ltr"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/US_Tweed_Basslad_Reissue_1_QC.png?v=1797393132" alt=""></p>
+<p dir="ltr"><strong><span>Quad Cortex Control 4.2.0の新機能</span></strong></p>
+<p dir="ltr"><span>デスクトップアプリケーショ</span><span>ン「Cortex Control」は「Quad</span><span> Cortex Control」に名称を変更しました。アイコ</span><span>ンも、Quad Cortex本体のデザインをモチ</span><span>ーフにした新しいものになっています。</span></p>
+<p dir="ltr"><span>Quad Cortex Control </span><span>4.2.0は、CorOS 4.2.0で拡張されたMIDI機</span><span>能に対応しています。プリセットナビゲーション、G</span><span>ridとLooper Xのコントロール、新しい</span><span>リレーティブMIDI CCメッセージタイプなど</span><span>が使えます。I/O SettingsからMIDIポートの</span><span>パラメーターを直接設定できるようになり、整理さ</span><span>れたMIDI Settingsメニューで入出力</span><span>オプションも見つけやすくなりました。</span></p>
+<p dir="ltr"><strong><span>提供情報</span></strong></p>
+<p dir="ltr"><span>CorOS 4.2.0とQuad </span><span>Cortex Control 4.2.0は現在ご</span><span>利用いただけます。あわせて、Quad </span><span>Cortex／Quad Cortex mini用のWindows®ドライバー バージョン6.14.0もリリースされました。両デバイス向けの改善と修正が含まれています。本体のアップデートと、最新のデスクトップインストーラーおよびWindowsドライバーのダウンロードは、</span><a href="https://neuraldsp.com/downloads"><span>Neural DSPダウンロードページ（グローバルサイト）</span></a><span>から行えます。</span></p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://neuraldsp.jp/blogs/news/introducing-mesa-boogie-mark-iic-suite-x</id>
+    <published>2026-12-16T16:56:17+09:00</published>
+    <updated>2026-12-16T16:58:12+09:00</updated>
+    <link rel="alternate" type="text/html" href="https://neuraldsp.jp/blogs/news/introducing-mesa-boogie-mark-iic-suite-x"/>
+    <title>Mesa Boogie Mark IIC+ Suite X リリース：ビジュアル刷新とグローバル機能の拡充</title>
+    <author>
+      <name>NeuralDSP WPIC</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p><meta charset="utf-8"><img src="https://cdn.shopify.com/s/files/1/0747/8109/8202/files/Product_Card.png?v=1797387817" alt=""></p>
+<p dir="ltr"><strong>Mesa Boogie Mark IIC+ Suite X リリース：ビジュアル刷新とグローバル機能の拡充</strong></p>
+<p dir="ltr">Xアップデートで、プリセットの検索と整理、主要な設定の保持、編集のやり直しがより簡単になりました。トーン作りにこれまで以上に集中できます。</p>
+<p dir="ltr">Neural DSPは、Mesa Boogie Mark IIC+と希少なファクトリーモディファイ版Mark IIC++を再現したプラグインのアップデート「<a href="https://neuraldsp.com/plugins/mesa-boogie-mark-iic-suite">Mesa Boogie Mark IIC+ Suite X</a>」をリリースしました。ビジュアルを刷新し、Global Lock、Preset Explorer、Tooltips、Undo/Redoの4つのグローバル機能を新たに搭載しています。プリセットライブラリの検索、好みの設定を保ったままのサウンド切り替え、試行錯誤中の変更のすばやい取り消しができるようになりました。</p>
+<p dir="ltr">「Mark IIC+の最大の魅力は、ハイゲインでも細部までしっかり聴こえることです。コードを弾けば一音一音が聴き分けられ、単音では歌うようなサステインが得られます」と、Neural DSPのプラグイン担当プロダクトマネージャー、François Barrillon（フランソワ・バリヨン）は語ります。「今回のXアップデートでは、その幅広いサウンドをもっと気軽に探求できるようにしたいと考えました。インプットやトランスポーズの設定を固定したままプリセットを聴き比べ、ゲインやEQを変えてみても、すぐに元のサウンドに戻れます。」</p>
+<p dir="ltr"><strong>新機能</strong></p>
+<ul dir="ltr">
+<li>
+<strong>ビジュアルの刷新</strong>：プラグインのインターフェースデザインを一新</li>
+<li>
+<strong>Global Lock</strong>：プリセットを切り替えても、インプット、ゲート、トランスポーズ、ダブラー、アウトプットの設定を保持</li>
+<li>
+<strong>Preset Explorer</strong>：専用の左パネルでプリセットフォルダーを整理。検索、カスタムタグ、お気に入り、最近使ったプリセットへのクイックアクセスに対応</li>
+<li>
+<strong>Tooltips</strong>：パラメーターにカーソルを合わせると、画面下部のユーティリティバーに簡単な説明を表示</li>
+<li>
+<strong>Undo/Redo</strong>：編集履歴を記録し、トーンを追い込みながら変更の取り消しややり直しが可能</li>
+</ul>
+<p dir="ltr">本プラグインは、クリアなリズムトーンから倍音豊かで緻密なリードサウンドまで、Mark IIC+の幅広いサウンドを再現しています。Mark IIC++モデルは、ゲインを加えて低域を引き締める希少なファクトリーモディファイを再現しました。どちらのモデルにも、Mesa Boogieのキャビネットシミュレーションと、アンプの前段・後段で使える多彩なエフェクトを搭載しています。</p>
+<p dir="ltr"><strong>価格・提供情報</strong></p>
+<p dir="ltr">Mesa Boogie Mark IIC+ Suiteをお持ちの方は、無料でアップデートいただけます。リリースを記念して、Neural DSPのグローバル公式サイトでは、<strong>12月28日（月）午前6:59（日本時間）まで30%オフ</strong>でご購入いただけます。</p>
+<p dir="ltr">詳細、ご購入、14日間無料トライアルのダウンロードは<a href="https://neuraldsp.com/plugins/mesa-boogie-mark-iic-suite">こちら</a>。</p>]]>
+    </content>
+  </entry>
   <entry>
     <id>https://neuraldsp.jp/blogs/news/limited-edition-black-on-black-quad-cortex-and-nano-cortex-now-available</id>
     <published>2026-11-27T16:00:00+09:00</published>

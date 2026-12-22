@@ -150,3 +150,5 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - `tools/make_2d_theme.py` → `neuraldsp-jp-theme-2d/` + `neuraldsp-jp-theme-2d.zip` (main theme with the setting on 2D). `tools/build_preview_2d.sh` → GitHub /neuraldsp-jp-preview/2d/.
 - The main theme (default 3D) is unchanged in behaviour.
 - 74b: 2D hero uses only the retail photos (front → screen → footswitches → I/O → buy), sized per device and to real relative size (QC 1, mini 0.79, Nano 0.5); no overlap with copy at 390/820/1440/2000.
+- 74c: 2D hero photo starts 64px after the copy column on every desktop width (aligned to the 1280px page); ending card (04) = front photo for all three units.
+- Preview blog refreshed from the live feed: adds "CorOS／Quad Cortex Control 4.2.0 リリース" and "MESA/Boogie Mark IIC+ Suite X". Preview renderer now strips the feed's CDATA wrapper (a stray "]]>" showed at the end of every preview article; the live store was not affected).

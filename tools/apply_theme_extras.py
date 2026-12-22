@@ -2749,10 +2749,10 @@ import shutil as _sh74, subprocess as _sp74
 _R74 = Path(__file__).resolve().parent / 'rounds'
 _sh74.copyfile(_R74 / 'assets-74/nd-hero-2d.js', THEME / 'assets/nd-hero-2d.js')
 # only Neural's retail photos (Quad Cortext Photos / Quad Cortex Mini / Nano Cortex Retail folders = assets/*-photo-N.webp);
-# chapters walk round the unit: front → screen → footswitches → I/O → buy
-_SHOTS74 = {'qc': 'qc-photo-1-hero qc-photo-2 qc-photo-3 qc-photo-4 qc-photo-5',
-            'mini': 'mini-photo-2-hero mini-photo-2 mini-photo-1 mini-photo-3 mini-photo-4',
-            'nano': 'nano-photo-1-hero nano-photo-1 nano-photo-3 nano-photo-2 nano-photo-5'}
+# chapters walk round the unit: front → screen → footswitches → I/O → buy (front again)
+_SHOTS74 = {'qc': 'qc-photo-1-hero qc-photo-2 qc-photo-3 qc-photo-4 qc-photo-1',
+            'mini': 'mini-photo-2-hero mini-photo-2 mini-photo-1 mini-photo-3 mini-photo-2',
+            'nano': 'nano-photo-1-hero nano-photo-1 nano-photo-3 nano-photo-2 nano-photo-1'}
 _SCALE74 = {'qc': '1', 'mini': '0.79', 'nano': '0.5'}  # real relative size, same as the hero dock
 def _dim74(f):
     o = _sp74.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',

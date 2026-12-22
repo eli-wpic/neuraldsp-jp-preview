@@ -46,7 +46,7 @@ const unesc = (t) => String(t || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 const atom = fs.readFileSync(path.join(DATA, 'news.atom'), 'utf8');
 const articles = [...atom.matchAll(/<entry>[\s\S]*?<\/entry>/g)].map((m) => {
   const e = m[0];
-  const content = unesc((e.match(/<content[^>]*>([\s\S]*?)<\/content>/) || [])[1]);
+  const content = unesc((e.match(/<content[^>]*>([\s\S]*?)<\/content>/) || [])[1]).replace(/^\s*<!\[CDATA\[/, '').replace(/\]\]>\s*$/, ''); // feed bodies are CDATA-wrapped
   const img = (content.match(/<img[^>]*src="([^"]+)"/) || [])[1];
   const live = (e.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '';
   const handle = decodeURIComponent(live.split('/').pop());
