@@ -2862,3 +2862,91 @@ if 'nd-hero-price' not in _t:
     assert _a in _t
     _q.write_text(_t.replace(_a, "      {%- if s.show_buy and buy_product != blank -%}\n        <p class=\"price nd-hero-price\">{% render 'nd-price', price: buy_product.price, compare: buy_product.compare_at_price %} <small>税込</small></p>\n        <button class=\"btn btn--primary\"", 1))
 print('round 77c ok')
+
+# ---- round 78: 2D brief phase 2 (pacing, long-page jumps, store pages) ----
+import json as _j78, re as _re78
+def _block78(path, mark, body):
+    t = path.read_text(); m, e = '/* round 78: ' + mark + ' */', '/* end round 78 ' + mark + ' */'
+    if m in t: t = t[:t.index(m)] + t[t.index(e) + len(e):].lstrip('\n')
+    path.write_text(t.rstrip('\n') + '\n' + m + '\n' + body.strip() + '\n' + e + '\n')
+_block78(THEME / 'assets/nd-qc3d.css', '2D pacing', (_R / 'r78.css').read_text())
+_block78(THEME / 'assets/nd-sections.css', 'store pages', (_R / 'r78-site.css').read_text())
+for _n in ('nd-jump.js', 'nd-plugins-all.js'):
+    _sh74.copyfile(_R / 'assets-78' / _n, THEME / 'assets' / _n)
+
+def _edit78(rel, old, new, marker):
+    p = THEME / rel; t = p.read_text()
+    if marker in t: return
+    assert old in t, (rel, old[:60])
+    p.write_text(t.replace(old, new, 1))
+
+# jump links on long product pages
+_edit78('sections/main-product.liquid', '{% schema %}', "<script src=\"{{ 'nd-jump.js' | asset_url }}\" defer></script>\n{% schema %}", 'nd-jump.js')
+# cart: message and action as one spaced group
+_edit78('sections/main-cart.liquid', "      <p>{{ 'cart.empty' | t }}</p>\n      <a class=\"btn btn--primary\" href=\"{{ routes.all_products_collection_url }}\">{{ 'cart.continue' | t }}</a>",
+        "      <div class=\"nd-cart-empty\"><p>{{ 'cart.empty' | t }}</p>\n      <a class=\"btn btn--primary\" href=\"{{ routes.all_products_collection_url }}\">{{ 'cart.continue' | t }}</a></div>", 'nd-cart-empty')
+# article: lead image once when the body already opens with the same file; hide inline images that no longer exist
+_edit78('sections/main-article.liquid', "  {%- if article.image -%}<div class=\"container nd-article__hero\">",
+        "  {%- assign hero_file = article.image.src | split: '/' | last | split: '?' | first -%}\n  {%- if article.image and article.content contains hero_file -%}{%- assign hero_file = 'dup' -%}{%- endif -%}\n  {%- if article.image and hero_file != 'dup' -%}<div class=\"container nd-article__hero\">", "hero_file")
+_edit78('sections/main-article.liquid', '{% schema %}',
+        "<script>document.querySelectorAll('.nd-article img').forEach((i) => { const gone = () => { (i.closest('figure') || i).hidden = true; }; if (i.complete && !i.naturalWidth && i.src) gone(); else i.addEventListener('error', gone); });</script>\n{% schema %}", 'naturalWidth')
+# plugin pages: the hardware buttons land on the buying panel
+_p = THEME / 'sections/nd-plugin-buy.liquid'; _t = _p.read_text()
+if '?plugin={{ s.code }}#buy' not in _t: _p.write_text(_t.replace('?plugin={{ s.code }}"', '?plugin={{ s.code }}#buy"'))
+# homepage plugins: featured rows, then すべてのプラグインを見る (count)
+_edit78('sections/nd-plugin-discovery.liquid', 'data-plugins aria-labelledby', "data-plugins{% if s.home_limit > 0 %} data-limit=\"{{ s.home_limit }}\"{% endif %} aria-labelledby", 'data-limit')
+_edit78('sections/nd-plugin-discovery.liquid', '<article class="plugin-row reveal"', '<article class="plugin-row reveal{% if s.home_limit > 0 and forloop.index > s.home_limit %} is-extra{% endif %}"', 'is-extra')
+_edit78('sections/nd-plugin-discovery.liquid', '<p class="tone__empty" data-tone-empty hidden>{{ s.empty_label }}</p>',
+        "<p class=\"tone__empty\" data-tone-empty hidden>{{ s.empty_label }}</p>\n      {%- if s.home_limit > 0 and section.blocks.size > s.home_limit -%}<p class=\"plugins__all\"><button type=\"button\" class=\"btn btn--outline btn--nochev\" data-plugins-all>{{ s.all_label | default: 'すべてのプラグインを見る' }}（{{ section.blocks.size }}）</button></p><script src=\"{{ 'nd-plugins-all.js' | asset_url }}\" defer></script>{%- endif -%}", 'data-plugins-all')
+_edit78('sections/nd-plugin-discovery.liquid', '{ "type": "text", "id": "anchor", "label": "Anchor id", "default": "plugins" },',
+        '{ "type": "text", "id": "anchor", "label": "Anchor id", "default": "plugins" },\n    { "type": "number", "id": "home_limit", "label": "Featured rows shown first (0 = show all)", "default": 0 },\n    { "type": "text", "id": "all_label", "label": "Show-all button text", "default": "すべてのプラグインを見る" },', '"home_limit"')
+
+def _tj78(rel, fn):
+    p = THEME / 'templates' / rel; raw = p.read_text()
+    head = _re78.match(r'^/\*.*?\*/\s*', raw, _re78.S); head = head.group(0) if head else ''
+    d = _j78.loads(raw[len(head):]); before = _j78.dumps(d, sort_keys=True)
+    fn(d)
+    if _j78.dumps(d, sort_keys=True) != before: p.write_text(head + _j78.dumps(d, ensure_ascii=False, indent=2) + '\n')
+def _home78(d): d['sections']['plugins']['settings'].setdefault('home_limit', 4)
+_tj78('index.json', _home78)
+# bundle pages name the selected hardware instead of "Plugin"
+def _bundle78(title):
+    def f(d):
+        st = d['sections']['main']['settings']
+        if st.get('title_override') == 'Plugin': st['title_override'] = title
+    return f
+_tj78('page.quadcortex-plugin-bundle.json', _bundle78('Quad Cortex プラグインセット'))
+_tj78('page.quadcortex-mini-plugin-bundle.json', _bundle78('Quad Cortex mini プラグインセット'))
+# accessory products: the purchase block (gallery + title + price) is the introduction
+def _acc78(d):
+    h = d['sections'].get('hero')
+    if h and h.get('type') == 'nd-hero': h['disabled'] = True
+for _f in ('product.psu.json', 'product.mini-psu.json', 'product.gig-case.json'): _tj78(_f, _acc78)
+# beginners guide: the same label was rendered twice
+def _guide78(d):
+    st = d['sections']['hero']['settings']
+    if st.get('body') == '<h3>プラグイン要件とコードの有効化</h3>': st['body'] = ''
+_tj78('page.plugin-guide.json', _guide78)
+# policies: same approved text, split into paragraphs, headings, lists and rules
+def _policy_html78(h):
+    if 'nd-prose--policy' in h or '<br/><br/>' not in h: return h
+    out = []
+    for para in _re78.findall(r'<p>(.*?)</p>', h, _re78.S):
+        for blk in para.split('<br/><br/>'):
+            blk = blk.strip()
+            if not blk: continue
+            if blk == '⸻': out.append('<hr>'); continue
+            lines = blk.split('<br/>')
+            if all(l.lstrip().startswith('•') for l in lines):
+                out.append('<ul>' + ''.join('<li>' + l.lstrip().lstrip('•').strip() + '</li>' for l in lines) + '</ul>'); continue
+            _sm = _re78.fullmatch(r'<strong>([^<]{1,60})</strong>', blk)
+            if _sm: out.append('<h2>' + _sm.group(1).strip() + '</h2>'); continue
+            if len(lines) == 1 and len(blk) <= 40 and not _re78.search(r'[。、：:）)]$', blk) and '<' not in blk and not blk[0] in '(（•':
+                out.append('<h2>' + blk + '</h2>'); continue
+            out.append('<p>' + blk + '</p>')
+    return '<div class="nd-prose--policy">' + ''.join(out) + '</div>'
+def _pol78(d):
+    for k in d['order']:
+        st = d['sections'][k]
+        if st['type'] == 'nd-html': st['settings']['html'] = _policy_html78(st['settings']['html'])
+for _f in ('page.privacy-policy.json', 'page.terms-of-service.json'): _tj78(_f, _pol78)

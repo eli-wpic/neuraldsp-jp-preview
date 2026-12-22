@@ -168,3 +168,15 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - Product heroes (QC, mini, Nano): photo, name, benefit, price, actions stacked as one centred group; title 34 px under the photo on desktop, 24 px on phones; price (store data) next to 購入する; 購入する visible without scrolling at 375×667.
 - Newsletter button: in the page on phones; on desktop it steps aside near buying controls, notes, dialogs and the footer.
 - Mobile menu: opens/closes correctly in a top-level browser at 375 and 768 (the review's failure was frame-only).
+
+## Round 78 (22 Dec) — 2D brief, phase 2
+- 2D homepage hardware: 4.2 viewport heights instead of 6.4; 320 ms photo crossfade, 220 ms copy; reduced motion uses normal scrolling.
+- Long product pages: sticky jump bar (購入・主な機能・入出力・比較・よくある質問・仕様), built from the sections present.
+- Homepage plugins: 4 featured rows, then すべてのプラグインを見る（12）; any genre filter shows all (theme setting home_limit).
+- Plugin pages: one title scale (26–44 px); hardware buttons land on #buy.
+- Bundle pages titled Quad Cortex / Quad Cortex mini プラグインセット.
+- Accessories: 3 equal columns; PSU / mini PSU / Gig Case open on the gallery + purchase block (intro hero disabled, not deleted).
+- Cart empty spacing; article lead image shown once; deleted inline images hidden; phone article title 24 px.
+- Utility titles 26–40 px; contact title aligned to form; long buttons wrap.
+- Privacy policy and terms: same text split into paragraphs, headings, lists and rules; 780 px reading column.
+- Beginners guide duplicate heading removed.

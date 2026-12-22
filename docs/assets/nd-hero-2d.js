@@ -7,7 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // phones / portrait: no pinning. Every chapter sits in the page under its own photo (CSS); the script only keeps
   // the selector, deep links and the floating buy button in step.
-  const flowMQ = matchMedia('(max-width: 860px), (max-aspect-ratio: 1/1)');
+  const flowMQ = matchMedia('(max-width: 860px), (max-aspect-ratio: 1/1), (prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-qc3d][data-3d="scroll"]').forEach((sec) => {
     const stage = sec.querySelector('[data-3d-stage]');
     const sticky = sec.querySelector('.qc3d__sticky') || sec;

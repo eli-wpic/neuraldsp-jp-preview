@@ -24,7 +24,7 @@
 }
 
 /* ---- phones / portrait: ordinary scrolling. Model selector first, then each photo with its copy below. ---- */
-@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+@media (max-width: 860px), (max-aspect-ratio: 1/1), (prefers-reduced-motion: reduce) {
   .qc3d.is-2d { height: auto !important; }
   .qc3d.is-2d .qc3d__sticky { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); padding: 76px var(--gutter) 56px; } /* 64px: the hero slides under the sticky header */
   .qc3d.is-2d .qc3d__sticky::before { inset: 0 0 auto; height: 100svh; }

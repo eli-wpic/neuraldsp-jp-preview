@@ -1,0 +1,50 @@
+/* in-page jumps on long product pages */
+.nd-jump { position: sticky; top: 64px; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nd-jump__in { display: flex; gap: 0 24px; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.nd-jump__in::-webkit-scrollbar { display: none; }
+.nd-jump a { flex: none; padding: 13px 0 11px; font-size: 14px; font-weight: 600; color: var(--text-2); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 150ms, border-color 150ms; }
+.nd-jump a:hover, .nd-jump a:focus-visible, .nd-jump a[aria-current="true"] { color: var(--text); border-bottom-color: currentColor; }
+.nd-jump-target { scroll-margin-top: 124px; }
+/* section rhythm on product pages: 48–72px desktop, 32–48px phones */
+body[class^="template-product"] :is(.nd-feature, .nd-columns, .nd-numbered, .nd-stats, .nd-tabs) { padding-block: clamp(32px, 5vw, 72px); }
+
+/* accessories: three items fill three equal columns */
+@media (min-width: 761px) { .nd-pgrid__grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.nd-pgrid__grid > * { display: flex; flex-direction: column; }
+.nd-pgrid__grid > * :is(.price, .card__price) { margin-top: auto; }
+
+/* accessory product pages: compact title in the purchase block */
+:is(.template-product-psu, .template-product-mini-psu, .template-product-gig-case) .buy__title { font-size: clamp(24px, 2.7vw, 40px); }
+
+/* plugin and other non-product heroes: one continuous title scale */
+.nd-hero:not(:has(> .nd-hero__product)) .nd-hero__title { font-size: clamp(26px, 3.2vw, 44px) !important; line-height: 1.08 !important; text-wrap: balance; }
+
+/* cart: space between the empty message and its action */
+.nd-cart-empty { display: grid; justify-items: start; gap: 20px; }
+
+/* news article: phone title and date */
+@media (max-width: 760px) { .nd-article .nd-page-head h1 { font-size: 24px; line-height: 1.35; } .nd-article .nd-page-head time { display: block; margin-top: 8px; } }
+
+/* utility pages: 34–40px desktop, 26–30px phones */
+.nd-page-head h1, .man-hero__title { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; }
+
+/* long action links wrap inside narrow columns */
+:is(.nd-html, .nd-support, .nd-columns, .nd-faq-section, .nd-feature) .btn { max-width: 100%; height: auto; min-height: 44px; white-space: normal; text-align: center; }
+
+/* contact: heading lines up with the centred form */
+.template-page-contact .nd-page-head .container { max-width: calc(640px + 2 * var(--gutter)); }
+.nd-form-wrap :is(input, select, textarea) { font-size: 16px; }
+.nd-form-wrap :is(input, select) { min-height: 48px; }
+
+/* policies: one reading column, heading aligned to it */
+:is(.template-page-privacy-policy, .template-page-terms-of-service, .template-page-legal-notice) :is(.nd-page-head, .nd-html) .container { max-width: 780px; }
+.nd-prose--policy h2 { font-size: 20px; margin: 40px 0 12px; }
+.nd-prose--policy p { margin: 0 0 14px; }
+.nd-prose--policy ul { margin: 0 0 14px; padding-left: 1.2em; }
+.nd-prose--policy hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.nd-prose--policy :is(p, li) { overflow-wrap: anywhere; }
+
+/* homepage plugins: featured rows first, the rest one tap away */
+.plugins[data-limit]:not(.is-all) .plugin-row.is-extra { display: none; }
+.plugins__all { display: flex; justify-content: center; margin-top: 32px; }
+.plugins.is-all .plugins__all { display: none; }

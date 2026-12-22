@@ -1,0 +1,5 @@
+/* 2D hardware: about 3 viewport heights of scrolling for all chapters (was 6.4) */
+.qc3d.is-2d { height: 420svh; }
+/* one easing, shorter crossfades; the photo keeps its centre */
+.qc3d.is-2d .qc3d__shot { transition: opacity 320ms cubic-bezier(.2, .7, .2, 1), scale 320ms cubic-bezier(.2, .7, .2, 1); }
+.qc3d.is-2d.is-jumping .chapter { transition: opacity 220ms cubic-bezier(.2, .7, .2, 1), transform 220ms cubic-bezier(.2, .7, .2, 1) !important; }
