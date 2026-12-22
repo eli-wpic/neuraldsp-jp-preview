@@ -56,7 +56,7 @@
       const next = items.find((x) => x.dataset.item === id);
       if (!next || next === cur) return;
       const top = scrollY + sec.getBoundingClientRect().top;
-      if (scrollY > top + 2) { jumpUntil = performance.now() + 600; scrollTo({ top, behavior: 'auto' }); }
+      if (scrollY > top + 2) { jumpUntil = performance.now() + 600; scrollTo({ top, behavior: 'instant' }); } // instant: the site's smooth scroll would run back through every chapter
       cur.hidden = true; next.hidden = false; cur = next;
       docks.forEach((d) => d.setAttribute('aria-selected', String(d.dataset.dockItem === id)));
       sec.classList.toggle('is-single', next.dataset.kind === 'campaign');
@@ -77,7 +77,7 @@
     const q = new URLSearchParams(location.search);
     if (q.get('hero')) { const d = docks.find((x) => x.querySelector('b')?.textContent.trim() === q.get('hero') || x.dataset.dockItem === q.get('hero')); if (d) select(d.dataset.dockItem); }
     const deep = parseInt(q.get('chapter'), 10);
-    if (deep >= 0 && deep <= n) { goto(deep, 'auto'); update(); }
+    if (deep >= 0 && deep <= n) { goto(deep, 'instant'); update(); }
     stage.classList.add('is-ready');
   });
 })();

@@ -2810,3 +2810,22 @@ _c = THEME / 'assets/nd-qc3d.css'; _t = _c.read_text(); _M = '/* round 75: 04 ti
 if _M not in _t:
     _c.write_text(_t.rstrip('\n') + '\n' + _M + '\n.qc3d .chapter--right .chapter__title { line-height: 1.04 !important; }\n')
 print('round 75 ok')
+
+# ---- round 76: buy bar and product dock overlapped on mid-size screens (both themes) ----
+_sh74.copyfile(Path(__file__).resolve().parent / 'rounds/assets-76/nd-hero-fit.js', THEME / 'assets/nd-hero-fit.js')
+_q = THEME / 'sections/nd-qc3d.liquid'; _t = _q.read_text()
+if 'nd-hero-fit.js' not in _t:
+    _a = "{%- if settings.hero_mode == '2d' -%}<script src=\"{{ 'nd-hero-2d.js' | asset_url }}\" defer></script>"
+    assert _a in _t
+    _q.write_text(_t.replace(_a, "<script src=\"{{ 'nd-hero-fit.js' | asset_url }}\" defer></script>\n" + _a, 1))
+_c = THEME / 'assets/nd-qc3d.css'; _t = _c.read_text(); _M = '/* round 76: buy bar vs dock */'
+if _M not in _t:
+    _c.write_text(_t.rstrip('\n') + '\n' + _M + '\nbody.nd-bar-tight .qc3d__buybar-name { display: none; }\n.qc3d__dock { transition: left .3s var(--ease-out), translate .3s var(--ease-out); }\n')
+print('round 76 ok')
+# 3D hero: the dock's jump back to the top of the hero (and ?chapter= links) used behavior 'auto', which the site-wide
+# html { scroll-behavior: smooth } turns into an animated scroll back through every chapter. 'instant' (scroll code only;
+# no change to the 3D model, materials or lighting).
+_j = THEME / 'assets/nd-3d.js'; _t = _j.read_text()
+_t = _t.replace("scrollTo({ top, behavior: 'auto' }); }", "scrollTo({ top, behavior: 'instant' }); }", 1).replace("goto(deep, 'auto'); update();", "goto(deep, 'instant'); update();", 1)
+_j.write_text(_t)
+print('round 76b ok')

@@ -155,3 +155,5 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 74d: 2D hero on desktop lines up with the 1280px page (logo, copy, 00–04 buttons, スキップ, buy bar); photo centred between copy and buttons. 3D theme keeps its edge-pinned buttons.
 - 75: ending card (04) title line height 0.9 → 1.04 (two-line names like Quad Cortex mini collided); both themes.
 - 74e: 2D hero 00–04 buttons jump straight to the chapter (html smooth-scroll made them run through every chapter in between) and the copy/photo cross-fade.
+- 76: buy bar and product dock overlapped on mid-size desktop screens: the bar drops the product name, and the dock moves right if they still meet (assets/nd-hero-fit.js, both themes).
+- 76b: clicking a product in the dock (and ?chapter= links) scrolled back through every chapter because html smooth-scroll animated the jump; now instant, in both the 2D and 3D hero (scroll code only).

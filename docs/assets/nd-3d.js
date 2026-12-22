@@ -583,7 +583,7 @@ function initScroll(sec) {
     if (!next || next === cur) return;
     // back to the top of the hero first so the new item starts at its opening view
     const top = scrollY + sec.getBoundingClientRect().top;
-    if (scrollY > top + 2) { jumpUntil = performance.now() + 600; scrollTo({ top, behavior: 'auto' }); }
+    if (scrollY > top + 2) { jumpUntil = performance.now() + 600; scrollTo({ top, behavior: 'instant' }); }
     cur.hidden = true; next.hidden = false; cur = next;
     docks.forEach((d) => d.setAttribute('aria-selected', String(d.dataset.dockItem === id)));
     sec.classList.toggle('is-single', next.dataset.kind === 'campaign');
@@ -609,7 +609,7 @@ function initScroll(sec) {
   const q = new URLSearchParams(location.search);
   if (q.get('hero')) { const d = docks.find((x) => x.querySelector('b')?.textContent.trim() === q.get('hero') || x.dataset.dockItem === q.get('hero')); if (d) select(d.dataset.dockItem); }
   const deep = parseInt(q.get('chapter'), 10);
-  if (deep >= 0 && deep <= n) { goto(deep, 'auto'); update(); }
+  if (deep >= 0 && deep <= n) { goto(deep, 'instant'); update(); }
   if (!webgl) { stage.classList.add('is-fallback'); return; }
   new ND3D(stage, stage.dataset.model, 'scroll').load().then((v) => {
     view = v; v.onFirstDrag = () => sec.querySelector('[data-drag-hint]')?.classList.add('is-used');

@@ -275,3 +275,6 @@ a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
 /* end round 74 */
 /* round 75: 04 title line height */
 .qc3d .chapter--right .chapter__title { line-height: 1.04 !important; }
+/* round 76: buy bar vs dock */
+body.nd-bar-tight .qc3d__buybar-name { display: none; }
+.qc3d__dock { transition: left .3s var(--ease-out), translate .3s var(--ease-out); }
