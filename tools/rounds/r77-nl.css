@@ -1,0 +1,5 @@
+.nd-nl-fab.is-tucked { opacity: 0 !important; translate: 0 10px; pointer-events: none !important; }
+@media (max-width: 760px) {
+  /* phones: a sign-up button in the page (above the footer), never floating over 購入する or notes */
+  .nd-nl-fab, [class*="template-product"] .nd-nl-fab { position: static; display: flex; width: calc(100% - 2 * var(--gutter)); margin: 40px auto; --h: 48px; font-size: var(--fs-s); box-shadow: none; opacity: 1; translate: none; pointer-events: auto; }
+}

@@ -9,7 +9,8 @@ let l; for (let i = 0; i < 60 && !l; i++) { try { l = await (await fetch(`http:/
 const ws = new WebSocket(l.find((t) => t.type === 'page').webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
 let id = 0; const p = new Map(); ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && p.has(d.id)) { p.get(d.id)(d); p.delete(d.id); } };
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; p.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-await send('Emulation.setDeviceMetricsOverride', { width: +w, height: 900, deviceScaleFactor: 1, mobile: +w < 600 });
+const [W, H = 900] = String(w).split('x').map(Number);
+await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: W < 600 });
 await send('Page.enable'); await send('Page.navigate', { url }); await sleep(4500);
 const r = await send('Runtime.evaluate', { expression: js, awaitPromise: true, returnByValue: true }); await sleep(1800);
 if (r.result?.result?.value !== undefined) console.log(JSON.stringify(r.result.result.value));

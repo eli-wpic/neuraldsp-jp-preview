@@ -1,0 +1,30 @@
+/* product page hero with a product cutout: photo, name, benefit, price and actions stacked as one centred group
+   (an artist video/photo background keeps the text-over-gradient layout) */
+.nd-hero:has(> .nd-hero__product) {
+  align-items: center; align-content: center; justify-items: center; grid-template-rows: auto auto; row-gap: clamp(20px, 3.6vh, 44px);
+  min-height: min(100svh, 880px); padding: calc(64px + clamp(20px, 5vh, 56px)) 0 clamp(36px, 6vh, 72px);
+}
+.nd-hero > .nd-hero__product, .nd-hero > .nd-hero__product--asset {
+  position: relative; inset: auto; left: auto; top: auto; translate: none; grid-row: 1;
+  width: var(--pw, min(560px, 80vw)) !important; max-width: 100%;
+}
+.nd-hero > .nd-hero__product img { width: 100%; height: auto; max-height: min(46svh, 440px); object-fit: contain; }
+.nd-hero:has(> .nd-hero__product) .nd-hero__copy { grid-row: 2; padding-bottom: 0; gap: 0; }
+.nd-hero:has(> .nd-hero__product) .nd-hero__title { font-size: clamp(30px, 4vw, 56px); }
+.nd-hero:has(> .nd-hero__product) .nd-hero__sub { margin-top: 12px; max-width: 38em; font-size: clamp(16px, 1.3vw, 18px); text-wrap: pretty; }
+.nd-hero:has(> .nd-hero__product) .nd-hero__ctas { margin-top: 22px; align-items: center; }
+.nd-hero__ctas .price { margin: 0 6px 0 0; font-size: clamp(20px, 1.8vw, 26px); }
+.nd-hero__ctas .price small { font-size: 13px; }
+/* one visual weight per model (same steps as the homepage) */
+.template-product-quad-cortex { --pw: min(600px, 78vw); }
+.template-product-quad-cortex-mini { --pw: min(530px, 70vw); }
+.template-product-nano-cortex { --pw: min(430px, 60vw); }
+@media (max-width: 760px) {
+  .nd-hero:has(> .nd-hero__product) { min-height: 0; padding-top: calc(64px + 28px); row-gap: 24px; }
+  .template-product-quad-cortex { --pw: min(300px, 80vw); }
+  .template-product-quad-cortex-mini { --pw: min(268px, 72vw); }
+  .template-product-nano-cortex { --pw: min(228px, 62vw); }
+  .nd-hero > .nd-hero__product img { max-height: 34svh; }
+}
+@media (max-height: 760px) and (min-width: 761px) { .nd-hero > .nd-hero__product img { max-height: 38svh; } }
+.nd-hero:has(> .nd-hero__product) .nd-hero__sub::first-line { font-weight: 600; color: var(--text); }

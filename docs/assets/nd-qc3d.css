@@ -278,3 +278,63 @@ a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
 /* round 76: buy bar vs dock */
 body.nd-bar-tight .qc3d__buybar-name { display: none; }
 .qc3d__dock { transition: left .3s var(--ease-out), translate .3s var(--ease-out); }
+/* round 77: 2D hero composition */
+/* ---- 2D hero, one composition: product, name, benefit, price and actions read as one group ---- */
+/* the product name keeps one line when it fits (the forced Quad/Cortex and Nano/Cortex breaks go; mini keeps its own line) */
+.qc3d.is-2d .qc3d__copy:is([data-model="qc"], [data-model="nano"]) .chapter--hero .display br { display: none; }
+.qc3d.is-2d .chapter--hero .display { font-size: clamp(32px, 4.2vw, 60px); line-height: .95; }
+/* copy rhythm: label → name 10, name → benefit 14, benefit → text 10, text → price/actions 22 */
+.qc3d.is-2d .chapter--hero { gap: 0; }
+.qc3d.is-2d .chapter--hero > .display { margin-top: 10px; }
+.qc3d.is-2d .chapter--hero > .chapter__lead { margin-top: 14px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; }
+.qc3d.is-2d .chapter--hero > .chapter__body { margin-top: 10px; max-width: 30em; }
+.qc3d.is-2d .chapter--hero > .chapter__buy { margin-top: 22px; }
+.qc3d.is-2d .chapter--hero > .chapter__more { margin-top: 16px; }
+.qc3d.is-2d .chapter__buy .price { font-size: clamp(20px, 1.8vw, 26px); }
+.qc3d.is-2d .chapter__buy .price small { font-size: 13px; }
+/* award captions step back; the badges support the purchase, they don't lead it */
+.qc3d.is-2d .chapter__awards span { font-size: 11px; color: var(--text-3); }
+
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) {
+  /* copy takes about 40% of the page, the product the rest (clear of the 00–04 rail) */
+  .qc3d.is-2d .chapter--hero { width: min(540px, 40vw); }
+  .qc3d__shot[data-shot="0"] { --cw: min(540px, 40vw); }
+  .qc3d__shot { --w: calc(min(var(--space), 540px) * var(--s, 1)); max-height: calc(54svh * var(--s, 1)); }
+  /* photo and copy share one visual midpoint: halfway between the header and the dock */
+  .qc3d.is-2d .chapter, .qc3d__shot { top: calc(50% - 12px); }
+}
+
+/* ---- phones / portrait: ordinary scrolling. Model selector first, then each photo with its copy below. ---- */
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .qc3d.is-2d { height: auto !important; }
+  .qc3d.is-2d .qc3d__sticky { position: relative; height: auto; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); padding: 76px var(--gutter) 56px; } /* 64px: the hero slides under the sticky header */
+  .qc3d.is-2d .qc3d__sticky::before { inset: 0 0 auto; height: 100svh; }
+  .qc3d.is-2d :is(.qc3d__stage, .qc3d__shots:not([hidden]), .qc3d__copy:not([hidden])) { display: contents; }
+  .qc3d.is-2d :is(.qc3d__bar, .qc3d__skip, .qc3d__nav) { display: none !important; }
+  .qc3d.is-2d .qc3d__dock { position: relative; z-index: 3; grid-row: 1; inset: auto; left: auto; right: auto; bottom: auto; translate: none; }
+  .qc3d.is-2d .qc3d__dock-text b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+  .qc3d.is-2d .qc3d__shot { position: relative; z-index: 1; inset: auto; translate: none; scale: 1 !important; opacity: 1 !important; justify-self: center;
+    width: calc(min(78vw, 300px, 40svh * 1.5) * var(--s, 1)); max-height: none; height: auto; margin: 40px 0 24px; transition: none; }
+  .qc3d.is-2d .qc3d__shot[data-shot="0"] { margin-top: 28px; }
+  .qc3d.is-2d .chapter { position: relative; z-index: 2; inset: auto; left: auto; right: auto; width: auto; translate: none; opacity: 1 !important; transform: none !important; pointer-events: auto; gap: 12px; }
+  .qc3d.is-2d .chapter--hero { gap: 0; }
+  .qc3d.is-2d .chapter--hero .chapter__body { display: block; }
+  .qc3d.is-2d .chapter--right .chapter__title { font-size: clamp(30px, 8.6vw, 36px); }
+  .qc3d.is-2d .qc3d__shot[data-shot="0"] { grid-row: 2; } .qc3d.is-2d .chapter:nth-of-type(1) { grid-row: 3; }
+  .qc3d.is-2d .qc3d__shot[data-shot="1"] { grid-row: 4; } .qc3d.is-2d .chapter:nth-of-type(2) { grid-row: 5; }
+  .qc3d.is-2d .qc3d__shot[data-shot="2"] { grid-row: 6; } .qc3d.is-2d .chapter:nth-of-type(3) { grid-row: 7; }
+  .qc3d.is-2d .qc3d__shot[data-shot="3"] { grid-row: 8; } .qc3d.is-2d .chapter:nth-of-type(4) { grid-row: 9; }
+  .qc3d.is-2d .qc3d__shot[data-shot="4"] { grid-row: 10; } .qc3d.is-2d .chapter:nth-of-type(5) { grid-row: 11; }
+  /* a campaign photo/video takes the photo row */
+  .qc3d.is-2d .qc3d__media:not([hidden]) { position: relative; grid-row: 2; aspect-ratio: 16 / 9; margin-top: 24px; }
+  .qc3d.is-2d .qc3d__banner { position: static; padding: 0; }
+}
+.qc3d.is-2d .qc3d__dock-item { transition: none; } /* the selected tab changes with the photo, never two at once */
+/* 00–04: 44px targets without overlap; the chapter name shows on hover/focus */
+.qc3d.is-2d .qc3d__nav { gap: 8px; }
+.qc3d.is-2d .qc3d__nav button { position: relative; }
+.qc3d.is-2d .qc3d__nav button::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; }
+.qc3d.is-2d .qc3d__nav button::before { content: attr(data-label); position: absolute; right: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap; font-size: var(--fs-xs); color: var(--text); background: rgba(var(--bg-rgb), .86); padding: 4px 10px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.qc3d.is-2d .qc3d__nav button:is(:hover, :focus-visible)::before { opacity: 1; }
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) { .qc3d.is-2d :is(.qc3d__dock, .qc3d__skip) { margin-bottom: var(--lift, 0px); } }
+/* end round 77 2D hero composition */

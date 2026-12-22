@@ -157,3 +157,14 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 74e: 2D hero 00–04 buttons jump straight to the chapter (html smooth-scroll made them run through every chapter in between) and the copy/photo cross-fade.
 - 76: buy bar and product dock overlapped on mid-size desktop screens: the bar drops the product name, and the dock moves right if they still meet (assets/nd-hero-fit.js, both themes).
 - 76b: clicking a product in the dock (and ?chapter= links) scrolled back through every chapter because html smooth-scroll animated the jump; now instant, in both the 2D and 3D hero (scroll code only).
+
+## Round 77 (22 Dec) — 2D visual/UX brief, first pass
+- Homepage 2D hero, desktop: copy ≈40% / product the rest; photo widths at 1363 px QC 512, mini 451, Nano 379 (scales 1 / .88 / .74; true scale kept for comparison tables); names on one line (Quad Cortex, Nano Cortex; mini keeps its line); copy rhythm 10/14/10/22; price 20–26 px; photo and copy share one midpoint; award captions quieter.
+- Homepage 2D hero, phones/portrait: no pinning. Selector first, then each photo with its copy below (no overlap at 320/375/393); full model names wrap instead of "…".
+- Model switch: next photo decoded before the swap, stale taps cancelled, selected tab changes instantly; only the selected tab is in the tab order.
+- Floating 購入する hides while an inline 購入する is on screen; buy-bar/dock fit re-runs after a product switch (hit-tested centre + both ends at 1024/1363/1600 on all products and chapters).
+- Bottom controls lifted by the colour strip height until the stage pins (dock no longer 9 px off-screen at load).
+- 00–04: 44 px targets, chapter names as accessible labels and hover/focus labels. スキップ → プラグインを見る.
+- Product heroes (QC, mini, Nano): photo, name, benefit, price, actions stacked as one centred group; title 34 px under the photo on desktop, 24 px on phones; price (store data) next to 購入する; 購入する visible without scrolling at 375×667.
+- Newsletter button: in the page on phones; on desktop it steps aside near buying controls, notes, dialogs and the footer.
+- Mobile menu: opens/closes correctly in a top-level browser at 375 and 768 (the review's failure was frame-only).

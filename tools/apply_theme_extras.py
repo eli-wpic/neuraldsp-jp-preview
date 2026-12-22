@@ -2753,7 +2753,7 @@ _sh74.copyfile(_R74 / 'assets-74/nd-hero-2d.js', THEME / 'assets/nd-hero-2d.js')
 _SHOTS74 = {'qc': 'qc-photo-1-hero qc-photo-2 qc-photo-3 qc-photo-4 qc-photo-1',
             'mini': 'mini-photo-2-hero mini-photo-2 mini-photo-1 mini-photo-3 mini-photo-2',
             'nano': 'nano-photo-1-hero nano-photo-1 nano-photo-3 nano-photo-2 nano-photo-1'}
-_SCALE74 = {'qc': '1', 'mini': '0.79', 'nano': '0.5'}  # real relative size, same as the hero dock
+_SCALE74 = {'qc': '1', 'mini': '0.88', 'nano': '0.74'}  # one visual weight per model (77: brief — true scale is for comparison tables)
 def _dim74(f):
     o = _sp74.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
                    str(THEME / 'assets' / f)], capture_output=True, text=True).stdout.strip().split(',')
@@ -2829,3 +2829,36 @@ _j = THEME / 'assets/nd-3d.js'; _t = _j.read_text()
 _t = _t.replace("scrollTo({ top, behavior: 'auto' }); }", "scrollTo({ top, behavior: 'instant' }); }", 1).replace("goto(deep, 'auto'); update();", "goto(deep, 'instant'); update();", 1)
 _j.write_text(_t)
 print('round 76b ok')
+
+# ---- round 77: 2D visual/UX brief (22 Dec) — hero as one composition; phones scroll normally; newsletter never covers buying ----
+_R = Path(__file__).resolve().parent / 'rounds'
+def _block77(path, mark, body):
+    t = path.read_text(); m, e = '/* round 77: ' + mark + ' */', '/* end round 77 ' + mark + ' */'
+    if m in t: t = t[:t.index(m)] + t[t.index(e) + len(e):].lstrip('\n')
+    path.write_text(t.rstrip('\n') + '\n' + m + '\n' + body.strip() + '\n' + e + '\n')
+_block77(THEME / 'assets/nd-qc3d.css', '2D hero composition', (_R / 'r77.css').read_text())
+_block77(THEME / 'assets/nd-sections.css', 'newsletter button', (_R / 'r77-nl.css').read_text())
+_sh74.copyfile(_R / 'assets-77/nd-nl-guard.js', THEME / 'assets/nd-nl-guard.js')
+_q = THEME / 'sections/nd-newsletter.liquid'; _t = _q.read_text()
+if 'nd-nl-guard.js' not in _t:
+    _a = '{{ s.popup_button }}</button>'
+    assert _a in _t
+    _q.write_text(_t.replace(_a, _a + "\n  <script src=\"{{ 'nd-nl-guard.js' | asset_url }}\" defer></script>", 1))
+for _f in ('templates/index.json', 'sections/nd-qc3d.liquid'):  # the skip button names where it goes
+    _p = THEME / _f; _t = _p.read_text()
+    _p.write_text(_t.replace('"skip_label": "スキップ"', '"skip_label": "プラグインを見る"').replace('"default": "スキップ"', '"default": "プラグインを見る"'))
+print('round 77 ok')
+# a space after the title's line break, so the name still reads "Quad Cortex" where the break is hidden
+_q = THEME / 'sections/nd-qc3d.liquid'; _t = _q.read_text()
+for _v in ('b.title', 'b.c0_title'):
+    _t = _t.replace('<h1 class="display">{{ ' + _v + ' | newline_to_br }}</h1>', '<h1 class="display">{{ ' + _v + " | newline_to_br | replace: '<br />', '<br /> ' }}</h1>")
+_q.write_text(_t)
+print('round 77b ok')
+# product hero: stacked group + price next to 購入する (store price, never typed in)
+_block77(THEME / 'assets/nd-sections.css', 'product hero', (_R / 'r77-hero.css').read_text())
+_q = THEME / 'sections/nd-hero.liquid'; _t = _q.read_text()
+_a = "      {%- if s.show_buy and buy_product != blank -%}\n        <button class=\"btn btn--primary\""
+if 'nd-hero-price' not in _t:
+    assert _a in _t
+    _q.write_text(_t.replace(_a, "      {%- if s.show_buy and buy_product != blank -%}\n        <p class=\"price nd-hero-price\">{% render 'nd-price', price: buy_product.price, compare: buy_product.compare_at_price %} <small>税込</small></p>\n        <button class=\"btn btn--primary\"", 1))
+print('round 77c ok')
