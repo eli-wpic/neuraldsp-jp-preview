@@ -41,7 +41,13 @@
       sec.style.setProperty('--p', n ? p / n : 0);
     };
     const goto = (i, behavior) => { jumpUntil = performance.now() + 1500; held = false; const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (n ? (i / n) * (r.height - innerHeight) * HOLD : 0) + (i ? 2 : 0), behavior }); };
-    sec.addEventListener('click', (e) => { const b = e.target.closest('[data-goto]'); if (b) goto(+b.dataset.goto, reduced ? 'auto' : 'smooth'); });
+    // the 00–04 buttons jump straight to that chapter (no smooth scroll through the chapters in between, which flashed
+    // every photo on the way); the photo and copy then cross-fade in place
+    sec.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-goto]'); if (!b) return;
+      sec.classList.add('is-jumping'); goto(+b.dataset.goto, 'instant'); update();
+      setTimeout(() => sec.classList.remove('is-jumping'), 700);
+    });
     const showMedia = (id) => {
       medias.forEach((m) => { const on = m.dataset.media === id; m.hidden = !on; m.querySelectorAll('video').forEach((v) => (on ? v.play().catch(() => {}) : v.pause())); });
       stage.classList.toggle('is-media', medias.some((m) => m.dataset.media === id));

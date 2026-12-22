@@ -2804,3 +2804,9 @@ _c = THEME / 'assets/nd-qc3d.css'; _t = _c.read_text(); _M = '/* round 74: 2D he
 _t = _t.split('\n' + _M)[0].rstrip('\n') + '\n' + _M + '\n' + (_R74 / 'r74.css').read_text().strip() + '\n/* end round 74 */\n'
 _c.write_text(_t)
 print('round 74 ok')
+
+# ---- round 75: ending card (04) title used line-height 0.9, so two-line names (Quad Cortex mini) collided; match the opening title (1.04) ----
+_c = THEME / 'assets/nd-qc3d.css'; _t = _c.read_text(); _M = '/* round 75: 04 title line height */'
+if _M not in _t:
+    _c.write_text(_t.rstrip('\n') + '\n' + _M + '\n.qc3d .chapter--right .chapter__title { line-height: 1.04 !important; }\n')
+print('round 75 ok')

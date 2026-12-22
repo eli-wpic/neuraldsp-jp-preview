@@ -153,3 +153,5 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - 74c: 2D hero photo starts 64px after the copy column on every desktop width (aligned to the 1280px page); ending card (04) = front photo for all three units.
 - Preview blog refreshed from the live feed: adds "CorOS／Quad Cortex Control 4.2.0 リリース" and "MESA/Boogie Mark IIC+ Suite X". Preview renderer now strips the feed's CDATA wrapper (a stray "]]>" showed at the end of every preview article; the live store was not affected).
 - 74d: 2D hero on desktop lines up with the 1280px page (logo, copy, 00–04 buttons, スキップ, buy bar); photo centred between copy and buttons. 3D theme keeps its edge-pinned buttons.
+- 75: ending card (04) title line height 0.9 → 1.04 (two-line names like Quad Cortex mini collided); both themes.
+- 74e: 2D hero 00–04 buttons jump straight to the chapter (html smooth-scroll made them run through every chapter in between) and the copy/photo cross-fade.

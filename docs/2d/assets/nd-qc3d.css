@@ -270,4 +270,8 @@ a.qc3d__banner--bleed:hover .nd-banner { scale: none; }
   .qc3d__shot { right: 50%; translate: 50% -50%; top: 30%; width: calc(min(76vw, 440px) * var(--s, 1)); max-height: calc(28svh * var(--s, 1)); }
 }
 @media (prefers-reduced-motion: reduce) { .qc3d__shot { transition: none; scale: 1; } }
+/* button jumps (00–04): the copy cross-fades instead of snapping */
+.qc3d.is-2d.is-jumping .chapter { transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out) !important; }
 /* end round 74 */
+/* round 75: 04 title line height */
+.qc3d .chapter--right .chapter__title { line-height: 1.04 !important; }
