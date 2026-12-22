@@ -2950,3 +2950,56 @@ def _pol78(d):
         st = d['sections'][k]
         if st['type'] == 'nd-html': st['settings']['html'] = _policy_html78(st['settings']['html'])
 for _f in ('page.privacy-policy.json', 'page.terms-of-service.json'): _tj78(_f, _pol78)
+
+# ---- round 79: 2D brief phase 2b (model details, product list, search, manuals, account) ----
+def _block79(path, mark, body):
+    t = path.read_text(); m, e = '/* round 79: ' + mark + ' */', '/* end round 79 ' + mark + ' */'
+    if m in t: t = t[:t.index(m)] + t[t.index(e) + len(e):].lstrip('\n')
+    path.write_text(t.rstrip('\n') + '\n' + m + '\n' + body.strip() + '\n' + e + '\n')
+_block79(THEME / 'assets/nd-sections.css', 'details', (_R / 'r79-site.css').read_text())
+_sh74.copyfile(_R / 'assets-79/nd-manual-nav.js', THEME / 'assets/nd-manual-nav.js')
+_edit78('sections/nd-manual.liquid', '{% schema %}', "<script src=\"{{ 'nd-manual-nav.js' | asset_url }}\" defer></script>\n{% schema %}", 'nd-manual-nav.js')
+# Nano: stray "> " left from the source formatting
+_p = THEME / 'templates/product.nano-cortex.json'; _t = _p.read_text()
+if '<p>&gt; さらに、Cortex Cloud' in _t: _p.write_text(_t.replace('<p>&gt; さらに、Cortex Cloud', '<p>さらに、Cortex Cloud'))
+# search: keep a useful empty state
+_edit78('sections/main-search.liquid', "{%- else -%}{%- if search.performed -%}<p>{{ 'search.none' | t }}</p>{%- endif -%}",
+        "{%- else -%}{%- if search.performed -%}<div class=\"nd-search-empty\"><p>{{ 'search.none' | t }}</p><p class=\"nd-search-empty__links\"><a class=\"btn btn--outline btn--nochev\" href=\"{{ routes.all_products_collection_url }}\">{{ 'collections.all' | t }}</a><a class=\"btn btn--outline btn--nochev\" href=\"/pages/support\">サポート</a></p></div>{%- endif -%}", 'nd-search-empty')
+# product list: hardware, accessories and plugin sets as separate groups
+_edit78('sections/main-collection.liquid', """    <div class="nd-grid">
+      {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- else -%}<p>{{ 'collections.empty' | t }}</p>{%- endfor -%}
+    </div>""", """    {%- capture g_hw -%}{%- for product in collection.products -%}{%- unless product.title contains ' + ' or product.title contains 'PSU' or product.title contains '電源' or product.title contains 'Gig Case' -%}{% render 'product-card', product: product %}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+    {%- capture g_acc -%}{%- for product in collection.products -%}{%- unless product.title contains ' + ' -%}{%- if product.title contains 'PSU' or product.title contains '電源' or product.title contains 'Gig Case' -%}{% render 'product-card', product: product %}{%- endif -%}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+    {%- capture g_set -%}{%- for product in collection.products -%}{%- if product.title contains ' + ' -%}{% render 'product-card', product: product %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    {%- assign n_groups = 0 -%}{%- if g_hw != blank -%}{%- assign n_groups = n_groups | plus: 1 -%}{%- endif -%}{%- if g_acc != blank -%}{%- assign n_groups = n_groups | plus: 1 -%}{%- endif -%}{%- if g_set != blank -%}{%- assign n_groups = n_groups | plus: 1 -%}{%- endif -%}
+    {%- if n_groups > 1 -%}
+      {%- if g_hw != blank -%}<h2 class="nd-collection__group">ハードウェア</h2><div class="nd-grid">{{ g_hw }}</div>{%- endif -%}
+      {%- if g_acc != blank -%}<h2 class="nd-collection__group">アクセサリー</h2><div class="nd-grid">{{ g_acc }}</div>{%- endif -%}
+      {%- if g_set != blank -%}<h2 class="nd-collection__group">プラグインセット</h2><div class="nd-grid">{{ g_set }}</div>{%- endif -%}
+    {%- else -%}
+    <div class="nd-grid">
+      {%- for product in collection.products -%}{% render 'product-card', product: product %}{%- else -%}<p>{{ 'collections.empty' | t }}</p>{%- endfor -%}
+    </div>
+    {%- endif -%}""", 'nd-collection__group')
+_p = THEME / 'sections/main-collection.liquid'; _t = _p.read_text()
+if '{%- paginate collection.products by 24 -%}' in _t: _p.write_text(_t.replace('{%- paginate collection.products by 24 -%}', '{%- paginate collection.products by 48 -%}'))
+# hero: optional jump link (account page → the account block)
+_edit78('sections/nd-hero.liquid', "    {%- if s.note != blank -%}<p class=\"nd-hero__note\">",
+        "    {%- if s.jump_label != blank and s.jump_url != blank -%}<a class=\"nd-hero__jump\" href=\"{{ s.jump_url }}\">{{ s.jump_label }}</a>{%- endif -%}\n    {%- if s.note != blank -%}<p class=\"nd-hero__note\">", 'nd-hero__jump')
+_p = THEME / 'sections/nd-hero.liquid'; _t = _p.read_text()
+if '"id": "jump_label"' not in _t:
+    _i = _t.index('"id": "button_url"'); _j = _t.index('}', _i) + 1
+    _t = _t[:_j] + ',\n    { "type": "text", "id": "jump_label", "label": "Jump link text (under the buttons)" },\n    { "type": "text", "id": "jump_url", "label": "Jump link target, e.g. #account" }' + _t[_j:]
+    _p.write_text(_t)
+_p = THEME / 'sections/nd-feature.liquid'; _t = _p.read_text()
+if '"id": "anchor"' not in _t:
+    _t = _t.replace('<section{% if s.card_image_url', '<section{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}{% if s.card_image_url', 1)
+    _i = _t.index('"settings": ['); _t = _t[:_i + 13] + '\n    { "type": "text", "id": "anchor", "label": "Anchor id (for jump links)" },' + _t[_i + 13:]
+    _p.write_text(_t)
+def _acct79(d):
+    d['sections']['a_rich_text_hkrcam']['settings'].setdefault('anchor', 'account')
+    h = d['sections']['c_custom_liquid_3xrhay']['settings']
+    h.setdefault('jump_label', 'NeuralDSP アカウントについて'); h.setdefault('jump_url', '#account')
+_tj78('page.neuraldsp-account.json', _acct79)
+# search: keep the typed words in the field (Shopify fills it; this covers cached/static pages)
+_edit78('sections/main-search.liquid', '{%- endpaginate -%}', "{%- endpaginate -%}\n<script>(() => { const i = document.getElementById('SearchInput'), q = new URLSearchParams(location.search).get('q'); if (i && !i.value && q) i.value = q; })();</script>", "URLSearchParams(location.search).get('q')")

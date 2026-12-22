@@ -16,6 +16,7 @@ for (const j of jobs) {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: j.rm ? 'reduce' : 'no-preference' }] });
   await send('Page.navigate', { url: j.url }); await sleep(j.wait || 3000);
   const r = await send('Runtime.evaluate', { expression: j.js, awaitPromise: true, returnByValue: true });
+  if (j.out) { await sleep(j.after || 900); const sc = await send('Page.captureScreenshot', { format: 'jpeg', quality: 72 }); fs.writeFileSync(j.out, Buffer.from(sc.result.data, 'base64')); }
   console.log(`${j.size} ${j.url.replace(/^https?:\/\/[^/]+/, '')} → ${JSON.stringify(r.result?.result?.value ?? r.result?.exceptionDetails?.exception?.description)}`);
 }
 ws.close(); chrome.kill(); process.exit(0);

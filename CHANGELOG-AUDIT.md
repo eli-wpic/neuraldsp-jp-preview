@@ -180,3 +180,13 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - Utility titles 26–40 px; contact title aligned to form; long buttons wrap.
 - Privacy policy and terms: same text split into paragraphs, headings, lists and rules; 780 px reading column.
 - Beginners guide duplicate heading removed.
+
+## Round 79 (22 Dec) — 2D brief, phase 2b
+- mini I/O strip: 18 px edge room for the active ring; Nano stray "&gt;" removed.
+- Comparison table: model names stay pinned under the jump bar.
+- All products grouped: ハードウェア 5 / アクセサリー 3 / プラグインセット 24 (one page of 48).
+- Search: keeps the query; empty result offers すべての製品 and サポート.
+- Manuals: current section marked in 目次; diagrams open larger (Esc/tap closes).
+- Account page: hero link "NeuralDSP アカウントについて" → #account (new optional anchor on nd-feature, jump link on nd-hero).
+- Short phones (≤740 px tall): hero description hidden so price and 購入する are in the first view.
+- Proof sheets: theme-previews/2d-brief-proof (before = 6aeec62, after = round 79).

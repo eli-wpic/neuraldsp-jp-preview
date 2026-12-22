@@ -344,4 +344,6 @@ body.nd-bar-tight .qc3d__buybar-name { display: none; }
 /* one easing, shorter crossfades; the photo keeps its centre */
 .qc3d.is-2d .qc3d__shot { transition: opacity 320ms cubic-bezier(.2, .7, .2, 1), scale 320ms cubic-bezier(.2, .7, .2, 1); }
 .qc3d.is-2d.is-jumping .chapter { transition: opacity 220ms cubic-bezier(.2, .7, .2, 1), transform 220ms cubic-bezier(.2, .7, .2, 1) !important; }
+/* short phones: price and 購入する stay in the first view; the longer description waits for the product page */
+@media (max-width: 860px) and (max-height: 740px) { .qc3d.is-2d .chapter--hero .chapter__body { display: none; } }
 /* end round 78 2D pacing */

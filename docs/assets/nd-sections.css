@@ -1276,3 +1276,29 @@ body[class^="template-product"] :is(.nd-feature, .nd-columns, .nd-numbered, .nd-
 .plugins__all { display: flex; justify-content: center; margin-top: 32px; }
 .plugins.is-all .plugins__all { display: none; }
 /* end round 78 store pages */
+/* round 79: details */
+/* mini I/O strip: room for the active ring at both ends */
+@media (max-width: 700px) { .nd-numbered__media:has(.nd-pin) { padding-inline: 18px; scroll-padding-inline: 18px; } }
+
+/* long comparison: model names stay visible while the rows scroll */
+.nd-versus__table thead th { position: sticky; top: 64px; z-index: 2; background: var(--bg); }
+body:has(.nd-jump) .nd-versus__table thead th { top: 116px; }
+
+/* product list grouped by kind */
+.nd-collection__group { margin: clamp(32px, 5vw, 56px) 0 16px; font-size: clamp(20px, 2vw, 24px); }
+.nd-collection__group:first-of-type { margin-top: 8px; }
+
+/* search: a useful empty state */
+.nd-search-empty { display: grid; justify-items: start; gap: 16px; grid-column: 1 / -1; }
+.nd-search-empty__links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* manuals: current section marked in the contents; diagrams open larger */
+.man-toc a[aria-current="true"] { color: var(--text-hi, var(--text)); font-weight: 700; box-shadow: inset 2px 0 0 currentColor; padding-left: 10px; }
+.man-body img { cursor: zoom-in; }
+.nd-zoom { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .88); cursor: zoom-out; }
+.nd-zoom img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 6px; }
+
+/* hero: secondary jump link under the actions */
+.nd-hero__jump { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
+.nd-hero__jump:hover { color: var(--text); }
+/* end round 79 details */
