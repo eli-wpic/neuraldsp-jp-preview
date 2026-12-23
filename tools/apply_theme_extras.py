@@ -3009,3 +3009,5 @@ _NEW79 = 'https://downloads.neuraldsp.com/file/cortex-control-installers/v_4.2.0
 for _f in ('page.neuraldsp-account.json', 'page.cortex-control.json'):
     _p = THEME / 'templates' / _f; _t = _p.read_text()
     if _OLD79 in _t: _p.write_text(_t.replace(_OLD79, _NEW79))
+# 79c: product gallery thumbnails capped (they were 150–180px boxes with a small product inside)
+_block79(THEME / 'assets/nd-product.css', 'gallery thumbs', (_R / 'r79-gallery.css').read_text())

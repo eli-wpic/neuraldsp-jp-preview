@@ -190,3 +190,8 @@ Covers everything since commit 38e8499. Every theme edit is a numbered round in 
 - Account page: hero link "NeuralDSP アカウントについて" → #account (new optional anchor on nd-feature, jump link on nd-hero).
 - Short phones (≤740 px tall): hero description hidden so price and 購入する are in the first view.
 - Proof sheets: theme-previews/2d-brief-proof (before = 6aeec62, after = round 79).
+
+## 23 Dec — CorOS 4.2.0 manuals, download link, gallery thumbnails
+- Quad Cortex and Quad Cortex mini manuals rebuilt from the client's CorOS 4.2.0 .docx (source: manuals-src-1223; Nano unchanged from 1209). QC 12 ch / 67 sections / 150 images; mini 12 / 70 / 159.
+- Cortex Control Windows button → Quad Cortex Control v4.2.0 installer (link from neuraldsp.com/quad-cortex-control).
+- Product gallery thumbnails capped at 104 px (84 px on phones); product fills its box.

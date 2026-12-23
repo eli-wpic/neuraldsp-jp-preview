@@ -1,0 +1,4 @@
+/* product gallery: small thumbnails like neuraldsp.com; the product fills its box */
+.gallery .gallery__thumbs button { flex: 0 0 min(104px, calc((100% - 32px) / 5)); width: auto; height: auto; aspect-ratio: 4 / 3; padding: 4px; }
+.gallery .gallery__thumbs img { width: 88% !important; height: 84% !important; }
+@media (max-width: 760px) { .gallery .gallery__thumbs button { flex-basis: min(84px, calc((100% - 24px) / 4.4)); } }
