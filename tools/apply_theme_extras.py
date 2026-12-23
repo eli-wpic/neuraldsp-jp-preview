@@ -3003,3 +3003,9 @@ def _acct79(d):
 _tj78('page.neuraldsp-account.json', _acct79)
 # search: keep the typed words in the field (Shopify fills it; this covers cached/static pages)
 _edit78('sections/main-search.liquid', '{%- endpaginate -%}', "{%- endpaginate -%}\n<script>(() => { const i = document.getElementById('SearchInput'), q = new URLSearchParams(location.search).get('q'); if (i && !i.value && q) i.value = q; })();</script>", "URLSearchParams(location.search).get('q')")
+# 79b: Windows download buttons → Quad Cortex Control 4.2.0 (link as listed on neuraldsp.com/quad-cortex-control)
+_OLD79 = 'https://downloads.neuraldsp.com/file/cortex-control-installers/v_4.1.0/windows/Cortex%20Control%20v4.1.0.exe'
+_NEW79 = 'https://downloads.neuraldsp.com/file/cortex-control-installers/v_4.2.0/windows/Quad%20Cortex%20Control%20v4.2.0.exe'
+for _f in ('page.neuraldsp-account.json', 'page.cortex-control.json'):
+    _p = THEME / 'templates' / _f; _t = _p.read_text()
+    if _OLD79 in _t: _p.write_text(_t.replace(_OLD79, _NEW79))
